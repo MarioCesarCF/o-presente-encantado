@@ -1,0 +1,65 @@
+@font-face {
+  font-family: 'Baloo Aviso';
+  src: url('/assets/fontes/baloo2-700.woff2') format('woff2');
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #2b1d52;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Afasta o jogo do recorte da câmera e das bordas arredondadas. */
+#moldura {
+  position: fixed;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#jogo {
+  height: 100%;
+}
+
+#vire {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  background: #4b3280;
+  color: #fff8e7;
+  font: 36px 'Baloo Aviso', sans-serif;
+  text-align: center;
+}
+
+#vire svg {
+  width: 150px;
+  animation: virar 2.4s ease-in-out infinite;
+}
+
+@keyframes virar {
+  0%,
+  25% {
+    transform: rotate(0);
+  }
+  60%,
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+
+@media (orientation: portrait) {
+  #vire {
+    display: flex;
+  }
+}

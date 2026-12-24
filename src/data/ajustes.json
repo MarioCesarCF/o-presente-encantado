@@ -1,0 +1,5 @@
+{
+  "transicaoMs": 350,
+  "esperaEntreFalasMs": 200,
+  "volumePlim": 0.25
+}

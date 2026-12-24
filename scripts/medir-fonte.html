@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Mede a largura de cada letra das fontes do jogo. Abra com `npm run dev` em
+     /scripts/medir-fonte.html e copie o resultado para src/data/metricas-fonte.json.
+     Só é preciso repetir se a fonte mudar. -->
+<pre id="saida">medindo...</pre>
+<script type="module">
+  const letras = [];
+  for (let c = 32; c < 127; c++) letras.push(String.fromCharCode(c));
+  for (let c = 161; c < 256; c++) if (c !== 173) letras.push(String.fromCharCode(c));
+  letras.push('–', '—', '‘', '’', '“', '”', '…');
+  const contexto = document.createElement('canvas').getContext('2d');
+  const saida = {};
+  for (const [nome, arquivo] of [['normal', 'baloo2-500'], ['forte', 'baloo2-700']]) {
+    const fonte = new FontFace(`medir-${nome}`, `url(/assets/fontes/${arquivo}.woff2)`);
+    document.fonts.add(await fonte.load());
+    contexto.font = `1000px "medir-${nome}"`;
+    saida[nome] = Object.fromEntries(letras.map((l) => [l, Math.ceil(contexto.measureText(l).width)]));
+  }
+  document.querySelector('#saida').textContent = JSON.stringify(saida, null, 1);
+</script>

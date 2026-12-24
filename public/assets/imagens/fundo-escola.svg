@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33246b"/><stop offset=".55" stop-color="#8a4f9e"/><stop offset="1" stop-color="#f3a183"/></linearGradient>
+    <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#7fd4dd"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#ceu)"/>
+  <g fill="#fff6d6"><circle cx="90" cy="90" r="3"/><circle cx="210" cy="190" r="2"/><circle cx="330" cy="60" r="3"/><circle cx="500" cy="130" r="2"/><circle cx="820" cy="50" r="3"/><circle cx="960" cy="150" r="2"/><circle cx="1100" cy="190" r="3"/><circle cx="1210" cy="250" r="2"/><circle cx="60" cy="270" r="2"/><circle cx="700" cy="30" r="2"/></g>
+  <circle cx="1040" cy="110" r="46" fill="#fff1c2"/><circle cx="1060" cy="98" r="40" fill="#4b3280" opacity=".9"/>
+  <!-- chapadas -->
+  <path d="M0 400 Q40 330 90 330 H250 Q300 332 320 400 L400 520 H0Z" fill="#6f4590"/>
+  <path d="M880 520 L960 380 Q980 330 1030 330 H1210 Q1260 332 1280 380 V560 H880Z" fill="#6f4590"/>
+  <path d="M0 470 Q90 410 220 430 Q330 450 400 540 V720 H0Z" fill="#4f3a7d"/>
+  <path d="M1280 450 Q1180 400 1060 430 Q950 460 880 540 V720 H1280Z" fill="#4f3a7d"/>
+  <!-- cachoeiras -->
+  <path d="M130 425 Q165 415 196 428 L206 640 H116Z" fill="url(#agua)"/><path d="M1088 425 Q1120 414 1150 422 L1164 640 H1076Z" fill="url(#agua)"/>
+  <g stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M146 460 v90M172 480 v110M1106 470 v100M1132 450 v80"/></g>
+  <!-- castelo -->
+  <g stroke="#3a2866" stroke-width="5" stroke-linejoin="round">
+    <path d="M500 560 V400 H780 V560Z" fill="#c9a6dd"/>
+    <path d="M452 560 V360 H522 V560Z" fill="#dcbdea"/><path d="M758 560 V360 H828 V560Z" fill="#dcbdea"/>
+    <path d="M596 420 V300 H684 V420Z" fill="#e8cff2"/>
+    <path d="M440 364 Q475 330 487 280 Q499 330 534 364Z" fill="#2f9e9b"/><path d="M746 364 Q781 330 793 280 Q805 330 840 364Z" fill="#2f9e9b"/>
+    <path d="M582 304 Q626 262 640 206 Q654 262 698 304Z" fill="#2f9e9b"/>
+    <path d="M640 206 v-28 l30 11 -30 11" fill="#ffc93c"/>
+    <path d="M604 560 V496 Q640 446 676 496 V560Z" fill="#6b4596"/>
+  </g>
+  <g fill="#ffe08a"><rect x="476" y="400" width="22" height="38" rx="11"/><rect x="782" y="400" width="22" height="38" rx="11"/><rect x="628" y="330" width="24" height="42" rx="12"/><rect x="540" y="440" width="24" height="38" rx="12"/><rect x="716" y="440" width="24" height="38" rx="12"/></g>
+  <!-- gramado -->
+  <path d="M0 610 Q300 540 640 556 Q980 540 1280 610 V720 H0Z" fill="#2f7d73"/><path d="M0 660 Q340 600 640 620 Q960 600 1280 660 V720 H0Z" fill="#25635f"/>
+  <!-- ipes dourados -->
+  <g id="ipe"><path d="M330 640 Q340 570 326 520 M334 560 Q360 540 372 510 M331 566 Q304 548 292 516" stroke="#5b3a34" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <g fill="#ffc93c"><circle cx="330" cy="480" r="52"/><circle cx="282" cy="506" r="38"/><circle cx="378" cy="504" r="40"/><circle cx="300" cy="456" r="36"/><circle cx="362" cy="452" r="38"/></g>
+    <g fill="#ffe08a"><circle cx="310" cy="450" r="12"/><circle cx="356" cy="470" r="10"/><circle cx="284" cy="500" r="9"/><circle cx="386" cy="496" r="9"/><circle cx="334" cy="500" r="11"/></g>
+    <g fill="#ffc93c"><circle cx="280" cy="640" r="5"/><circle cx="380" cy="650" r="5"/><circle cx="352" cy="632" r="4"/><circle cx="306" cy="656" r="4"/></g></g>
+  <use href="#ipe" transform="translate(1280 0) scale(-1 1)"/>
+</svg>

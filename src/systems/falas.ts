@@ -1,0 +1,71 @@
+import metricas from '../data/metricas-fonte.json';
+import personagens from '../data/personagens.json';
+
+export type Personagem = keyof typeof personagens;
+
+export interface Fala {
+  id: string;
+  quem: Personagem;
+  texto: string;
+}
+
+/** Medidas da caixa de fala, na base de 1280 × 720. */
+export const MEDIDAS_FALA = {
+  tamanhoTexto: 38,
+  tamanhoNome: 32,
+  larguraTexto: 890,
+  larguraNome: 420,
+  maximoLinhas: 2,
+} as const;
+
+/** Confere os dados do JSON e devolve com os tipos certos. */
+export function lerFalas(dados: { id: string; quem: string; texto: string }[]): Fala[] {
+  return dados.map(({ id, quem, texto }) => {
+    if (!(quem in personagens)) throw new Error(`Fala ${id}: personagem desconhecido "${quem}"`);
+    return { id, quem: quem as Personagem, texto };
+  });
+}
+
+export function aplicarNome(texto: string, heroina: string): string {
+  return texto.replaceAll('{heroina}', () => heroina);
+}
+
+/**
+ * Largura do texto pela tabela de medidas da fonte. O jogo e os testes usam a mesma conta,
+ * então uma fala que cabe no teste também cabe na tela.
+ */
+export function medirTexto(texto: string, tamanho: number, peso: keyof typeof metricas): number {
+  const larguras: Record<string, number> = metricas[peso];
+  let total = 0;
+  for (const letra of texto) total += larguras[letra] ?? 1000;
+  return (total * tamanho) / 1000;
+}
+
+export function quebrarLinhas(texto: string, largura: number, medir: (trecho: string) => number): string[] {
+  const linhas: string[] = [];
+  let atual = '';
+  for (const palavra of texto.split(' ')) {
+    const tentativa = atual === '' ? palavra : `${atual} ${palavra}`;
+    if (atual !== '' && medir(tentativa) > largura) {
+      linhas.push(atual);
+      atual = palavra;
+    } else {
+      atual = tentativa;
+    }
+  }
+  linhas.push(atual);
+  return linhas;
+}
+
+export function linhasDaFala(fala: Fala, heroina: string): string[] {
+  const { larguraTexto, tamanhoTexto } = MEDIDAS_FALA;
+  return quebrarLinhas(aplicarNome(fala.texto, heroina), larguraTexto, (t) => medirTexto(t, tamanhoTexto, 'normal'));
+}
+
+export function nomeDe(quem: Personagem, heroina: string): string {
+  return aplicarNome(personagens[quem].nome, heroina);
+}
+
+export function retratoDe(quem: Personagem): string {
+  return personagens[quem].retrato;
+}
