@@ -23,7 +23,7 @@ export class Apresentacao extends Phaser.Scene {
 
   create(): void {
     this.add.image(TELA.largura / 2, TELA.altura / 2, 'fundo-escola');
-    const heroina = this.add.image(310, 500, 'heroina-acena').setOrigin(0.5, 1).setDisplaySize(260, 390);
+    const heroina = this.add.image(310, 460, 'heroina-acena').setOrigin(0.5, 0.95).setDisplaySize(240, 360);
     this.tweens.add({ targets: heroina, scaleY: '*=1.02', duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     this.desenho = this.add.image(860, 270, 'sino').setVisible(false);
     this.conversa = new Conversa(this, () => this.avancar());

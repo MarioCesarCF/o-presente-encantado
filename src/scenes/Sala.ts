@@ -14,7 +14,7 @@ import { CORES, FONTES, TELA } from '../ui/tema';
 import { aoTocarNaTela } from '../ui/toqueNaTela';
 import { entrar, ligarControles } from '../ui/transicao';
 import { CENAS } from './cenas';
-import { montarSala, type ObjetoSala, type SalaMontada } from './salaDeAula';
+import { montarSala, type ObjetoSala, PROFESSOR, type SalaMontada } from './salaDeAula';
 
 const MEIO = TELA.largura / 2;
 const falaDe = buscarFalas(dadosFalas);
@@ -139,8 +139,11 @@ export class Sala extends Phaser.Scene {
     this.tweens.killTweensOf(presente);
     presente.setTexture('presente-aberto').setAngle(0).setDisplaySize(400, 400);
     // O professor entra bem na hora errada.
-    const professor = this.add.image(TELA.largura + 120, 646, 'rabugildo').setOrigin(0.5, 0.95).setDisplaySize(170, 298);
-    this.tweens.add({ targets: professor, x: 1020, duration: 600 });
+    const professor = this.add
+      .image(TELA.largura + 120, PROFESSOR.y, 'rabugildo')
+      .setOrigin(0.5, 0.95)
+      .setDisplaySize(PROFESSOR.largura, PROFESSOR.altura);
+    this.tweens.add({ targets: professor, x: PROFESSOR.x + 260, duration: 600 });
     this.time.delayedCall(350, () => {
       cobrirDeFumaca(this, MEIO, 420, () => this.scene.start(CENAS.salaPintada));
     });

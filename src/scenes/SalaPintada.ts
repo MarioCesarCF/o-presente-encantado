@@ -11,7 +11,7 @@ import { criarMao } from '../ui/mao';
 import { NavegacaoTeclado } from '../ui/teclado';
 import { entrar, irPara, ligarControles } from '../ui/transicao';
 import { CENAS } from './cenas';
-import { montarSala } from './salaDeAula';
+import { montarSala, PROFESSOR } from './salaDeAula';
 
 const falaDe = buscarFalas(dadosFalas);
 
@@ -25,12 +25,12 @@ export class SalaPintada extends Phaser.Scene {
     salvamento.gravarProgresso({ cena: CENAS.salaPintada, fala: 0, objetivo: 'pegar-bilhete' });
     montarSala(this, true);
     const professor = this.add
-      .image(1020, 646, 'rabugildo-pintado')
+      .image(PROFESSOR.x, PROFESSOR.y, 'rabugildo-pintado')
       .setOrigin(0.5, 0.95)
-      .setDisplaySize(170, 298)
+      .setDisplaySize(PROFESSOR.largura, PROFESSOR.altura)
       .setFlipX(true);
     this.tweens.add({ targets: professor, angle: { from: -2, to: 2 }, duration: 180, yoyo: true, repeat: -1 });
-    const bilhete = this.add.image(745, 522, 'bilhete').setDisplaySize(102, 70);
+    const bilhete = this.add.image(556, 356, 'bilhete').setDisplaySize(88, 60);
 
     const conversa = new Conversa(this);
     const barra = new BarraAventura(this);

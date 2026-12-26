@@ -31,10 +31,10 @@ export class Diretoria extends Phaser.Scene {
       objetivo: 'mostrar-bilhete',
     });
     this.add.image(MEIO, TELA.altura / 2, 'diretoria');
-    this.add.image(MEIO, 350, 'diretor').setDisplaySize(300, 300);
-    this.add.image(MEIO, 510, 'mesa-diretor').setDisplaySize(480, 180);
-    this.add.image(330, 640, 'heroina-parada').setOrigin(0.5, 0.95).setDisplaySize(186, 280);
-    this.add.image(1000, 640, 'rabugildo-pintado').setOrigin(0.5, 0.95).setDisplaySize(188, 329).setFlipX(true);
+    this.add.image(MEIO, 238, 'diretor').setDisplaySize(230, 230);
+    this.add.image(MEIO, 400, 'mesa-diretor').setDisplaySize(400, 150);
+    this.add.image(370, 462, 'heroina-parada').setOrigin(0.5, 0.95).setDisplaySize(153, 230);
+    this.add.image(920, 462, 'rabugildo-pintado').setOrigin(0.5, 0.95).setDisplaySize(154, 270).setFlipX(true);
 
     const conversa = new Conversa(this);
     const barra = new BarraAventura(this);
