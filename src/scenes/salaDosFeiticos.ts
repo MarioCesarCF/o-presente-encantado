@@ -1,7 +1,10 @@
-import type Phaser from 'phaser';
+import Phaser from 'phaser';
 import dados from '../data/sala.json';
 import { Voadores } from '../ui/voadores';
 import { montarSala, PROFESSOR } from './salaDeAula';
+
+/** Parte da peruca, de cima para baixo, que fica escondida dentro do chapéu. */
+const DENTRO_DO_CHAPEU = 0.54;
 
 export interface SalaDosFeiticos {
   heroina: Phaser.GameObjects.Image;
@@ -23,7 +26,9 @@ export function montarSalaDosFeiticos(cena: Phaser.Scene, voltam: boolean): Sala
   cena.add.image(x, y, 'rabugildo-careca').setOrigin(0.5, 0.95).setDisplaySize(largura, altura).setFlipX(true);
   // A peruca e o chapéu ficam por cima do professor careca, para o vento poder levar.
   const peruca = cena.add.image(x, 284, 'peruca').setDisplaySize(88, 95).setFlipX(true);
-  const chapeus = [cena.add.image(x, 251, 'chapeu-rabugildo').setDisplaySize(102, 82).setFlipX(true)];
+  const chapeu = cena.add.image(x, 255, 'chapeu-rabugildo').setDisplaySize(102, 82).setFlipX(true);
+  esconderNoChapeu(cena, peruca, chapeu);
+  const chapeus = [chapeu];
   for (const aluno of dados.alunos) chapeus.push(cena.add.image(aluno.x, 268, 'chapeu-aluno').setDisplaySize(76, 63));
 
   const papeis = [
@@ -40,4 +45,19 @@ export function montarSalaDosFeiticos(cena: Phaser.Scene, voltam: boolean): Sala
   for (const imagem of papeis) voadores.juntar(imagem, true);
   for (const imagem of [...chapeus, peruca]) voadores.juntar(imagem, voltam);
   return { heroina, planta, voadores, papeis, chapeus, peruca };
+}
+
+/** Com os dois na cabeça, só aparece o cabelo abaixo da aba. Quando um deles voa, a peruca fica inteira. */
+function esconderNoChapeu(cena: Phaser.Scene, peruca: Phaser.GameObjects.Image, chapeu: Phaser.GameObjects.Image): void {
+  const casas = [peruca, chapeu].map((imagem) => ({ imagem, x: imagem.x, y: imagem.y }));
+  const { width, height } = peruca.frame;
+  const conferir = () => {
+    const naCabeca = casas.every(({ imagem, x, y }) => imagem.x === x && imagem.y === y);
+    if (naCabeca === peruca.isCropped) return;
+    if (naCabeca) peruca.setCrop(0, height * DENTRO_DO_CHAPEU, width, height * (1 - DENTRO_DO_CHAPEU));
+    else peruca.setCrop();
+  };
+  conferir();
+  cena.events.on(Phaser.Scenes.Events.POST_UPDATE, conferir);
+  cena.events.once(Phaser.Scenes.Events.SHUTDOWN, () => cena.events.off(Phaser.Scenes.Events.POST_UPDATE, conferir));
 }

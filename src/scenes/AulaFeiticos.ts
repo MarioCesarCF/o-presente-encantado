@@ -322,7 +322,8 @@ export class AulaFeiticos extends Phaser.Scene {
     }
     this.tweens.add({ targets: this.escuro, alpha: 0, duration: 700 });
     this.tweens.add({ targets: this.velas.map((v) => v.brilho), alpha: 0, duration: 700 });
-    const brigadeiros = this.add.image(945, 292, 'brigadeiros').setDisplaySize(104, 75).setDepth(2);
+    // Na mão levantada do esqueleto, como um garçom.
+    const brigadeiros = this.add.image(812, 196, 'brigadeiros').setDisplaySize(80, 58).setDepth(2);
     const escala = brigadeiros.scale;
     brigadeiros.setScale(0);
     this.tweens.add({ targets: brigadeiros, scale: escala, delay: 500, duration: 500, ease: 'Back.out' });

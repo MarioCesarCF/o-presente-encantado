@@ -15,7 +15,7 @@ A história se passa na **Escola de Magia Ipê-Dourado**, um castelo escondido p
 | **Violeta** | Aluna inteligente, tímida e sozinha, apaixonada por magia antiga | Autora da pegadinha; vira amiga no final |
 | **Seu Bartolomeu** | O fantasma mais antigo da escola, que morre de cócegas | É com ele que Violeta sonhava conversar |
 | **Dona Filó** | Fantasma cozinheira, fofoqueira e esquecida | Leva Nina até o quarto secreto |
-| **Professor Rabugildo** | Professor de Feitiços, bravo e atrapalhado | Acusa Nina e termina pintado de bolinhas |
+| **Professor Rabugildo** | Professor de Feitiços, bravo e atrapalhado | Acusa Nina e termina todo manchado de tinta |
 | **Professora Miau** | Professora de Transformação, vive meio gata | Ensina Nina a virar gata e dá a primeira pista |
 | **Diretor Jequitibá** | Muito velho, calmo e justo | Dá o castigo e a chance de investigar |
 
@@ -63,7 +63,7 @@ Quando a magia de Violeta acaba, ela se senta no chão e chora. Nina escolhe **e
 
 As duas seguem pela escola os rastros do fantasma e o encontram na biblioteca. Desta vez, Nina espera quietinha enquanto Violeta conversa com ele. Seu Bartolomeu conta que passou anos esperando alguém que gostasse de ouvir suas histórias.
 
-Violeta vai por conta própria ao diretor e assume a culpa. Ele diz que ela errou, mas que foi preciso coragem para contar a verdade. Como reparação, as duas preparam a poção que tira a tinta de todos. O professor Rabugildo fica com bolinhas coloridas e, em segredo, gosta.
+Violeta vai por conta própria ao diretor e assume a culpa. Ele diz que ela errou, mas que foi preciso coragem para contar a verdade. Como reparação, as duas preparam a poção que tira a tinta de todos. O professor Rabugildo fica com manchas coloridas e, em segredo, gosta.
 
 O castigo de Nina é cancelado e as duas chegam a tempo da final, sentadas lado a lado. Na última imagem, as duas xícaras do quarto secreto estão usadas.
 
