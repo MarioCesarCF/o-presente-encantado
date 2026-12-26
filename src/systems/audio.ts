@@ -44,6 +44,14 @@ const SONS = {
     { em, de: 1661, dura: 0.5 },
   ]),
   risada: [620, 700, 640, 740, 660].map((de, i) => ({ em: i * 0.11, de, ate: de * 0.8, dura: 0.1 })),
+  puf: [
+    { em: 0, de: 180, ate: 520, dura: 0.35 },
+    ...[784, 988, 1175, 1568].map((de, i) => ({ em: 0.2 + i * 0.09, de, dura: 0.35 })),
+  ],
+  guardar: [
+    { em: 0, de: 520, ate: 980, dura: 0.3 },
+    { em: 0.32, de: 1318.5, dura: 0.4 },
+  ],
 } satisfies Record<string, Nota[]>;
 
 /** Sons feitos em código. Passam pelo volume do Phaser, então respeitam o botão de som. */

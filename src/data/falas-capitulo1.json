@@ -1,0 +1,22 @@
+[
+  { "id": "sala-chegada", "quem": "heroina", "texto": "Segundo ano, lá vou eu! E desta vez eu cheguei cedo!" },
+  { "id": "sala-esqueleto", "quem": "heroina", "texto": "Bom dia, seu Esqueleto! O senhor está magrinho, hein?" },
+  { "id": "sala-globo", "quem": "heroina", "texto": "Se eu girar bem rápido, será que o mundo fica tonto?" },
+  { "id": "sala-lousa", "quem": "heroina", "texto": "“Proibido correr, rir e espirrar.” Isso é coisa do professor Rabugildo!" },
+  { "id": "sala-planta", "quem": "heroina", "texto": "Essa planta comeu o lápis de alguém de novo!" },
+  { "id": "sala-janela", "quem": "heroina", "texto": "Olha o campo do Futebol de Bruxo! A final está chegando!" },
+  { "id": "sala-presente", "quem": "heroina", "texto": "Um presente? Pra mim? Mas nem é meu aniversário!" },
+  { "id": "pintada-01", "quem": "rabugildo", "texto": "Atchim! Quem foi que pintou a minha aula?!" },
+  { "id": "pintada-02", "quem": "rabugildo", "texto": "Todo mundo pintado, menos você. Que coincidência mais... colorida!" },
+  { "id": "pintada-03", "quem": "heroina", "texto": "Mas não fui eu, professor! Eu juro!" },
+  { "id": "pintada-04", "quem": "rabugildo", "texto": "Já para a diretoria, {heroina}!" },
+  { "id": "diretoria-01", "quem": "rabugildo", "texto": "Foi ela, diretor! Olhe só o que fizeram com o meu chapéu!" },
+  { "id": "diretoria-02", "quem": "diretor", "texto": "O castigo é uma semana de detenção, sem ver a final do Futebol de Bruxo." },
+  { "id": "diretoria-03", "quem": "heroina", "texto": "A final não! Diretor, eu juro que não fui eu!" },
+  { "id": "diretoria-04", "quem": "diretor", "texto": "Se não foi você, alguém foi. Traga a verdade até a final, e o castigo acaba." },
+  { "id": "diretoria-05", "quem": "diretor", "texto": "Você tem alguma pista, {heroina}?" },
+  { "id": "diretoria-06", "quem": "diretor", "texto": "Curioso... Essa magia é mais velha que a minha barba." },
+  { "id": "diretoria-07", "quem": "diretor", "texto": "Hoje, só a usa quem é muito antigo ou quem gosta muito de coisas antigas." },
+  { "id": "diretoria-08", "quem": "diretor", "texto": "E quase ninguém gosta: dizem que é de péssimo gosto." },
+  { "id": "diretoria-09", "quem": "heroina", "texto": "Então eu vou descobrir quem foi. Prometo!" }
+]

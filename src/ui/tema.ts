@@ -12,6 +12,9 @@ export const CORES = {
   douradoClaro: 0xffdf80,
   lilas: 0xe8cff2,
   branco: 0xffffff,
+  verde: 0x8fd6a0,
+  rosa: 0xffa3a6,
+  tintaRoxa: '#8a2fc0',
   textoEscuro: '#3a2866',
   textoClaro: '#fff8e7',
 } as const;

@@ -28,6 +28,16 @@ export function lerFalas(dados: { id: string; quem: string; texto: string; desen
   });
 }
 
+/** Busca de falas pelo identificador. Um identificador errado aparece na hora, não some em silêncio. */
+export function buscarFalas(dados: Parameters<typeof lerFalas>[0]): (id: string) => Fala {
+  const falas = new Map(lerFalas(dados).map((f) => [f.id, f]));
+  return (id) => {
+    const fala = falas.get(id);
+    if (!fala) throw new Error(`Fala desconhecida: "${id}"`);
+    return fala;
+  };
+}
+
 export function aplicarNome(texto: string, heroina: string): string {
   return texto.replaceAll('{heroina}', () => heroina);
 }

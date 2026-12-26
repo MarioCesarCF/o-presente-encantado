@@ -6,6 +6,7 @@ import { Corrida, type EventoCorrida, lerPercurso, OBSTACULOS } from '../systems
 import { salvamento } from '../systems/salvamento';
 import { criarBotaoInicio } from '../ui/botaoInicio';
 import { criarBotaoSom } from '../ui/botaoSom';
+import { criarMao } from '../ui/mao';
 import { CORES, FONTES, TELA } from '../ui/tema';
 import { aoTocarNaTela } from '../ui/toqueNaTela';
 import { entrar, irPara } from '../ui/transicao';
@@ -122,11 +123,7 @@ export class CorridaCorredor extends Phaser.Scene {
     arco.lineStyle(10, CORES.dourado).beginPath().arc(545, 470, 170, Math.PI * 1.08, Math.PI * 1.9).strokePath();
     arco.fillStyle(CORES.dourado).fillTriangle(680, 420, 737, 408, 719, 464);
     arco.lineStyle(5, CORES.roxoEscuro).strokeTriangle(680, 420, 737, 408, 719, 464);
-    const onda = this.add.circle(940, 395, 44).setStrokeStyle(10, CORES.dourado);
-    const mao = this.add.image(940, 400, 'mao').setOrigin(0.45, 0.05).setDisplaySize(150, 180);
-    this.tweens.add({ targets: mao, y: 440, scale: '*=0.92', duration: 420, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    this.tweens.add({ targets: onda, scale: { from: 0.4, to: 1.7 }, alpha: { from: 1, to: 0 }, duration: 840, repeat: -1 });
-    return this.add.container(0, 0, [arco, onda, mao, texto]).setVisible(false);
+    return this.add.container(0, 0, [arco, criarMao(this, 940, 395), texto]).setVisible(false);
   }
 
   private estilo(tamanho: number): Phaser.Types.GameObjects.Text.TextStyle {

@@ -2,11 +2,17 @@ import Phaser from 'phaser';
 import './estilo.css';
 import visoes from './data/visoes-fantasma.json';
 import { Apresentacao } from './scenes/Apresentacao';
+import { Bolsinha } from './scenes/Bolsinha';
+import { Caderno } from './scenes/Caderno';
 import { Carregar } from './scenes/Carregar';
 import { CENAS } from './scenes/cenas';
+import { ContinuaEmBreve } from './scenes/ContinuaEmBreve';
 import { CorridaCorredor } from './scenes/CorridaCorredor';
+import { Diretoria } from './scenes/Diretoria';
 import { EncontroFantasma } from './scenes/EncontroFantasma';
 import { EscolherNome } from './scenes/EscolherNome';
+import { Sala } from './scenes/Sala';
+import { SalaPintada } from './scenes/SalaPintada';
 import { Titulo } from './scenes/Titulo';
 import { UmAnoDepois } from './scenes/UmAnoDepois';
 import { TELA } from './ui/tema';
@@ -32,6 +38,13 @@ const jogo = new Phaser.Game({
     CorridaCorredor,
     new EncontroFantasma(CENAS.encontro, visoes.heroina),
     UmAnoDepois,
+    Sala,
+    SalaPintada,
+    Diretoria,
+    ContinuaEmBreve,
+    // Os painéis abrem por cima das outras cenas, por isso vêm por último.
+    Bolsinha,
+    Caderno,
   ],
 });
 

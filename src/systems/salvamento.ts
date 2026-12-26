@@ -1,14 +1,24 @@
 // Progresso e preferência de som, guardados só no aparelho.
 // As chaves levam o nome do jogo porque os jogos do GitHub Pages dividem o mesmo localStorage.
 import config from '../data/config.json';
+import { ehItem, ehObjetivo, ehPista, type ItemId, type ObjetivoId, type PistaId } from './aventura';
 import { nomeValido } from './nome';
 
 const CHAVE_PROGRESSO = 'presente-encantado:progresso';
 const CHAVE_SOM = 'presente-encantado:som';
-const VERSAO = 2;
+const VERSAO = 3;
 
 /** Cenas em que o jogo pode ser retomado. */
-export const CENAS_SALVAS = ['apresentacao', 'corrida', 'encontro', 'um-ano-depois'] as const;
+export const CENAS_SALVAS = [
+  'apresentacao',
+  'corrida',
+  'encontro',
+  'um-ano-depois',
+  'sala',
+  'sala-pintada',
+  'diretoria',
+  'fim-capitulo-1',
+] as const;
 export type CenaSalva = (typeof CENAS_SALVAS)[number];
 
 export interface Progresso {
@@ -19,9 +29,23 @@ export interface Progresso {
   fala: number;
   /** Libera a cena do fantasma para o diário da Violeta. */
   prologoVisto: boolean;
+  /** O que está na bolsinha. */
+  itens: ItemId[];
+  /** O que está no caderno de pistas. */
+  pistas: PistaId[];
+  /** O que a jogadora precisa fazer agora. */
+  objetivo: ObjetivoId | null;
 }
 
-const INICIO: Progresso = { nome: config.nomePadrao, cena: 'apresentacao', fala: 0, prologoVisto: false };
+const INICIO: Progresso = {
+  nome: config.nomePadrao,
+  cena: 'apresentacao',
+  fala: 0,
+  prologoVisto: false,
+  itens: [],
+  pistas: [],
+  objetivo: null,
+};
 
 export type Armazem = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -51,7 +75,7 @@ export class Salvamento {
 
   /** Muda só o que foi passado e mantém o resto da partida. */
   gravarProgresso(mudancas: Partial<Progresso>): void {
-    const progresso = { ...(this.lerProgresso() ?? INICIO), ...mudancas };
+    const progresso = { ...this.lerPartida(), ...mudancas };
     this.aberto = progresso;
     this.tentar((a) => a.setItem(CHAVE_PROGRESSO, JSON.stringify({ versao: VERSAO, ...progresso })));
   }
@@ -61,9 +85,9 @@ export class Salvamento {
     this.tentar((a) => a.removeItem(CHAVE_PROGRESSO));
   }
 
-  /** Nome para as falas. */
-  lerNome(): string {
-    return (this.lerProgresso() ?? INICIO).nome;
+  /** O progresso, ou o começo do jogo se não há nenhum. */
+  lerPartida(): Progresso {
+    return this.lerProgresso() ?? INICIO;
   }
 
   lerSomLigado(): boolean {
@@ -90,14 +114,22 @@ export class Salvamento {
 
 function validar(dado: unknown): Progresso | null {
   if (typeof dado !== 'object' || dado === null) return null;
-  const { versao, nome, cena, fala, prologoVisto } = dado as Record<string, unknown>;
+  const { versao, nome, cena, fala, prologoVisto, itens, pistas, objetivo } = converter(dado as Record<string, unknown>);
   if (versao !== VERSAO) return null;
   if (typeof nome !== 'string' || !nomeValido(nome)) return null;
   const cenaSalva = CENAS_SALVAS.find((c) => c === cena);
   if (cenaSalva === undefined) return null;
   if (typeof fala !== 'number' || !Number.isInteger(fala) || fala < 0) return null;
   if (typeof prologoVisto !== 'boolean') return null;
-  return { nome, cena: cenaSalva, fala, prologoVisto };
+  if (!Array.isArray(itens) || !itens.every(ehItem)) return null;
+  if (!Array.isArray(pistas) || !pistas.every(ehPista)) return null;
+  if (objetivo !== null && !ehObjetivo(objetivo)) return null;
+  return { nome, cena: cenaSalva, fala, prologoVisto, itens, pistas, objetivo };
+}
+
+/** A versão 2, da Fase 1, ainda não tinha bolsinha nem caderno. */
+function converter(dado: Record<string, unknown>): Record<string, unknown> {
+  return dado.versao === 2 ? { ...dado, versao: VERSAO, itens: [], pistas: [], objetivo: null } : dado;
 }
 
 export const salvamento = new Salvamento(() => localStorage);

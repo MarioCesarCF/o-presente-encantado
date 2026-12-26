@@ -1,0 +1,15 @@
+{
+  "itens": {
+    "bilhete": { "nome": "Bilhete", "imagem": "bilhete", "texto": "“Para {heroina}. Um presente que você nunca vai esquecer.”" }
+  },
+  "pistas": {
+    "tinta-roxa": { "imagem": "bilhete", "texto": "O bilhete foi escrito com tinta roxa." },
+    "magia-antiga": { "imagem": "pista-magia", "texto": "A magia do presente é muito antiga. Quase ninguém usa!" }
+  },
+  "objetivos": {
+    "ver-mesa": "Veja o que tem na sua mesa.",
+    "pegar-bilhete": "Pegue o bilhete.",
+    "mostrar-bilhete": "Mostre o bilhete ao diretor.",
+    "descobrir-culpado": "Descubra quem mandou o presente."
+  }
+}

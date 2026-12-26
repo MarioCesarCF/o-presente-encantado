@@ -1,0 +1,14 @@
+{
+  "objetos": [
+    { "imagem": "janela", "x": 250, "y": 262, "largura": 190, "altura": 216, "fala": "sala-janela", "reacao": "pula" },
+    { "imagem": "lousa", "x": 570, "y": 232, "largura": 360, "altura": 210, "fala": "sala-lousa", "reacao": "balanca" },
+    { "imagem": "esqueleto", "x": 850, "y": 300, "largura": 148, "altura": 296, "fala": "sala-esqueleto", "reacao": "balanca" },
+    { "imagem": "globo", "x": 1012, "y": 268, "largura": 104, "altura": 130, "fala": "sala-globo", "reacao": "gira" },
+    { "imagem": "planta", "x": 1165, "y": 298, "largura": 136, "altura": 204, "fala": "sala-planta", "reacao": "pula" }
+  ],
+  "alunos": [
+    { "imagem": "aluno-1", "x": 190 },
+    { "imagem": "aluno-3", "x": 930 },
+    { "imagem": "aluno-2", "x": 1130 }
+  ]
+}

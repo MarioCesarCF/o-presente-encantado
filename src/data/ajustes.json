@@ -13,5 +13,7 @@
     "folgaAltura": 20,
     "meiaLarguraHeroina": 20
   },
-  "umAnoDepoisBotaoMs": 1800
+  "umAnoDepoisBotaoMs": 1800,
+  "faixaObjetivoMs": 4500,
+  "fumacaMs": 700
 }

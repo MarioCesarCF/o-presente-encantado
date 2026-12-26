@@ -4,7 +4,7 @@ import { FONTES, TELA } from '../ui/tema';
 import { CENAS } from './cenas';
 import { CORREDOR } from './corredor';
 
-const ICONES = ['jogar', 'continuar', 'voltar', 'inicio', 'som-ligado', 'som-desligado'];
+const ICONES = ['jogar', 'continuar', 'voltar', 'inicio', 'som-ligado', 'som-desligado', 'fechar'];
 const PESSOAS = [
   'heroina-acena',
   'heroina-parada',
@@ -18,7 +18,32 @@ const PESSOAS = [
   'aluno-1',
   'aluno-2',
   'aluno-3',
+  'aluno-1-pintado',
+  'aluno-2-pintado',
+  'aluno-3-pintado',
 ];
+/** Imagens com o tamanho em que são guardadas na memória. */
+const OUTRAS: Record<string, [largura: number, altura: number]> = {
+  sala: [TELA.largura, TELA.altura],
+  'sala-tinta': [TELA.largura, TELA.altura],
+  diretoria: [TELA.largura, TELA.altura],
+  janela: [220, 250],
+  lousa: [432, 252],
+  esqueleto: [200, 400],
+  'esqueleto-pintado': [200, 400],
+  globo: [160, 200],
+  planta: [160, 240],
+  mesa: [240, 156],
+  presente: [400, 400],
+  'presente-aberto': [240, 240],
+  rabugildo: [200, 350],
+  'rabugildo-pintado': [200, 350],
+  diretor: [320, 320],
+  'mesa-diretor': [576, 216],
+  bilhete: [306, 210],
+  'pista-magia': [200, 140],
+  alvo: [100, 100],
+};
 
 export class Carregar extends Phaser.Scene {
   constructor() {
@@ -40,7 +65,12 @@ export class Carregar extends Phaser.Scene {
     }
     this.load.svg('caderno-roxo', 'imagens/caderno-roxo.svg', { width: 104, height: 128 });
     this.load.svg('mao', 'imagens/mao.svg', { width: 200, height: 240 });
-    for (const quem of ['heroina', 'bartolomeu', 'diretor']) {
+    for (const [chave, [width, height]] of Object.entries(OUTRAS)) {
+      this.load.svg(chave, `imagens/${chave}.svg`, { width, height });
+    }
+    this.load.svg('icone-bolsinha', 'imagens/bolsinha.svg', { width: 128, height: 128 });
+    this.load.svg('icone-caderno', 'imagens/caderno-pistas.svg', { width: 128, height: 128 });
+    for (const quem of ['heroina', 'bartolomeu', 'rabugildo', 'diretor']) {
       this.load.svg(`retrato-${quem}`, `imagens/retrato-${quem}.svg`, { width: 340, height: 340 });
     }
     for (const icone of ICONES) {

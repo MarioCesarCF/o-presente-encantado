@@ -8,4 +8,10 @@ export const CENAS = {
   corrida: 'corrida' satisfies CenaSalva,
   encontro: 'encontro' satisfies CenaSalva,
   umAnoDepois: 'um-ano-depois' satisfies CenaSalva,
+  sala: 'sala' satisfies CenaSalva,
+  salaPintada: 'sala-pintada' satisfies CenaSalva,
+  diretoria: 'diretoria' satisfies CenaSalva,
+  fimCapitulo1: 'fim-capitulo-1' satisfies CenaSalva,
+  bolsinha: 'bolsinha',
+  caderno: 'caderno',
 } as const;

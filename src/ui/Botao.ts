@@ -9,6 +9,8 @@ export interface OpcoesBotao {
   /** Sem texto, o botão fica quadrado, só com o desenho. */
   texto?: string;
   largura?: number;
+  /** Tamanho do botão quadrado. O desenho cresce junto. */
+  lado?: number;
   cor?: number;
   aoTocar: () => void;
 }
@@ -18,10 +20,10 @@ export class Botao extends Phaser.GameObjects.Container {
   private readonly desenho: Phaser.GameObjects.Image;
   private readonly aoTocar: () => void;
 
-  constructor(cena: Phaser.Scene, { x, y, icone, texto, largura, cor = CORES.dourado, aoTocar }: OpcoesBotao) {
+  constructor(cena: Phaser.Scene, { x, y, icone, texto, largura, lado = BOTAO_MINIMO, cor = CORES.dourado, aoTocar }: OpcoesBotao) {
     super(cena, x, y);
     this.aoTocar = aoTocar;
-    const altura = texto ? 100 : BOTAO_MINIMO;
+    const altura = texto ? 100 : lado;
     const w = largura ?? altura;
     const raio = texto ? altura / 2 : 28;
 
@@ -32,7 +34,8 @@ export class Botao extends Phaser.GameObjects.Container {
     this.contorno = cena.add.graphics();
     this.contorno.lineStyle(6, CORES.branco).strokeRoundedRect(-w / 2 - 9, -altura / 2 - 9, w + 18, altura + 18, raio + 9);
     this.contorno.setVisible(false);
-    this.desenho = cena.add.image(texto ? -w / 2 + 62 : 0, 0, icone).setDisplaySize(52, 52);
+    this.desenho = cena.add.image(texto ? -w / 2 + 62 : 0, 0, icone);
+    this.caber(texto ? 52 : lado * 0.6);
     this.add([fundo, this.contorno, this.desenho]);
     if (texto) {
       const rotulo = cena.add
@@ -64,6 +67,13 @@ export class Botao extends Phaser.GameObjects.Container {
   }
 
   trocarIcone(icone: string): void {
-    this.desenho.setTexture(icone).setDisplaySize(52, 52);
+    const lado = this.desenho.displayWidth;
+    this.desenho.setTexture(icone);
+    this.caber(lado);
+  }
+
+  /** Ajusta o desenho sem esticar os que não são quadrados. */
+  private caber(lado: number): void {
+    this.desenho.setScale(lado / Math.max(this.desenho.width, this.desenho.height));
   }
 }
