@@ -7,7 +7,7 @@ Cada fase termina com algo que dá para jogar no celular. As fases 0 a 3 formam 
 | 0 | Base do projeto, instalada e offline no aparelho | Pronta |
 | 1 | Prólogo: a corrida e o fantasma | Pronta |
 | 2 | Capítulo 1: o presente e o diretor | Pronta |
-| 3 | Capítulo 2, parte 1: aula de feitiços e leque | Feita, falta testar no celular |
+| 3 | Capítulo 2, parte 1: aula de feitiços e leque | Pronta |
 | — | **Teste com a jogadora** | A fazer |
 | 4 | Capítulo 2, parte 2: aula de transformação | A fazer |
 | 5 | Capítulo 3: almoço com fantasmas | A fazer |
@@ -126,7 +126,7 @@ dois como sistemas reutilizáveis. Espere minha aprovação antes de programar.
 
 **Pronto quando:** os testes reconhecem desenhos tortos de criança, rejeitam rabiscos aleatórios, e a sala reage a cada feitiço.
 
-> Conferida no computador. Falta jogar a aula inteira no celular.
+> Aprovada pelo Mário. Conferir na versão publicada o modo avião.
 
 **Pedido:**
 

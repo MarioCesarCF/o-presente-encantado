@@ -1,6 +1,6 @@
 # fase-3-feiticos — Aula de feitiços e o leque
 
-**Estado:** `implementado` · 2026-12-26
+**Estado:** `verificado` · 2026-12-26
 
 ## Pedido
 
