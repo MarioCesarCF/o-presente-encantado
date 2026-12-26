@@ -1,4 +1,5 @@
 {
   "heroina": { "nome": "{heroina}", "retrato": "retrato-heroina" },
+  "bartolomeu": { "nome": "Seu Bartolomeu", "retrato": "retrato-bartolomeu" },
   "diretor": { "nome": "Diretor Jequitibá", "retrato": "retrato-diretor" }
 }

@@ -1,8 +1,14 @@
 import Phaser from 'phaser';
 import './estilo.css';
+import visoes from './data/visoes-fantasma.json';
+import { Apresentacao } from './scenes/Apresentacao';
 import { Carregar } from './scenes/Carregar';
-import { DialogoTeste } from './scenes/DialogoTeste';
+import { CENAS } from './scenes/cenas';
+import { CorridaCorredor } from './scenes/CorridaCorredor';
+import { EncontroFantasma } from './scenes/EncontroFantasma';
+import { EscolherNome } from './scenes/EscolherNome';
 import { Titulo } from './scenes/Titulo';
+import { UmAnoDepois } from './scenes/UmAnoDepois';
 import { TELA } from './ui/tema';
 
 const jogo = new Phaser.Game({
@@ -17,7 +23,16 @@ const jogo = new Phaser.Game({
     width: TELA.largura,
     height: TELA.altura,
   },
-  scene: [Carregar, Titulo, DialogoTeste],
+  dom: { createContainer: true }, // para o campo do nome
+  scene: [
+    Carregar,
+    Titulo,
+    EscolherNome,
+    Apresentacao,
+    CorridaCorredor,
+    new EncontroFantasma(CENAS.encontro, visoes.heroina),
+    UmAnoDepois,
+  ],
 });
 
 // Na vertical, o CSS mostra "Vire o aparelho" por cima e o jogo espera.

@@ -5,7 +5,7 @@ Cada fase termina com algo que dá para jogar no celular. As fases 0 a 3 formam 
 | Fase | Entrega | Situação |
 | --- | --- | --- |
 | 0 | Base do projeto, instalada e offline no aparelho | Pronta |
-| 1 | Prólogo: a corrida e o fantasma | A fazer |
+| 1 | Prólogo: a corrida e o fantasma | Feita; falta testar no celular |
 | 2 | Capítulo 1: o presente e o diretor | A fazer |
 | 3 | Capítulo 2, parte 1: aula de feitiços e leque | A fazer |
 | — | **Teste com a jogadora** | A fazer |
@@ -58,18 +58,20 @@ Espere minha aprovação antes de programar.
 
 **Objetivo:** apresentar a heroína, ensinar a se mover e esconder a cena que explica o mistério.
 
-- [ ] Tela "Qual é o seu nome?", com limite de 12 letras, contador e botão de confirmar
-- [ ] Nome aplicado em todas as falas e mantido ao continuar o jogo
+- [x] Tela "Qual é o seu nome?", com limite de 12 letras, contador e botão de confirmar
+- [x] Nome aplicado em todas as falas e mantido ao continuar o jogo
 - [ ] Campo visível com o teclado do celular aberto
-- [ ] Apresentação curta da heroína e da escola
-- [ ] Corrida no corredor: ela corre sozinha e a jogadora toca para pular
-- [ ] Obstáculos leves; tropeçar só atrasa um pouco
-- [ ] Encontro com Seu Bartolomeu, risada e brincadeira
-- [ ] Ao fundo, a menina de óculos derruba o caderno roxo, sem nenhum destaque
-- [ ] Passagem para "Um ano depois"
-- [ ] Marcar no salvamento que o prólogo foi visto, para reutilizar a cena no diário
+- [x] Apresentação curta da heroína e da escola
+- [x] Corrida no corredor: ela corre sozinha e a jogadora toca para pular
+- [x] Obstáculos leves; tropeçar só atrasa um pouco
+- [x] Encontro com Seu Bartolomeu, risada e brincadeira
+- [x] Ao fundo, a menina de óculos derruba o caderno roxo, sem nenhum destaque
+- [x] Passagem para "Um ano depois"
+- [x] Marcar no salvamento que o prólogo foi visto, para reutilizar a cena no diário
 
 **Pronto quando:** nomes com acento e com 12 letras cabem em todas as falas, uma criança entende o pulo sem ajuda, a fase dura entre 1 e 2 minutos, e a menina ao fundo aparece sem chamar atenção.
+
+> Falta conferir no Motorola: o campo do nome com o teclado aberto. E, vendo uma criança jogar, se o pulo se explica sozinho.
 
 **Pedido:**
 

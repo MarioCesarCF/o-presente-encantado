@@ -1,8 +1,0 @@
-[
-  { "id": "teste-01", "quem": "diretor", "texto": "Seja bem-vinda à Escola Ipê-Dourado, {heroina}!" },
-  { "id": "teste-02", "quem": "heroina", "texto": "Oi! Eu sou a {heroina}. Isto aqui é só um teste, né?" },
-  { "id": "teste-03", "quem": "diretor", "texto": "Isso mesmo. Toque na tela para passar cada fala." },
-  { "id": "teste-04", "quem": "heroina", "texto": "E se eu fechar o jogo bem agora, no meio da conversa?" },
-  { "id": "teste-05", "quem": "diretor", "texto": "Pode fechar, {heroina}! Depois, toque em Continuar e voltamos para esta fala." },
-  { "id": "teste-06", "quem": "heroina", "texto": "Que mágico! Então, até a aventura de verdade!" }
-]

@@ -1,0 +1,9 @@
+[
+  { "id": "encontro-01", "quem": "heroina", "texto": "Ai! Hihihi! Que cosquinha geladinha!" },
+  { "id": "encontro-02", "quem": "bartolomeu", "texto": "Hohoho! Você passou bem no meio da minha barriga!" },
+  { "id": "encontro-03", "quem": "heroina", "texto": "Desculpa! Hahaha! Eu nunca tinha atravessado um fantasma!" },
+  { "id": "encontro-04", "quem": "bartolomeu", "texto": "E eu não ria assim há uns cem anos! Eu sou o Seu Bartolomeu." },
+  { "id": "encontro-05", "quem": "heroina", "texto": "E eu sou a {heroina}! Estou atrasada para a aula!" },
+  { "id": "encontro-06", "quem": "bartolomeu", "texto": "Conheço um atalho, {heroina}! Quem chegar por último é meia furada!" },
+  { "id": "encontro-07", "quem": "heroina", "texto": "Ei, me espera! Hahaha!" }
+]

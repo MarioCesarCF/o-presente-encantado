@@ -27,6 +27,25 @@ body {
   height: 100%;
 }
 
+/* Campo do nome, em pixels da base de 1280 × 720: o Phaser aplica a escala da tela. */
+.nome input {
+  box-sizing: border-box;
+  width: 560px;
+  height: 96px;
+  padding: 0 28px;
+  border: 5px solid #3a2866;
+  border-radius: 28px;
+  background: #fff;
+  color: #3a2866;
+  font: 52px 'Baloo Aviso', sans-serif;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.nome input:focus {
+  outline: 7px solid #ffc93c;
+}
+
 #vire {
   display: none;
   position: fixed;

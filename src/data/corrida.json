@@ -1,0 +1,26 @@
+{
+  "obstaculos": [
+    { "tipo": "balde", "x": 1500 },
+    { "tipo": "livros", "x": 2700 },
+    { "tipo": "balde", "x": 3800 },
+    { "tipo": "balde", "x": 4800 },
+    { "tipo": "livros", "x": 5900 },
+    { "tipo": "balde", "x": 6800 },
+    { "tipo": "livros", "x": 7650 },
+    { "tipo": "balde", "x": 8800 },
+    { "tipo": "livros", "x": 9700 },
+    { "tipo": "balde", "x": 10500 },
+    { "tipo": "balde", "x": 11300 },
+    { "tipo": "livros", "x": 12300 }
+  ],
+  "figurantes": [
+    { "quem": "aluno-1", "x": 1050 },
+    { "quem": "aluno-3", "x": 3350 },
+    { "quem": "aluno-2", "x": 3440 },
+    { "quem": "aluno-2", "x": 6300 },
+    { "quem": "aluno-1", "x": 8250 },
+    { "quem": "aluno-3", "x": 8340 },
+    { "quem": "aluno-1", "x": 11850 }
+  ],
+  "chegada": 13300
+}

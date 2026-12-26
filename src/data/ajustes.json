@@ -1,5 +1,17 @@
 {
   "transicaoMs": 350,
   "esperaEntreFalasMs": 200,
-  "volumePlim": 0.25
+  "volumeSons": 0.25,
+  "corrida": {
+    "velocidade": 420,
+    "velocidadeTropeco": 170,
+    "tropecoMs": 700,
+    "alturaPulo": 190,
+    "duracaoPuloMs": 850,
+    "toqueAdiantadoMs": 220,
+    "distanciaEnsino": 150,
+    "folgaAltura": 20,
+    "meiaLarguraHeroina": 20
+  },
+  "umAnoDepoisBotaoMs": 1800
 }

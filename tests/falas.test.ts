@@ -12,8 +12,10 @@ import {
   type Personagem,
   quebrarLinhas,
 } from '../src/systems/falas';
+import { filtrarNome, TAMANHO_NOME } from '../src/systems/nome';
 
-const NOME_LARGO = 'WWWWWWWWWWWW';
+// Nesta fonte, o "m" e o "Æ" são um pouco mais largos que o "W".
+const NOMES_LARGOS = ['W', 'm', 'Æ'].map((letra) => letra.repeat(TAMANHO_NOME.maximo));
 
 // Todo arquivo src/data/falas-*.json entra no teste sozinho.
 const arquivos = import.meta.glob<{ id: string; quem: string; texto: string }[]>('../src/data/falas-*.json', {
@@ -50,12 +52,22 @@ describe('falas do jogo', () => {
     expect(new Set(falas.map((f) => f.id)).size).toBe(falas.length);
   });
 
-  it.each(falas)('$id cabe em 2 linhas com o nome mais largo', (fala) => {
-    const linhas = linhasDaFala(fala, NOME_LARGO);
-    expect(linhas.length).toBeLessThanOrEqual(MEDIDAS_FALA.maximoLinhas);
-    for (const linha of linhas) {
-      expect(medirTexto(linha, MEDIDAS_FALA.tamanhoTexto, 'normal')).toBeLessThanOrEqual(MEDIDAS_FALA.larguraTexto);
+  it('nenhuma letra permitida no nome é mais larga que as do teste', () => {
+    for (const peso of ['normal', 'forte'] as const) {
+      const permitidas = Object.entries(metricas[peso]).filter(([letra]) => filtrarNome(`a${letra}`).length === 2);
+      const maior = Math.max(...permitidas.map(([, largura]) => largura));
+      expect(maior).toBeLessThanOrEqual(Math.max(metricas[peso].W, metricas[peso].m, metricas[peso]['Æ']));
     }
+  });
+
+  describe.each([...NOMES_LARGOS, 'Conceição'])('com o nome %s', (nome) => {
+    it.each(falas)('$id cabe em 2 linhas', (fala) => {
+      const linhas = linhasDaFala(fala, nome);
+      expect(linhas.length).toBeLessThanOrEqual(MEDIDAS_FALA.maximoLinhas);
+      for (const linha of linhas) {
+        expect(medirTexto(linha, MEDIDAS_FALA.tamanhoTexto, 'normal')).toBeLessThanOrEqual(MEDIDAS_FALA.larguraTexto);
+      }
+    });
   });
 
   it.each(falas)('$id só usa letras que a fonte tem e nunca o nome direto', (fala) => {
@@ -66,8 +78,10 @@ describe('falas do jogo', () => {
   });
 
   it.each(Object.keys(personagens) as Personagem[])('o nome de %s cabe na etiqueta', (quem) => {
-    const largura = medirTexto(nomeDe(quem, NOME_LARGO), MEDIDAS_FALA.tamanhoNome, 'forte');
-    expect(largura).toBeLessThanOrEqual(MEDIDAS_FALA.larguraNome);
+    for (const nome of NOMES_LARGOS) {
+      const largura = medirTexto(nomeDe(quem, nome), MEDIDAS_FALA.tamanhoNome, 'forte');
+      expect(largura).toBeLessThanOrEqual(MEDIDAS_FALA.larguraNome);
+    }
   });
 
   it('recusa personagem desconhecido', () => {

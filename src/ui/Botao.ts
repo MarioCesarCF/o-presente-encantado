@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { tocarPlim } from '../systems/audio';
+import { tocarSom } from '../systems/audio';
 import { BOTAO_MINIMO, CORES, FONTES } from './tema';
 
 export interface OpcoesBotao {
@@ -56,7 +56,7 @@ export class Botao extends Phaser.GameObjects.Container {
   acionar(): void {
     const jogo = this.scene.game; // a ação pode destruir o botão
     this.aoTocar();
-    tocarPlim(jogo);
+    tocarSom(jogo, 'plim');
   }
 
   destacar(ligado: boolean): void {

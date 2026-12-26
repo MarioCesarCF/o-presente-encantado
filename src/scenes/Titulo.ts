@@ -66,8 +66,8 @@ export class Titulo extends Phaser.Scene {
   }
 
   private comecar(): void {
-    salvamento.gravarProgresso({ cena: CENAS.dialogoTeste, fala: 0 });
-    irPara(this, CENAS.dialogoTeste);
+    // O jogo guardado só é trocado quando ela confirma o nome.
+    irPara(this, CENAS.escolherNome);
   }
 
   private perguntarRecomeco(): void {

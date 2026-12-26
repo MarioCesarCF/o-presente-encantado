@@ -7,6 +7,8 @@ export interface Fala {
   id: string;
   quem: Personagem;
   texto: string;
+  /** Imagem que aparece junto com a fala. */
+  desenho?: string;
 }
 
 /** Medidas da caixa de fala, na base de 1280 × 720. */
@@ -19,10 +21,10 @@ export const MEDIDAS_FALA = {
 } as const;
 
 /** Confere os dados do JSON e devolve com os tipos certos. */
-export function lerFalas(dados: { id: string; quem: string; texto: string }[]): Fala[] {
-  return dados.map(({ id, quem, texto }) => {
+export function lerFalas(dados: { id: string; quem: string; texto: string; desenho?: string }[]): Fala[] {
+  return dados.map(({ id, quem, texto, desenho }) => {
     if (!(quem in personagens)) throw new Error(`Fala ${id}: personagem desconhecido "${quem}"`);
-    return { id, quem: quem as Personagem, texto };
+    return { id, quem: quem as Personagem, texto, desenho };
   });
 }
 

@@ -18,35 +18,61 @@ describe('progresso', () => {
     expect(memoria().salvamento.lerProgresso()).toBeNull();
   });
 
-  it('lembra onde parou', () => {
+  it('lembra o nome e onde parou depois de fechar o jogo', () => {
+    const { dados, salvamento } = memoria();
+    salvamento.comecar('Zoé');
+    salvamento.gravarProgresso({ cena: 'encontro', fala: 3 });
+    const reaberto = memoria(Object.fromEntries(dados)).salvamento;
+    expect(reaberto.lerProgresso()).toEqual({ nome: 'Zoé', cena: 'encontro', fala: 3, prologoVisto: false });
+    expect(reaberto.lerNome()).toBe('Zoé');
+  });
+
+  it('mantém a marca do prólogo ao avançar e a limpa em um jogo novo', () => {
     const { salvamento } = memoria();
-    salvamento.gravarProgresso({ cena: 'dialogo-teste', fala: 3 });
-    expect(salvamento.lerProgresso()).toEqual({ cena: 'dialogo-teste', fala: 3 });
+    salvamento.comecar('Zoé');
+    salvamento.gravarProgresso({ cena: 'um-ano-depois', fala: 0, prologoVisto: true });
+    salvamento.gravarProgresso({ fala: 1 });
+    expect(salvamento.lerProgresso()?.prologoVisto).toBe(true);
+    salvamento.comecar('Bia');
+    expect(salvamento.lerProgresso()).toEqual({ nome: 'Bia', cena: 'apresentacao', fala: 0, prologoVisto: false });
   });
 
   it('grava a versão do formato', () => {
     const { dados, salvamento } = memoria();
-    salvamento.gravarProgresso({ cena: 'dialogo-teste', fala: 0 });
-    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 1 });
+    salvamento.comecar('Zoé');
+    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 2 });
   });
 
   it('apaga', () => {
     const { salvamento } = memoria();
-    salvamento.gravarProgresso({ cena: 'dialogo-teste', fala: 3 });
+    salvamento.comecar('Zoé');
     salvamento.apagarProgresso();
     expect(salvamento.lerProgresso()).toBeNull();
   });
 
+  const certo = { versao: 2, nome: 'Zoé', cena: 'corrida', fala: 0, prologoVisto: false };
+  const com = (mudanca: object) => JSON.stringify({ ...certo, ...mudanca });
+
+  it('aceita o modelo usado nos casos inválidos', () => {
+    expect(memoria({ [CHAVE]: com({}) }).salvamento.lerProgresso()).not.toBeNull();
+  });
+
   it.each([
-    ['texto cortado', '{"versao":1,"cena":'],
+    ['texto cortado', '{"versao":2,"cena":'],
     ['nulo', 'null'],
     ['lista', '[]'],
-    ['sem versão', '{"cena":"dialogo-teste","fala":1}'],
-    ['versão futura', '{"versao":99,"cena":"dialogo-teste","fala":1}'],
-    ['cena que não existe', '{"versao":1,"cena":"lua","fala":1}'],
-    ['fala negativa', '{"versao":1,"cena":"dialogo-teste","fala":-1}'],
-    ['fala quebrada', '{"versao":1,"cena":"dialogo-teste","fala":1.5}'],
-    ['fala em texto', '{"versao":1,"cena":"dialogo-teste","fala":"1"}'],
+    ['sem versão', com({ versao: undefined })],
+    ['versão da Fase 0', '{"versao":1,"cena":"dialogo-teste","fala":1}'],
+    ['versão futura', com({ versao: 99 })],
+    ['cena que não existe', com({ cena: 'lua' })],
+    ['fala negativa', com({ fala: -1 })],
+    ['fala quebrada', com({ fala: 1.5 })],
+    ['fala em texto', com({ fala: '1' })],
+    ['sem nome', com({ nome: undefined })],
+    ['nome curto', com({ nome: 'Z' })],
+    ['nome comprido', com({ nome: 'Z'.repeat(13) })],
+    ['nome com símbolo', com({ nome: '<b>Zoé' })],
+    ['marca do prólogo em texto', com({ prologoVisto: 'sim' })],
   ])('ignora salvamento inválido: %s', (_nome, texto) => {
     expect(memoria({ [CHAVE]: texto }).salvamento.lerProgresso()).toBeNull();
   });
@@ -64,13 +90,14 @@ describe('som', () => {
   });
 });
 
-it('não trava quando o navegador bloqueia o armazenamento', () => {
+it('não trava quando o navegador bloqueia o armazenamento, e o nome vale até fechar', () => {
   const salvamento = new Salvamento(() => {
     throw new Error('bloqueado');
   });
-  expect(() => salvamento.gravarProgresso({ cena: 'dialogo-teste', fala: 1 })).not.toThrow();
-  expect(() => salvamento.apagarProgresso()).not.toThrow();
-  expect(() => salvamento.gravarSomLigado(false)).not.toThrow();
   expect(salvamento.lerProgresso()).toBeNull();
+  expect(() => salvamento.comecar('Zoé')).not.toThrow();
+  expect(() => salvamento.gravarSomLigado(false)).not.toThrow();
+  expect(salvamento.lerNome()).toBe('Zoé');
+  expect(() => salvamento.apagarProgresso()).not.toThrow();
   expect(salvamento.lerSomLigado()).toBe(true);
 });
