@@ -6,7 +6,7 @@ Cada fase termina com algo que dá para jogar no celular. As fases 0 a 3 formam 
 | --- | --- | --- |
 | 0 | Base do projeto, instalada e offline no aparelho | Pronta |
 | 1 | Prólogo: a corrida e o fantasma | Pronta |
-| 2 | Capítulo 1: o presente e o diretor | Feita; falta testar no celular |
+| 2 | Capítulo 1: o presente e o diretor | Pronta |
 | 3 | Capítulo 2, parte 1: aula de feitiços e leque | A fazer |
 | — | **Teste com a jogadora** | A fazer |
 | 4 | Capítulo 2, parte 2: aula de transformação | A fazer |
@@ -93,8 +93,6 @@ de vista da Violeta. Espere minha aprovação antes de programar.
 - [x] Caderno de pistas com o objetivo atual, escrito em uma frase
 
 **Pronto quando:** dá para rever o bilhete a qualquer momento e o próximo objetivo está sempre claro.
-
-> Falta conferir no Motorola: o toque nos objetos da sala e a leitura do bilhete.
 
 **Pedido:**
 
