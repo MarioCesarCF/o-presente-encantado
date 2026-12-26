@@ -4,7 +4,7 @@ Cada fase termina com algo que dá para jogar no celular. As fases 0 a 3 formam 
 
 | Fase | Entrega | Situação |
 | --- | --- | --- |
-| 0 | Base do projeto, instalada e offline no aparelho | Pronta no computador; falta publicar e testar no celular |
+| 0 | Base do projeto, instalada e offline no aparelho | Pronta |
 | 1 | Prólogo: a corrida e o fantasma | A fazer |
 | 2 | Capítulo 1: o presente e o diretor | A fazer |
 | 3 | Capítulo 2, parte 1: aula de feitiços e leque | A fazer |

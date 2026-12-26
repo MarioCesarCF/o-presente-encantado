@@ -68,6 +68,8 @@ No Chrome ou no Edge, use o botão de instalar na barra de endereço.
 
 ## Teste em modo avião
 
+Fase 0: passou no Motorola em 26/12/2026. Repita a lista quando mudar algo da instalação.
+
 - [ ] Fechar o jogo e ligar o modo avião, com o Wi-Fi também desligado
 - [ ] Abrir pelo ícone: a tela de título aparece em tela cheia
 - [ ] Tocar em Jogar e avançar algumas falas
