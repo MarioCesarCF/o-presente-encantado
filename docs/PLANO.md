@@ -5,7 +5,7 @@ Cada fase termina com algo que dá para jogar no celular. As fases 0 a 3 formam 
 | Fase | Entrega | Situação |
 | --- | --- | --- |
 | 0 | Base do projeto, instalada e offline no aparelho | Pronta |
-| 1 | Prólogo: a corrida e o fantasma | Feita; falta testar no celular |
+| 1 | Prólogo: a corrida e o fantasma | Pronta |
 | 2 | Capítulo 1: o presente e o diretor | A fazer |
 | 3 | Capítulo 2, parte 1: aula de feitiços e leque | A fazer |
 | — | **Teste com a jogadora** | A fazer |
@@ -60,7 +60,7 @@ Espere minha aprovação antes de programar.
 
 - [x] Tela "Qual é o seu nome?", com limite de 12 letras, contador e botão de confirmar
 - [x] Nome aplicado em todas as falas e mantido ao continuar o jogo
-- [ ] Campo visível com o teclado do celular aberto
+- [x] Campo visível com o teclado do celular aberto
 - [x] Apresentação curta da heroína e da escola
 - [x] Corrida no corredor: ela corre sozinha e a jogadora toca para pular
 - [x] Obstáculos leves; tropeçar só atrasa um pouco
@@ -71,7 +71,7 @@ Espere minha aprovação antes de programar.
 
 **Pronto quando:** nomes com acento e com 12 letras cabem em todas as falas, uma criança entende o pulo sem ajuda, a fase dura entre 1 e 2 minutos, e a menina ao fundo aparece sem chamar atenção.
 
-> Falta conferir no Motorola: o campo do nome com o teclado aberto. E, vendo uma criança jogar, se o pulo se explica sozinho.
+> Testada no Motorola. Se o pulo se explica sozinho, conferir no teste com a jogadora.
 
 **Pedido:**
 
