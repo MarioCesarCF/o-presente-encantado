@@ -6,8 +6,8 @@
       { "fala": "encontro-01" },
       { "fala": "encontro-02" },
       { "momento": "caderno", "fala": "encontro-03" },
-      { "fala": "encontro-04" },
-      { "momento": "acalma", "fala": "encontro-05" },
+      { "momento": "acalma", "fala": "encontro-04" },
+      { "fala": "encontro-05" },
       { "fala": "encontro-06" },
       { "momento": "fantasma-sai", "fala": "encontro-07" },
       { "momento": "heroina-sai" }

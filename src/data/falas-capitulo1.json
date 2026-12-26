@@ -17,6 +17,6 @@
   { "id": "diretoria-05", "quem": "diretor", "expressao": "preocupada", "texto": "Você tem alguma pista, {heroina}?" },
   { "id": "diretoria-06", "quem": "diretor", "expressao": "surpresa", "texto": "Curioso... Essa magia é mais velha que a minha barba." },
   { "id": "diretoria-07", "quem": "diretor", "expressao": "surpresa", "texto": "Hoje, só a usa quem é muito antigo ou quem gosta muito de coisas antigas." },
-  { "id": "diretoria-08", "quem": "diretor", "expressao": "decidida", "texto": "E quase ninguém gosta: dizem que é de péssimo gosto." },
+  { "id": "diretoria-08", "quem": "diretor", "expressao": "surpresa", "texto": "E quase ninguém gosta: dizem que é de péssimo gosto." },
   { "id": "diretoria-09", "quem": "heroina", "expressao": "decidida", "texto": "Então eu vou descobrir quem foi. Prometo!" }
 ]

@@ -2,5 +2,6 @@
   { "id": "apresentacao-01", "quem": "heroina", "texto": "Oi! Eu sou a {heroina}! Hoje é o meu primeiro dia na Escola Ipê-Dourado." },
   { "id": "apresentacao-02", "quem": "heroina", "texto": "É um castelo escondido entre as cachoeiras. Só acha quem tem magia!" },
   { "id": "apresentacao-03", "quem": "heroina", "texto": "Esta é a minha bolsinha. Tudo o que é importante eu guardo aqui.", "desenho": "bolsinha" },
-  { "id": "apresentacao-04", "quem": "heroina", "texto": "Ih, o sino! Estou atrasada para a minha primeira aula! Corre!", "desenho": "sino" }
+  { "id": "apresentacao-04", "quem": "heroina", "texto": "E este é o meu caderno. Nele eu anoto tudo o que eu preciso fazer!", "desenho": "caderno-pistas" },
+  { "id": "apresentacao-05", "quem": "heroina", "texto": "Ih, o sino! Estou atrasada para a minha primeira aula! Corre!", "desenho": "sino" }
 ]

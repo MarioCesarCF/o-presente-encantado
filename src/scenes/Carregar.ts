@@ -62,7 +62,7 @@ export class Carregar extends Phaser.Scene {
     for (const fantasma of ['bartolomeu', 'bartolomeu-ri']) {
       this.load.svg(fantasma, `imagens/${fantasma}.svg`, { width: 320, height: 400 });
     }
-    for (const objeto of ['balde', 'livros', 'sino', 'bolsinha']) {
+    for (const objeto of ['balde', 'livros', 'sino', 'bolsinha', 'caderno-pistas']) {
       this.load.svg(objeto, `imagens/${objeto}.svg`, { width: 250, height: 250 });
     }
     this.load.svg('caderno-roxo', 'imagens/caderno-roxo.svg', { width: 104, height: 128 });
