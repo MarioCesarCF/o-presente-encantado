@@ -7,7 +7,7 @@ Cada fase termina com algo que dá para jogar no celular. As fases 0 a 3 formam 
 | 0 | Base do projeto, instalada e offline no aparelho | Pronta |
 | 1 | Prólogo: a corrida e o fantasma | Pronta |
 | 2 | Capítulo 1: o presente e o diretor | Pronta |
-| 3 | Capítulo 2, parte 1: aula de feitiços e leque | A fazer |
+| 3 | Capítulo 2, parte 1: aula de feitiços e leque | Feita, falta testar no celular |
 | — | **Teste com a jogadora** | A fazer |
 | 4 | Capítulo 2, parte 2: aula de transformação | A fazer |
 | 5 | Capítulo 3: almoço com fantasmas | A fazer |
@@ -112,19 +112,21 @@ dois como sistemas reutilizáveis. Espere minha aprovação antes de programar.
 | Escudo | Triângulo | Bolha que segura tinta |
 | Vento | Vaivém, como quem abana um leque | O leque dourado se abre e solta uma rajada de arco-íris |
 
-- [ ] Reconhecedor de gestos com tolerância de tamanho, posição e sentido do traço
-- [ ] Rastro de arco-íris seguindo o dedo
-- [ ] Demonstração animada antes de cada tentativa
-- [ ] Vento por último, como descoberta: ela tira o leque da bolsinha e é ótima nisso
-- [ ] Efeitos engraçados do vento: voam papéis, chapéus e a peruca do professor
-- [ ] Dificuldade adaptável:
+- [x] Reconhecedor de gestos com tolerância de tamanho, posição e sentido do traço
+- [x] Rastro de arco-íris seguindo o dedo
+- [x] Demonstração animada antes de cada tentativa
+- [x] Vento por último, como descoberta: ela tira o leque da bolsinha e é ótima nisso
+- [x] Efeitos engraçados do vento: voam papéis, chapéus e a peruca do professor
+- [x] Dificuldade adaptável:
   - começa com 8 segundos
   - 2 erros seguidos: 12 segundos
   - 4 erros seguidos: sem limite e com linha-guia
   - 3 acertos seguidos: volta um nível
-- [ ] Modo de treino livre, para brincar com o leque sem objetivo
+- [x] Modo de treino livre, para brincar com o leque sem objetivo
 
 **Pronto quando:** os testes reconhecem desenhos tortos de criança, rejeitam rabiscos aleatórios, e a sala reage a cada feitiço.
+
+> Conferida no computador. Falta jogar a aula inteira no celular.
 
 **Pedido:**
 

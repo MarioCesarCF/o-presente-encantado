@@ -21,5 +21,15 @@
   "cadernoVazio": "Nenhuma pista ainda.",
   "voltar": "Voltar",
   "mostrar": "Mostrar",
-  "toqueNoLaco": "Toque no laço!"
+  "toqueNoLaco": "Toque no laço!",
+  "usar": "Usar",
+  "brincar": "Brincar",
+  "pegueLeque": "Abra a bolsinha!",
+  "feiticoErrou": "Quase! De novo!",
+  "treinoLivre": "Brinque à vontade!",
+  "feiticos": {
+    "luz": { "nome": "Luz", "instrucao": "Desenhe um círculo!" },
+    "escudo": { "nome": "Escudo", "instrucao": "Desenhe um triângulo!" },
+    "vento": { "nome": "Vento", "instrucao": "Abane: vai e vem!" }
+  }
 }

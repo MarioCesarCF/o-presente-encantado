@@ -11,14 +11,14 @@ import { CENAS } from './cenas';
 
 const MEIO = TELA.largura / 2;
 
-/** Fim do que já existe do jogo. A Fase 3 continua daqui, no capítulo 2. */
+/** Fim do que já existe do jogo. A Fase 4 continua daqui, na aula de transformação. */
 export class ContinuaEmBreve extends Phaser.Scene {
   constructor() {
-    super(CENAS.fimCapitulo1);
+    super(CENAS.fimAula);
   }
 
   create(): void {
-    salvamento.gravarProgresso({ cena: CENAS.fimCapitulo1, fala: 0, objetivo: 'descobrir-culpado' });
+    salvamento.gravarProgresso({ cena: CENAS.fimAula, fala: 0, objetivo: 'descobrir-culpado' });
     this.add.image(MEIO, TELA.altura / 2, 'fundo-escola');
     this.add.rectangle(MEIO, TELA.altura / 2, TELA.largura, TELA.altura, CORES.roxoEscuro, 0.72);
     soltarPetalas(this);

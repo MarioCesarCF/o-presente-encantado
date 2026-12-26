@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import ajustes from '../data/ajustes.json';
 import type { Ponto } from '../systems/spells/reconhecedor';
 
-const FAIXAS = [0xff4d5e, 0xff9a3c, 0xffd93c, 0x5fd66b, 0x4db4ff, 0x9b6bff];
+export const FAIXAS = [0xff4d5e, 0xff9a3c, 0xffd93c, 0x5fd66b, 0x4db4ff, 0x9b6bff];
 const BRILHO = 'brilho-rastro';
 const A = ajustes.feiticos.rastro;
 

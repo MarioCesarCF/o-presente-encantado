@@ -1,0 +1,14 @@
+[
+  { "id": "aula-chegada-01", "quem": "rabugildo", "texto": "Hoje é aula de feitiços. E ninguém ri das minhas bolinhas!" },
+  { "id": "aula-luz-01", "quem": "rabugildo", "expressao": "surpresa", "texto": "Quem apagou tudo? Desenhe um círculo e faça a Luz!" },
+  { "id": "aula-luz-02", "quem": "heroina", "expressao": "surpresa", "texto": "Professor... isso aí são brigadeiros escondidos?" },
+  { "id": "aula-luz-03", "quem": "rabugildo", "texto": "São... material de aula! Próximo feitiço!" },
+  { "id": "aula-escudo-01", "quem": "rabugildo", "expressao": "preocupada", "texto": "Cuidado, a planta vai espirrar! Um triângulo faz o Escudo!" },
+  { "id": "aula-escudo-02", "quem": "heroina", "texto": "Saúde, dona Planta!" },
+  { "id": "aula-vento-01", "quem": "rabugildo", "texto": "Agora o Vento, o mais difícil. Quase ninguém consegue!" },
+  { "id": "aula-vento-02", "quem": "heroina", "expressao": "decidida", "texto": "Vento? Eu tenho a coisa certa no bolsinho de dentro!" },
+  { "id": "aula-vento-03", "quem": "heroina", "expressao": "decidida", "texto": "Meu leque! É só abanar: vai e vem, vai e vem!" },
+  { "id": "aula-vento-04", "quem": "rabugildo", "expressao": "surpresa", "texto": "Minha peruca! Quer dizer... meu cabelo natural!" },
+  { "id": "aula-fim-01", "quem": "rabugildo", "texto": "Hum. Foi o melhor Vento que eu já vi. Não conte a ninguém." },
+  { "id": "aula-fim-02", "quem": "heroina", "expressao": "decidida", "texto": "Com o meu leque, ninguém me segura!" }
+]

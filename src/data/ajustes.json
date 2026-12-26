@@ -18,6 +18,16 @@
   "fumacaMs": 700,
   "feiticos": {
     "esperaSoltarMs": 550,
+    "esperaReconhecidoMs": 220,
+    "dificuldade": { "temposMs": [8000, 12000], "errosParaAjudar": [2, 4], "acertosParaVoltar": 3 },
+    "aula": {
+      "acertos": { "luz": 2, "escudo": 2, "vento": 3 },
+      "abanadasPorVento": 3,
+      "demonstracaoMs": 1700,
+      "erroMs": 1100,
+      "efeitoMs": 1700
+    },
+    "voo": { "impulso": 900, "subida": 420, "gravidade": 520, "arrasto": 1.6, "voltarMs": 2600 },
     "tamanhoMinimo": 90,
     "saltoMaximo": 0.35,
     "aberturaMaxima": 0.3,

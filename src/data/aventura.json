@@ -1,6 +1,7 @@
 {
   "itens": {
-    "bilhete": { "nome": "Bilhete", "imagem": "bilhete", "texto": "“Para {heroina}. Um presente que você nunca vai esquecer.”" }
+    "bilhete": { "nome": "Bilhete", "imagem": "bilhete", "texto": "“Para {heroina}. Um presente que você nunca vai esquecer.”" },
+    "leque": { "nome": "Leque", "imagem": "leque", "texto": "Meu leque: é só abanar!" }
   },
   "pistas": {
     "tinta-roxa": { "imagem": "bilhete", "texto": "O bilhete foi escrito com tinta roxa." },
@@ -10,6 +11,7 @@
     "ver-mesa": "Veja o que tem na sua mesa.",
     "pegar-bilhete": "Pegue o bilhete.",
     "mostrar-bilhete": "Mostre o bilhete ao diretor.",
+    "aprender-feiticos": "Aprenda os três feitiços.",
     "descobrir-culpado": "Descubra quem mandou o presente."
   }
 }

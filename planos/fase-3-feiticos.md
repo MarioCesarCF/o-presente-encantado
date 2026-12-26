@@ -1,6 +1,6 @@
 # fase-3-feiticos — Aula de feitiços e o leque
 
-**Estado:** `planejado` · 2026-12-26
+**Estado:** `implementado` · 2026-12-26
 
 ## Pedido
 
@@ -42,7 +42,7 @@ Nível: leve
 - O círculo e o triângulo são avaliados um instante depois de levantar o dedo, para aceitar o
   triângulo feito em três riscos. Só o primeiro dedo na tela desenha.
 - Cada feitiço só aceita o próprio gesto. Outro gesto conta como erro, com fumacinha engraçada.
-- Tempo esgotado conta como erro. Com um painel aberto, o relógio para.
+- Tempo esgotado conta como erro, mas quem já está desenhando pode terminar. Com um painel aberto, o relógio para.
 - "3 acertos seguidos: volta um nível" soma acertos de feitiços diferentes. A dificuldade não é
   salva: ao reabrir, começa em 8 segundos.
 - Sair no meio volta ao começo do feitiço em que ela estava.
@@ -62,31 +62,31 @@ Nível: leve
 7. [x] `src/ui/areaDesenho.ts` — junta toque, rastro e reconhecedor; um traço que começa em botão não desenha
 8. [x] `src/scenes/TesteFeiticos.ts` — mostra o que foi entendido e o motivo; botão que copia o traço, também em endereço sem HTTPS (Q8); guarda vários e copia todos juntos
 9. [x] `src/scenes/Carregar.ts` — abre a tela de teste com `#feiticos` no endereço, só no modo de desenvolvimento
-10. [ ] `tests/desenhos.json` — traços reais que o Mário mandar, com o resultado esperado; entram no teste do item 4
+10. [-] não foi preciso: o Mário aprovou os gestos sem mandar desenhos. `tests/desenhos.json` — traços reais que o Mário mandar, com o resultado esperado; entram no teste do item 4
 
 **Parada obrigatória:** commit da etapa, teste do Mário no celular e aprovação antes de seguir.
 
 ### Etapa B — a aula
 
-11. [ ] `src/systems/spells/dificuldade.ts` — níveis 8 s, 12 s e sem limite com linha-guia; serve também ao duelo da Fase 7
-12. [ ] `tests/dificuldade.test.ts` — 2 e 4 erros seguidos, volta com 3 acertos, acerto zera a contagem de erros
-13. [ ] `public/assets/imagens/` — leque aberto e fechado, vela, brigadeiros, papel, chapéu, peruca, professor pintado sem chapéu e careca; registrar chaves em `Carregar.ts`
-14. [ ] `src/scenes/salaDeAula.ts` — permitir a sala pintada sem o presente na mesa; `Sala` e `SalaPintada` ficam iguais
-15. [ ] `src/ui/demonstracao.ts` — mãozinha que desenha o gesto com o rastro; o mesmo caminho vira a linha-guia
-16. [ ] `src/ui/efeitosFeiticos.ts` — clarão da Luz, bolha do Escudo, leque que se abre e rajada do Vento
-17. [ ] `src/systems/audio.ts` — sons de luz, escudo, vento (mais forte a cada abanada) e feitiço que falha
-18. [ ] `src/data/falas-aula-feiticos.json` — falas da seção abaixo
-19. [ ] `src/data/aventura.json` — item `leque` e objetivo `aprender-feiticos`
-20. [ ] `src/data/textos.json` — nomes dos feitiços, "Usar", "Brincar" e avisos da aula
-21. [ ] `src/scenes/AulaFeiticos.ts` — as três partes na ordem Luz, Escudo, Vento (Q3, Q4), com o pedido do leque (Q5)
-22. [ ] `src/scenes/TreinoLivre.ts` — sala com papéis e chapéus que voltam ao lugar; os três feitiços, sem relógio nem erro
-23. [ ] `src/scenes/Bolsinha.ts` — no leque, "Usar" quando a aula pede e "Brincar" depois da aula (Q6)
-24. [ ] `src/systems/salvamento.ts` — versão 4 com `aula-feiticos` e `fim-aula`; quem parou em `fim-capitulo-1` vai para a aula; `fala` guarda a parte da aula
-25. [ ] `tests/salvamento.test.ts` — conversão das versões 2 e 3 sem perder nome, itens e pistas
-26. [ ] `src/scenes/Diretoria.ts` — segue para a aula
-27. [ ] `src/scenes/ContinuaEmBreve.ts` — passa a ser o fim da aula
-28. [ ] `src/main.ts` e `src/scenes/cenas.ts` — registrar as cenas novas
-29. [ ] `docs/PLANO.md` — marcar o que foi feito e conferido
+11. [x] `src/systems/spells/dificuldade.ts` — níveis 8 s, 12 s e sem limite com linha-guia; serve também ao duelo da Fase 7
+12. [x] `tests/dificuldade.test.ts` — 2 e 4 erros seguidos, volta com 3 acertos, acerto zera a contagem de erros
+13. [x] `public/assets/imagens/` — leque aberto e fechado, vela, brigadeiros, papel, chapéu, peruca, professor pintado sem chapéu e careca; registrar chaves em `Carregar.ts`
+14. [~] divergiu: `salaDeAula.ts` não mudou; a sala com professor, chapéus e papéis ficou em `src/scenes/salaDosFeiticos.ts`. Era: `src/scenes/salaDeAula.ts` — permitir a sala pintada sem o presente na mesa; `Sala` e `SalaPintada` ficam iguais
+15. [x] `src/ui/demonstracao.ts` — mãozinha que desenha o gesto com o rastro; o mesmo caminho vira a linha-guia
+16. [x] `src/ui/efeitosFeiticos.ts`, `leque.ts`, `voadores.ts` e `velaTempo.ts` — clarão da Luz, bolha do Escudo, leque que se abre e rajada do Vento
+17. [x] `src/systems/audio.ts` — sons de luz, escudo, vento (mais forte a cada abanada) e feitiço que falha
+18. [x] `src/data/falas-aula-feiticos.json` — falas da seção abaixo
+19. [x] `src/data/aventura.json` — item `leque` e objetivo `aprender-feiticos`
+20. [x] `src/data/textos.json` — nomes dos feitiços, "Usar", "Brincar" e avisos da aula
+21. [x] `src/scenes/AulaFeiticos.ts` — as três partes na ordem Luz, Escudo, Vento (Q3, Q4), com o pedido do leque (Q5)
+22. [x] `src/scenes/TreinoLivre.ts` — sala com papéis e chapéus que voltam ao lugar; os três feitiços, sem relógio nem erro
+23. [x] `src/scenes/Bolsinha.ts` — no leque, "Usar" quando a aula pede e "Brincar" depois da aula (Q6)
+24. [x] `src/systems/salvamento.ts` — versão 4 com `aula-feiticos` e `fim-aula`; quem parou em `fim-capitulo-1` vai para a aula; `fala` guarda a parte da aula
+25. [x] `tests/salvamento.test.ts` — conversão das versões 2 e 3 sem perder nome, itens e pistas
+26. [x] `src/scenes/Diretoria.ts` — segue para a aula
+27. [x] `src/scenes/ContinuaEmBreve.ts` — passa a ser o fim da aula
+28. [x] `src/main.ts` e `src/scenes/cenas.ts` — registrar as cenas novas
+29. [x] `docs/PLANO.md` — marcar o que foi feito e conferido
 
 ### Falas propostas
 

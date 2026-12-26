@@ -21,7 +21,7 @@ export function abrirPainel(cena: Phaser.Scene, painel: string, dados: object = 
 export abstract class Painel extends Phaser.Scene {
   protected navegacao!: NavegacaoTeclado;
   protected botaoFechar!: Botao;
-  private origem = '';
+  protected origem = '';
 
   protected montar(origem: string, titulo: string, cor: number): void {
     this.origem = origem;

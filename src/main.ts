@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import './estilo.css';
 import visoes from './data/visoes-fantasma.json';
 import { Apresentacao } from './scenes/Apresentacao';
+import { AulaFeiticos } from './scenes/AulaFeiticos';
 import { Bolsinha } from './scenes/Bolsinha';
 import { Caderno } from './scenes/Caderno';
 import { Carregar } from './scenes/Carregar';
@@ -14,6 +15,7 @@ import { EscolherNome } from './scenes/EscolherNome';
 import { Sala } from './scenes/Sala';
 import { SalaPintada } from './scenes/SalaPintada';
 import { Titulo } from './scenes/Titulo';
+import { TreinoLivre } from './scenes/TreinoLivre';
 import { UmAnoDepois } from './scenes/UmAnoDepois';
 import { TELA } from './ui/tema';
 
@@ -41,10 +43,12 @@ const jogo = new Phaser.Game({
     Sala,
     SalaPintada,
     Diretoria,
+    AulaFeiticos,
     ContinuaEmBreve,
     // Os painéis abrem por cima das outras cenas, por isso vêm por último.
     Bolsinha,
     Caderno,
+    TreinoLivre,
   ],
 });
 

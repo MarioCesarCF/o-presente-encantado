@@ -11,7 +11,9 @@ export const CENAS = {
   sala: 'sala' satisfies CenaSalva,
   salaPintada: 'sala-pintada' satisfies CenaSalva,
   diretoria: 'diretoria' satisfies CenaSalva,
-  fimCapitulo1: 'fim-capitulo-1' satisfies CenaSalva,
+  aulaFeiticos: 'aula-feiticos' satisfies CenaSalva,
+  fimAula: 'fim-aula' satisfies CenaSalva,
   bolsinha: 'bolsinha',
   caderno: 'caderno',
+  treinoLivre: 'treino-livre',
 } as const;

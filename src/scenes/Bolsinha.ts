@@ -58,14 +58,16 @@ export class Bolsinha extends Painel {
       .setInteractive();
     criarCartaoItem(this, MEIO, 270, item);
     const mostra = item === pedido;
+    const brinca = item === 'leque' && !pedido;
+    const doisBotoes = mostra || brinca;
     const botoes = [
       new Botao(this, {
-        x: mostra ? MEIO - 205 : MEIO,
+        x: doisBotoes ? MEIO - 205 : MEIO,
         y: 540,
         largura: 370,
         icone: 'icone-voltar',
         texto: textos.voltar,
-        cor: mostra ? CORES.lilas : CORES.dourado,
+        cor: doisBotoes ? CORES.lilas : CORES.dourado,
         aoTocar: () => this.fechar(),
       }),
     ];
@@ -77,11 +79,29 @@ export class Bolsinha extends Painel {
           y: 540,
           largura: 370,
           icone: 'icone-jogar',
-          texto: textos.mostrar,
+          texto: item === 'leque' ? textos.usar : textos.mostrar,
           aoTocar: () => this.fechar(resposta),
         }),
       );
     }
+    if (brinca) {
+      botoes.push(
+        new Botao(this, {
+          x: MEIO + 205,
+          y: 540,
+          largura: 370,
+          icone: 'icone-jogar',
+          texto: textos.brincar,
+          aoTocar: () => this.brincar(),
+        }),
+      );
+    }
     this.navegacao.usar(botoes);
+  }
+
+  /** Troca a bolsinha pelo treino. A cena de baixo continua parada até ele fechar. */
+  private brincar(): void {
+    this.scene.launch(CENAS.treinoLivre, { origem: this.origem });
+    this.scene.stop();
   }
 }

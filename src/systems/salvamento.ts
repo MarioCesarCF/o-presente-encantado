@@ -6,7 +6,7 @@ import { nomeValido } from './nome';
 
 const CHAVE_PROGRESSO = 'presente-encantado:progresso';
 const CHAVE_SOM = 'presente-encantado:som';
-const VERSAO = 3;
+const VERSAO = 4;
 
 /** Cenas em que o jogo pode ser retomado. */
 export const CENAS_SALVAS = [
@@ -17,7 +17,8 @@ export const CENAS_SALVAS = [
   'sala',
   'sala-pintada',
   'diretoria',
-  'fim-capitulo-1',
+  'aula-feiticos',
+  'fim-aula',
 ] as const;
 export type CenaSalva = (typeof CENAS_SALVAS)[number];
 
@@ -25,7 +26,7 @@ export interface Progresso {
   /** Nome da heroína, escolhido pela jogadora. */
   nome: string;
   cena: CenaSalva;
-  /** Posição da fala atual dentro da cena. */
+  /** Posição da fala atual dentro da cena ou, na aula de feitiços, a parte em que ela está. */
   fala: number;
   /** Libera a cena do fantasma para o diário da Violeta. */
   prologoVisto: boolean;
@@ -127,9 +128,15 @@ function validar(dado: unknown): Progresso | null {
   return { nome, cena: cenaSalva, fala, prologoVisto, itens, pistas, objetivo };
 }
 
-/** A versão 2, da Fase 1, ainda não tinha bolsinha nem caderno. */
+/** Traz os jogos guardados nas fases anteriores, uma versão de cada vez. */
 function converter(dado: Record<string, unknown>): Record<string, unknown> {
-  return dado.versao === 2 ? { ...dado, versao: VERSAO, itens: [], pistas: [], objetivo: null } : dado;
+  // A Fase 1 ainda não tinha bolsinha nem caderno.
+  if (dado.versao === 2) return converter({ ...dado, versao: 3, itens: [], pistas: [], objetivo: null });
+  // A Fase 2 terminava em uma cena que não existe mais: a história segue para a aula.
+  if (dado.versao === 3) {
+    return { ...dado, versao: 4, cena: dado.cena === 'fim-capitulo-1' ? 'aula-feiticos' : dado.cena };
+  }
+  return dado;
 }
 
 export const salvamento = new Salvamento(() => localStorage);

@@ -1,0 +1,43 @@
+import type Phaser from 'phaser';
+import dados from '../data/sala.json';
+import { Voadores } from '../ui/voadores';
+import { montarSala, PROFESSOR } from './salaDeAula';
+
+export interface SalaDosFeiticos {
+  heroina: Phaser.GameObjects.Image;
+  planta: Phaser.GameObjects.Image;
+  voadores: Voadores;
+  papeis: Phaser.GameObjects.Image[];
+  chapeus: Phaser.GameObjects.Image[];
+  peruca: Phaser.GameObjects.Image;
+}
+
+/** A sala ainda pintada, com o professor e as coisas que o vento leva. */
+export function montarSalaDosFeiticos(cena: Phaser.Scene, voltam: boolean): SalaDosFeiticos {
+  const { objetos, heroina, presente } = montarSala(cena, true);
+  presente.setVisible(false);
+  const planta = objetos.find(({ imagem }) => imagem.texture.key === 'planta')?.imagem;
+  if (!planta) throw new Error('A sala precisa da planta');
+
+  const { x, y, largura, altura } = PROFESSOR;
+  cena.add.image(x, y, 'rabugildo-careca').setOrigin(0.5, 0.95).setDisplaySize(largura, altura).setFlipX(true);
+  // A peruca e o chapéu ficam por cima do professor careca, para o vento poder levar.
+  const peruca = cena.add.image(x, 284, 'peruca').setDisplaySize(88, 95).setFlipX(true);
+  const chapeus = [cena.add.image(x, 251, 'chapeu-rabugildo').setDisplaySize(102, 82).setFlipX(true)];
+  for (const aluno of dados.alunos) chapeus.push(cena.add.image(aluno.x, 268, 'chapeu-aluno').setDisplaySize(76, 63));
+
+  const papeis = [
+    [100, 352, -8],
+    [150, 350, 12],
+    [478, 350, -5],
+    [530, 351, 9],
+    [975, 350, 7],
+    [1160, 351, -10],
+    [1212, 350, 6],
+  ].map(([px, py, angulo]) => cena.add.image(px!, py!, 'papel').setDisplaySize(50, 40).setAngle(angulo!));
+
+  const voadores = new Voadores(cena, voltam);
+  for (const imagem of papeis) voadores.juntar(imagem, true);
+  for (const imagem of [...chapeus, peruca]) voadores.juntar(imagem, voltam);
+  return { heroina, planta, voadores, papeis, chapeus, peruca };
+}

@@ -45,6 +45,16 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   bilhete: [306, 210],
   'pista-magia': [200, 140],
   alvo: [100, 100],
+  'rabugildo-careca': [200, 350],
+  'chapeu-rabugildo': [210, 168],
+  peruca: [180, 195],
+  'chapeu-aluno': [180, 150],
+  papel: [150, 120],
+  vela: [120, 180],
+  chama: [90, 120],
+  brigadeiros: [270, 195],
+  leque: [480, 330],
+  'leque-fechado': [480, 330],
 };
 
 export class Carregar extends Phaser.Scene {

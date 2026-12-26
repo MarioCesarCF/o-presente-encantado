@@ -61,8 +61,8 @@ export class Diretoria extends Phaser.Scene {
         conversa.dizer(falas(6, 7, 8), () => {
           barra.anunciar('descobrir-culpado');
           conversa.dizer(falas(9), () => {
-            salvamento.gravarProgresso({ cena: CENAS.fimCapitulo1, fala: 0 });
-            irPara(this, CENAS.fimCapitulo1);
+            salvamento.gravarProgresso({ cena: CENAS.aulaFeiticos, fala: 0 });
+            irPara(this, CENAS.aulaFeiticos);
           });
         });
       };
