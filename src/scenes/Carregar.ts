@@ -83,6 +83,11 @@ export class Carregar extends Phaser.Scene {
 
   create(): void {
     aplicarSomSalvo(this.game);
+    // Tela para testar os gestos com o dedo. O build publicado fica sem ela.
+    if (import.meta.env.DEV && location.hash === '#feiticos') {
+      void import('./TesteFeiticos').then(({ TesteFeiticos }) => this.scene.add('teste-feiticos', TesteFeiticos, true));
+      return;
+    }
     this.scene.start(CENAS.titulo);
   }
 }

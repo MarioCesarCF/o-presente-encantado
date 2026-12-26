@@ -15,5 +15,25 @@
   },
   "umAnoDepoisBotaoMs": 1800,
   "faixaObjetivoMs": 4500,
-  "fumacaMs": 700
+  "fumacaMs": 700,
+  "feiticos": {
+    "esperaSoltarMs": 550,
+    "tamanhoMinimo": 90,
+    "saltoMaximo": 0.35,
+    "aberturaMaxima": 0.3,
+    "voltaRegularMinima": 0.8,
+    "circulo": { "perimetroMaximo": 15.6, "trianguloMaximo": 0.64, "raioVariaMaximo": 0.3, "voltasMaximas": 3.3 },
+    "triangulo": { "perimetroMaximo": 42, "trianguloMinimo": 0.7, "voltasMaximas": 1.5 },
+    "vaivem": { "inversoesMinimas": 2, "passadaMinima": 0.6, "passadaCurta": 0.12, "parelho": 0.75, "capricho": 0.85 },
+    "abanada": {
+      "passadaMinima": 110,
+      "retorno": 28,
+      "voltaOposta": 0.68,
+      "curvaMaxima": 1.35,
+      "pausaMaximaMs": 1300,
+      "velocidadeFraca": 0.4,
+      "velocidadeForte": 2.4
+    },
+    "rastro": { "larguraFaixa": 7, "vidaFormaMs": 6000, "vidaVentoMs": 650, "sumirMs": 500, "distanciaPontos": 6 }
+  }
 }
