@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { aplicarSomSalvo } from '../systems/audio';
+import { EXPRESSOES, heroinaDePe } from '../systems/falas';
 import { FONTES, TELA } from '../ui/tema';
 import { CENAS } from './cenas';
 import { CORREDOR } from './corredor';
@@ -13,6 +14,7 @@ const PESSOAS = [
   'heroina-corre-3',
   'heroina-pula',
   'heroina-ri',
+  ...EXPRESSOES.map(heroinaDePe),
   'violeta-espera',
   'violeta-susto',
   'aluno-1',
@@ -38,7 +40,7 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   'presente-aberto': [240, 240],
   rabugildo: [200, 350],
   'rabugildo-pintado': [200, 350],
-  diretor: [320, 320],
+  diretor: [450, 390],
   'mesa-diretor': [576, 216],
   bilhete: [306, 210],
   'pista-magia': [200, 140],
@@ -70,7 +72,8 @@ export class Carregar extends Phaser.Scene {
     }
     this.load.svg('icone-bolsinha', 'imagens/bolsinha.svg', { width: 128, height: 128 });
     this.load.svg('icone-caderno', 'imagens/caderno-pistas.svg', { width: 128, height: 128 });
-    for (const quem of ['heroina', 'bartolomeu', 'rabugildo', 'diretor']) {
+    const rostos = EXPRESSOES.map((e) => `heroina-${e}`);
+    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor']) {
       this.load.svg(`retrato-${quem}`, `imagens/retrato-${quem}.svg`, { width: 340, height: 340 });
     }
     for (const icone of ICONES) {

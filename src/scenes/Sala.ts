@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import dadosFalas from '../data/falas-capitulo1.json';
 import textos from '../data/textos.json';
 import { tocarSom } from '../systems/audio';
-import { buscarFalas } from '../systems/falas';
+import { buscarFalas, heroinaDePe } from '../systems/falas';
 import { salvamento } from '../systems/salvamento';
 import { BarraAventura } from '../ui/BarraAventura';
 import { criarCartaoItem } from '../ui/cartaoItem';
@@ -34,7 +34,7 @@ export class Sala extends Phaser.Scene {
   create(): void {
     salvamento.gravarProgresso({ cena: CENAS.sala, fala: 0, objetivo: 'ver-mesa' });
     this.sala = montarSala(this, false);
-    const { objetos, presente } = this.sala;
+    const { objetos, heroina, presente } = this.sala;
     this.tweens.add({
       targets: presente,
       angle: { from: -5, to: 5 },
@@ -46,6 +46,7 @@ export class Sala extends Phaser.Scene {
       loopDelay: 1300,
     });
     this.conversa = new Conversa(this);
+    this.conversa.aoMostrar = ({ expressao }) => heroina.setTexture(heroinaDePe(expressao));
     this.barra = new BarraAventura(this);
     this.navegacao = new NavegacaoTeclado(this);
     this.escolhas = [
@@ -93,7 +94,6 @@ export class Sala extends Phaser.Scene {
   private verPresente(): void {
     this.tweens.killTweensOf(this.sala.presente);
     this.sala.presente.setAngle(0);
-    this.sala.heroina.setTexture('heroina-acena');
     this.navegacao.usar([]);
     this.conversa.dizer([falaDe('sala-presente')], () => this.lerBilhete());
   }

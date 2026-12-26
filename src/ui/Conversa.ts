@@ -12,6 +12,8 @@ export class Conversa {
   private liberadaEm = 0;
   private fila: Fala[] = [];
   private aoTerminar: (() => void) | null = null;
+  /** Chamado a cada fala mostrada, para a cena acompanhar a conversa. */
+  aoMostrar: ((fala: Fala) => void) | null = null;
 
   /** Com `aoAvancar`, a cena decide o que vem depois de cada fala. Sem ele, use `dizer`. */
   constructor(
@@ -40,6 +42,7 @@ export class Conversa {
     this.caixa.mostrar(fala);
     this.caixa.setVisible(true);
     this.zona.setInteractive();
+    this.aoMostrar?.(fala);
   }
 
   esconder(): void {

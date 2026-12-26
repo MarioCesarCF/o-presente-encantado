@@ -3,12 +3,18 @@ import personagens from '../data/personagens.json';
 
 export type Personagem = keyof typeof personagens;
 
+/** Rostos da heroína. Sem expressão na fala, ela sorri. */
+export const EXPRESSOES = ['surpresa', 'preocupada', 'triste', 'decidida'] as const;
+export type Expressao = (typeof EXPRESSOES)[number];
+
 export interface Fala {
   id: string;
   quem: Personagem;
   texto: string;
   /** Imagem que aparece junto com a fala. */
   desenho?: string;
+  /** Como a heroína está durante a fala, mesmo quando outra pessoa fala. */
+  expressao?: Expressao;
 }
 
 /** Medidas da caixa de fala, na base de 1280 × 720. */
@@ -21,10 +27,14 @@ export const MEDIDAS_FALA = {
 } as const;
 
 /** Confere os dados do JSON e devolve com os tipos certos. */
-export function lerFalas(dados: { id: string; quem: string; texto: string; desenho?: string }[]): Fala[] {
-  return dados.map(({ id, quem, texto, desenho }) => {
+export function lerFalas(
+  dados: { id: string; quem: string; texto: string; desenho?: string; expressao?: string }[],
+): Fala[] {
+  return dados.map(({ id, quem, texto, desenho, expressao: nome }) => {
     if (!(quem in personagens)) throw new Error(`Fala ${id}: personagem desconhecido "${quem}"`);
-    return { id, quem: quem as Personagem, texto, desenho };
+    const expressao = EXPRESSOES.find((e) => e === nome);
+    if (nome !== undefined && !expressao) throw new Error(`Fala ${id}: expressão desconhecida "${nome}"`);
+    return { id, quem: quem as Personagem, texto, desenho, expressao };
   });
 }
 
@@ -78,6 +88,12 @@ export function nomeDe(quem: Personagem, heroina: string): string {
   return aplicarNome(personagens[quem].nome, heroina);
 }
 
-export function retratoDe(quem: Personagem): string {
-  return personagens[quem].retrato;
+export function retratoDe({ quem, expressao }: Fala): string {
+  const { retrato } = personagens[quem];
+  return quem === 'heroina' && expressao ? `${retrato}-${expressao}` : retrato;
+}
+
+/** Imagem da heroína de pé, com o rosto da fala. */
+export function heroinaDePe(expressao?: Expressao): string {
+  return `heroina-${expressao ?? 'parada'}`;
 }

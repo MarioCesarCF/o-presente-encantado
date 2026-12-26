@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import dadosFalas from '../data/falas-capitulo1.json';
 import { tocarSom } from '../systems/audio';
 import { juntar } from '../systems/aventura';
-import { buscarFalas } from '../systems/falas';
+import { buscarFalas, heroinaDePe } from '../systems/falas';
 import { salvamento } from '../systems/salvamento';
 import { BarraAventura } from '../ui/BarraAventura';
 import { Conversa } from '../ui/Conversa';
@@ -23,7 +23,8 @@ export class SalaPintada extends Phaser.Scene {
 
   create(): void {
     salvamento.gravarProgresso({ cena: CENAS.salaPintada, fala: 0, objetivo: 'pegar-bilhete' });
-    montarSala(this, true);
+    const { heroina } = montarSala(this, true);
+    heroina.setTexture(heroinaDePe('surpresa')); // antes da primeira fala, enquanto a fumaça some
     const professor = this.add
       .image(PROFESSOR.x, PROFESSOR.y, 'rabugildo-pintado')
       .setOrigin(0.5, 0.95)
@@ -33,6 +34,7 @@ export class SalaPintada extends Phaser.Scene {
     const bilhete = this.add.image(556, 356, 'bilhete').setDisplaySize(88, 60);
 
     const conversa = new Conversa(this);
+    conversa.aoMostrar = ({ expressao }) => heroina.setTexture(heroinaDePe(expressao));
     const barra = new BarraAventura(this);
     const navegacao = new NavegacaoTeclado(this);
     const falas = ['pintada-01', 'pintada-02', 'pintada-03', 'pintada-04'].map(falaDe);

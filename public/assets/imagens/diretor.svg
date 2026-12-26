@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-<g stroke="#3b3a4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M26 200 Q34 148 82 138 H118 Q166 148 174 200Z" fill="#2f7d73"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260">
+<g stroke="#3b3a4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M74 262 V66 Q74 22 150 22 Q226 22 226 66 V262Z" fill="#a0623c"/><path d="M92 262 V74 Q92 40 150 40 Q208 40 208 74 V262Z" fill="#b83b5e"/><circle cx="76" cy="50" r="11" fill="#ffc93c"/><circle cx="224" cy="50" r="11" fill="#ffc93c"/><path d="M76 262 Q78 188 128 172 H172 Q222 188 224 262Z" fill="#2f7d73"/></g><g transform="translate(50 31)"><g stroke="#3b3a4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    
     <ellipse cx="100" cy="94" rx="42" ry="42" fill="#c98f6b"/>
     <path d="M56 92 Q50 150 76 178 Q90 200 100 200 Q110 200 124 178 Q150 150 144 92 Q134 118 100 114 Q66 118 56 92Z" fill="#f4f1ea"/>
     <path d="M100 116 Q84 108 72 124 Q90 132 100 122 Q110 132 128 124 Q116 108 100 116Z" fill="#fff"/>
@@ -11,5 +11,5 @@
     <path d="M88 150 Q90 168 96 180M112 150 Q110 168 105 180" fill="none" stroke="#cfc8ba"/>
   </g>
   <path d="M122 14 q16 -10 22 4 q-14 8 -22 -4Z" fill="#4fae5a" stroke="#3b3a4a" stroke-width="3"/>
-  <circle cx="100" cy="42" r="7" fill="#ffc93c" stroke="#3b3a4a" stroke-width="3"/>
+  <circle cx="100" cy="42" r="7" fill="#ffc93c" stroke="#3b3a4a" stroke-width="3"/></g><path d="M92 204 Q62 238 92 240 L126 236" fill="none" stroke="#3b3a4a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 204 Q62 238 92 240 L126 236" fill="none" stroke="#2f7d73" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M208 204 Q238 238 208 240 L174 236" fill="none" stroke="#3b3a4a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M208 204 Q238 238 208 240 L174 236" fill="none" stroke="#2f7d73" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><g fill="#c98f6b" stroke="#3b3a4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="141" cy="233" r="11"/><circle cx="159" cy="233" r="11"/></g>
 </svg>

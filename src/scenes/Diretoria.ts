@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import dadosFalas from '../data/falas-capitulo1.json';
 import { juntar } from '../systems/aventura';
-import { buscarFalas } from '../systems/falas';
+import { buscarFalas, heroinaDePe } from '../systems/falas';
 import { salvamento } from '../systems/salvamento';
 import { BarraAventura } from '../ui/BarraAventura';
 import { Conversa } from '../ui/Conversa';
@@ -31,12 +31,13 @@ export class Diretoria extends Phaser.Scene {
       objetivo: 'mostrar-bilhete',
     });
     this.add.image(MEIO, TELA.altura / 2, 'diretoria');
-    this.add.image(MEIO, 238, 'diretor').setDisplaySize(230, 230);
+    this.add.image(MEIO, 244, 'diretor').setDisplaySize(240, 208);
     this.add.image(MEIO, 400, 'mesa-diretor').setDisplaySize(400, 150);
-    this.add.image(370, 462, 'heroina-parada').setOrigin(0.5, 0.95).setDisplaySize(153, 230);
+    const heroina = this.add.image(370, 462, heroinaDePe('preocupada')).setOrigin(0.5, 0.95).setDisplaySize(153, 230);
     this.add.image(920, 462, 'rabugildo-pintado').setOrigin(0.5, 0.95).setDisplaySize(154, 270).setFlipX(true);
 
     const conversa = new Conversa(this);
+    conversa.aoMostrar = ({ expressao }) => heroina.setTexture(heroinaDePe(expressao));
     const barra = new BarraAventura(this);
     const navegacao = new NavegacaoTeclado(this);
     const falas = (...numeros: number[]) => numeros.map((n) => falaDe(`diretoria-0${n}`));

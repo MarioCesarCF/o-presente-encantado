@@ -86,5 +86,6 @@ describe('falas do jogo', () => {
 
   it('recusa personagem desconhecido', () => {
     expect(() => lerFalas([{ id: 'x', quem: 'ninguem', texto: 'Oi' }])).toThrow(/ninguem/);
+    expect(() => lerFalas([{ id: 'x', quem: 'heroina', texto: 'Oi', expressao: 'zangada' }])).toThrow(/zangada/);
   });
 });

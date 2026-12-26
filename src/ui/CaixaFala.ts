@@ -41,7 +41,7 @@ export class CaixaFala extends Phaser.GameObjects.Container {
   }
 
   mostrar(fala: Fala): void {
-    this.retrato.setTexture(retratoDe(fala.quem)).setDisplaySize(RETRATO, RETRATO);
+    this.retrato.setTexture(retratoDe(fala)).setDisplaySize(RETRATO, RETRATO);
     this.nome.setText(nomeDe(fala.quem, this.heroina));
     this.etiqueta.clear();
     this.etiqueta.fillStyle(CORES.roxoEscuro).fillRoundedRect(230, -30, this.nome.width + 48, 58, 29);
