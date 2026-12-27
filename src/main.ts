@@ -13,6 +13,7 @@ import { CompararLetras } from './scenes/CompararLetras';
 import { ContinuaEmBreve } from './scenes/ContinuaEmBreve';
 import { CorridaCorredor } from './scenes/CorridaCorredor';
 import { Diretoria } from './scenes/Diretoria';
+import { Duelo } from './scenes/Duelo';
 import { EncontroFantasma } from './scenes/EncontroFantasma';
 import { EscolherNome } from './scenes/EscolherNome';
 import { Instalar } from './scenes/Instalar';
@@ -59,6 +60,7 @@ const jogo = new Phaser.Game({
     QuartoSecreto,
     CompararLetras,
     new EncontroFantasma(CENAS.diario, visoes.violeta),
+    Duelo,
     ContinuaEmBreve,
     // Os painéis abrem por cima das outras cenas, por isso vêm por último.
     Bolsinha,

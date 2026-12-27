@@ -1,0 +1,15 @@
+[
+  { "id": "duelo-chegada-01", "quem": "violeta-brava", "expressao": "surpresa", "texto": "Este é o meu quarto! E esse é o meu diário!" },
+  { "id": "duelo-chegada-02", "quem": "heroina", "expressao": "triste", "texto": "Violeta! Eu li, e não devia. Me desculpa! Eu queria..." },
+  { "id": "duelo-chegada-03", "quem": "violeta-brava", "expressao": "triste", "texto": "Você nem sabia que eu estava lá!" },
+  { "id": "duelo-chegada-04", "quem": "violeta-brava", "expressao": "surpresa", "texto": "Então veja como é ficar toda pintada!" },
+
+  { "id": "duelo-tinta-01", "quem": "heroina", "expressao": "decidida", "texto": "Tinta! É hora do Escudo!" },
+  { "id": "duelo-sombra-01", "quem": "violeta-brava", "expressao": "preocupada", "texto": "Você tem um monte de amigos! Eu só tenho pelúcias!" },
+  { "id": "duelo-sombra-02", "quem": "heroina", "expressao": "decidida", "texto": "Está ficando escuro! Preciso da Luz!" },
+  { "id": "duelo-fumaca-01", "quem": "violeta-brava", "expressao": "preocupada", "texto": "Eu só queria conversar com ele... Uma vez!" },
+  { "id": "duelo-fumaca-02", "quem": "heroina", "expressao": "decidida", "texto": "Quanta fumaça! Meu leque dá um jeito nisso!" },
+
+  { "id": "duelo-fim-01", "quem": "violeta-triste", "expressao": "surpresa", "texto": "Acabou... Minha magia acabou." },
+  { "id": "duelo-fim-02", "quem": "heroina", "expressao": "preocupada", "texto": "A Violeta está chorando. Eu não quero mais duelar." }
+]

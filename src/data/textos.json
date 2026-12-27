@@ -62,9 +62,12 @@
     "mao": "Quem está de mãos vazias?",
     "bolinhas": "Quem não tem bolinhas?"
   },
+  "lembrete": "Use o feitiço certo!",
+  "pronta": "Vamos!",
+  "ataques": { "tinta": "Tinta", "sombra": "Sombra", "fumaca": "Fumaça" },
   "feiticos": {
-    "luz": { "nome": "Luz", "instrucao": "Desenhe um círculo!" },
-    "escudo": { "nome": "Escudo", "instrucao": "Desenhe um triângulo!" },
-    "vento": { "nome": "Vento", "instrucao": "Abane: vai e vem!" }
+    "luz": { "nome": "Luz", "instrucao": "Desenhe um círculo!", "usar": "Use a Luz!" },
+    "escudo": { "nome": "Escudo", "instrucao": "Desenhe um triângulo!", "usar": "Use o Escudo!" },
+    "vento": { "nome": "Vento", "instrucao": "Abane: vai e vem!", "usar": "Use o Vento!" }
   }
 }

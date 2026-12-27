@@ -14,11 +14,11 @@ const MEIO = TELA.largura / 2;
 /** Fim do que já existe do jogo. */
 export class ContinuaEmBreve extends Phaser.Scene {
   constructor() {
-    super(CENAS.fimCapitulo4);
+    super(CENAS.estenderMao);
   }
 
   create(): void {
-    salvamento.gravarProgresso({ cena: CENAS.fimCapitulo4, fala: 0 });
+    salvamento.gravarProgresso({ cena: CENAS.estenderMao, fala: 0 });
     this.add.image(MEIO, TELA.altura / 2, 'fundo-escola');
     this.add.rectangle(MEIO, TELA.altura / 2, TELA.largura, TELA.altura, CORES.roxoEscuro, 0.72);
     soltarPetalas(this);

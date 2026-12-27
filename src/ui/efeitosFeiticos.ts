@@ -10,7 +10,6 @@ export class EfeitosFeiticos {
   constructor(
     private readonly cena: Phaser.Scene,
     private readonly heroina: Phaser.GameObjects.Image,
-    private readonly planta: Phaser.GameObjects.Image,
   ) {}
 
   clarao({ x, y }: Ponto): void {
@@ -24,8 +23,8 @@ export class EfeitosFeiticos {
     }
   }
 
-  /** A bolha cobre a heroína, a planta espirra tinta e nada passa. */
-  escudo(): void {
+  /** A bolha cobre a heroína, a tinta sai de `boca` e nada passa. */
+  escudo(boca: Ponto): void {
     const { cena } = this;
     tocarSom(cena.game, 'escudo');
     const { x } = this.heroina;
@@ -37,8 +36,6 @@ export class EfeitosFeiticos {
       bolha.destroy();
       brilho.destroy();
     } });
-    this.espirrar();
-    const boca = { x: this.planta.x - 20, y: this.planta.y - 40 };
     FAIXAS.forEach((cor, i) => {
       const angulo = -0.9 + i * 0.36;
       const alvo = { x: x + 140 * Math.cos(angulo), y: y + 140 * Math.sin(angulo) };
@@ -57,13 +54,6 @@ export class EfeitosFeiticos {
         },
       });
     });
-  }
-
-  espirrar(): void {
-    const { cena, planta } = this;
-    if (cena.tweens.isTweening(planta)) return;
-    cena.time.delayedCall(150, () => tocarSom(cena.game, 'espirro'));
-    cena.tweens.add({ targets: planta, scale: '*=1.18', duration: 220, yoyo: true, ease: 'Back.out' });
   }
 
   /** Fitas de vento coloridas que atravessam a sala na direção da abanada. */

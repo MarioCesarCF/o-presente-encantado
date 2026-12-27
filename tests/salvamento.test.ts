@@ -41,7 +41,7 @@ describe('progresso', () => {
   it('grava a versão do formato', () => {
     const { dados, salvamento } = memoria();
     salvamento.comecar('Zoé');
-    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 8 });
+    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 9 });
   });
 
   it('converte o jogo guardado na Fase 1 sem perder nada', () => {
@@ -72,6 +72,14 @@ describe('progresso', () => {
       memoria({ [CHAVE]: JSON.stringify({ versao: 7, ...antigo, cena, fala }) }).salvamento.lerProgresso();
     expect(ler('fim-capitulo-3', 0)).toEqual({ ...antigo, cena: 'torre', fala: 0 });
     expect(ler('caminho-parede', 2)).toEqual({ ...antigo, cena: 'caminho-parede', fala: 2 });
+  });
+
+  it('leva quem parou no barulho atrás da estante para o duelo', () => {
+    const antigo = { nome: 'Zoé', prologoVisto: true, itens: ['bilhete', 'leque'], pistas: ['letra-igual'], objetivo: 'pedir-desculpas', animal: 'peixe' };
+    const ler = (cena: string, fala: number) =>
+      memoria({ [CHAVE]: JSON.stringify({ versao: 8, ...antigo, cena, fala }) }).salvamento.lerProgresso();
+    expect(ler('fim-capitulo-4', 0)).toEqual({ ...antigo, cena: 'duelo', fala: 0 });
+    expect(ler('quarto-secreto', 2)).toEqual({ ...antigo, cena: 'quarto-secreto', fala: 2 });
   });
 
   it('quem já tinha virado gata continua gata, e quem não tinha pode escolher', () => {

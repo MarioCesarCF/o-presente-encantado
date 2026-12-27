@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
 import dados from '../data/sala.json';
+import { tocarSom } from '../systems/audio';
+import type { Ponto } from '../systems/spells/reconhecedor';
 import { Voadores } from '../ui/voadores';
 import { montarSala, PROFESSOR } from './salaDeAula';
 
@@ -8,7 +10,8 @@ const DENTRO_DO_CHAPEU = 0.54;
 
 export interface SalaDosFeiticos {
   heroina: Phaser.GameObjects.Image;
-  planta: Phaser.GameObjects.Image;
+  /** A planta espirra e devolve de onde sai a tinta. */
+  espirrar: () => Ponto;
   voadores: Voadores;
   papeis: Phaser.GameObjects.Image[];
   chapeus: Phaser.GameObjects.Image[];
@@ -44,7 +47,14 @@ export function montarSalaDosFeiticos(cena: Phaser.Scene, voltam: boolean): Sala
   const voadores = new Voadores(cena, voltam);
   for (const imagem of papeis) voadores.juntar(imagem, true);
   for (const imagem of [...chapeus, peruca]) voadores.juntar(imagem, voltam);
-  return { heroina, planta, voadores, papeis, chapeus, peruca };
+  const espirrar = () => {
+    if (!cena.tweens.isTweening(planta)) {
+      cena.time.delayedCall(150, () => tocarSom(cena.game, 'espirro'));
+      cena.tweens.add({ targets: planta, scale: '*=1.18', duration: 220, yoyo: true, ease: 'Back.out' });
+    }
+    return { x: planta.x - 20, y: planta.y - 40 };
+  };
+  return { heroina, espirrar, voadores, papeis, chapeus, peruca };
 }
 
 /** Com os dois na cabeça, só aparece o cabelo abaixo da aba. Quando um deles voa, a peruca fica inteira. */

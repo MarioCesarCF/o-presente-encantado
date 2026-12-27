@@ -17,5 +17,6 @@
   "ratinho": { "nome": "Ratinho", "retrato": "retrato-ratinho" },
   "violeta": { "nome": "Violeta", "retrato": "retrato-violeta" },
   "violeta-susto": { "nome": "Violeta", "retrato": "retrato-violeta-susto" },
+  "violeta-brava": { "nome": "Violeta", "retrato": "retrato-violeta-brava" },
   "violeta-triste": { "nome": "Violeta", "retrato": "retrato-violeta-triste" }
 }

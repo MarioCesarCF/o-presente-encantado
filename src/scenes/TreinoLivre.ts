@@ -4,7 +4,7 @@ import type { Gesto } from '../systems/spells/reconhecedor';
 import { AreaDesenho } from '../ui/areaDesenho';
 import { Botao } from '../ui/Botao';
 import { criarBotaoSom } from '../ui/botaoSom';
-import { caminhoDe, Demonstracao } from '../ui/demonstracao';
+import { Demonstracao, simboloDe } from '../ui/demonstracao';
 import { EfeitosFeiticos } from '../ui/efeitosFeiticos';
 import { Leque } from '../ui/leque';
 import type { DadosPainel } from '../ui/Painel';
@@ -27,8 +27,8 @@ export class TreinoLivre extends Phaser.Scene {
   }
 
   create({ origem }: DadosPainel): void {
-    const { heroina, planta, voadores } = montarSalaDosFeiticos(this, true);
-    const efeitos = new EfeitosFeiticos(this, heroina, planta);
+    const { heroina, espirrar, voadores } = montarSalaDosFeiticos(this, true);
+    const efeitos = new EfeitosFeiticos(this, heroina);
     this.mostrarSimbolos();
     const area: AreaDesenho = new AreaDesenho(this, {
       aoEncostar: () => demonstracao.parar(),
@@ -51,7 +51,7 @@ export class TreinoLivre extends Phaser.Scene {
         area.usarRastroDeVento(false);
         const ponto = riscos[0]![0]!;
         if (gesto === 'circulo') efeitos.clarao(ponto);
-        if (gesto === 'triangulo') efeitos.escudo();
+        if (gesto === 'triangulo') efeitos.escudo(espirrar());
         if (gesto) heroina.setTexture('heroina-ri');
       },
     });
@@ -83,9 +83,7 @@ export class TreinoLivre extends Phaser.Scene {
   private mostrarSimbolos(): void {
     const desenho = this.add.graphics();
     for (const { feitico, gesto, x } of SIMBOLOS) {
-      // Pequeno, o vaivém precisa abrir as passadas para não virar um borrão.
-      const abre = gesto === 'vaivem' ? 2.3 : 1;
-      const simbolo = caminhoDe(gesto, { x: x - 74, y: 0 }, 27).map((p) => new Phaser.Math.Vector2(p.x, 654 + abre * p.y));
+      const simbolo = simboloDe(gesto, { x: x - 74, y: 654 }, 27);
       desenho.fillStyle(CORES.creme, 0.92).fillRoundedRect(x - 130, 610, 260, 88, 30);
       desenho.lineStyle(5, CORES.roxoEscuro).strokeRoundedRect(x - 130, 610, 260, 88, 30);
       desenho.lineStyle(gesto === 'vaivem' ? 4 : 7, CORES.roxoEscuro).strokePoints(simbolo, false);

@@ -1,0 +1,7 @@
+{
+  "rodadas": [
+    { "ataque": "tinta", "feitico": "escudo", "acertos": 2, "falas": ["duelo-tinta-01"] },
+    { "ataque": "sombra", "feitico": "luz", "acertos": 2, "falas": ["duelo-sombra-01", "duelo-sombra-02"] },
+    { "ataque": "fumaca", "feitico": "vento", "acertos": 3, "falas": ["duelo-fumaca-01", "duelo-fumaca-02"] }
+  ]
+}

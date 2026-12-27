@@ -28,7 +28,7 @@ const ICONES = [
 ];
 const BICHOS = ['miau', 'miau-coruja', 'miau-peixe', 'gata', 'coruja', 'peixe'];
 /** O rosto da Violeta no retrato é o mesmo que ela tem na cena. */
-const VIOLETA = ['violeta', 'violeta-susto', 'violeta-triste'];
+const VIOLETA = ['violeta', 'violeta-susto', 'violeta-triste', 'violeta-brava'];
 const FANTASMAS_SALAO = FANTASMAS.map(({ id }) => id);
 const PESSOAS = [
   'heroina-acena',
@@ -42,6 +42,12 @@ const PESSOAS = [
   'violeta-espera',
   'violeta-susto',
   'violeta-triste',
+  'violeta-brava',
+  'violeta-magia',
+  'violeta-ri',
+  'violeta-cansada',
+  'violeta-sentada',
+  'heroina-colorida',
   'aluno-1',
   'aluno-2',
   'aluno-3',
@@ -154,6 +160,12 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   'marca-caracol': [120, 120],
   'marca-estrela': [120, 120],
   'pista-letra': [200, 140],
+  passagem: [255, 425],
+  'ataque-tinta': [300, 300],
+  'ataque-sombra': [300, 300],
+  'ataque-fumaca': [300, 300],
+  'feitico-luz': [200, 200],
+  'feitico-escudo': [200, 200],
 };
 
 export class Carregar extends Phaser.Scene {
@@ -236,6 +248,13 @@ export class Carregar extends Phaser.Scene {
     if (quarto) {
       salvamento.gravarProgresso({ cena: CENAS.quartoSecreto, fala: Number(quarto[1] ?? 0) });
       this.scene.start(CENAS.quartoSecreto);
+      return;
+    }
+    // `#duelo` começa na entrada da Violeta; `#duelo-1`, `#duelo-2` e `#duelo-3`, em cada rodada.
+    const duelo = import.meta.env.DEV && /^#duelo(?:-([1-3]))?$/.exec(location.hash);
+    if (duelo) {
+      salvamento.gravarProgresso({ cena: CENAS.duelo, fala: Number(duelo[1] ?? 0) });
+      this.scene.start(CENAS.duelo);
       return;
     }
     // Por exemplo, `#torre-gata`, ou `#torre-gata-3` para começar no terceiro ponto seguro.

@@ -14,6 +14,12 @@ export function caminhoDe(gesto: Gesto, centro: Ponto = CENTRO, raio = RAIO): Po
   return modeloDe(gesto).map(({ x, y }) => ({ x: centro.x + raio * x, y: centro.y + raio * y }));
 }
 
+/** O gesto pequeno, como lembrete. O vaivém abre as passadas para não virar um borrão. */
+export function simboloDe(gesto: Gesto, { x, y }: Ponto, raio: number): Phaser.Math.Vector2[] {
+  const abre = gesto === 'vaivem' ? 2.3 : 1;
+  return caminhoDe(gesto, { x, y: 0 }, raio).map((p) => new Phaser.Math.Vector2(p.x, y + abre * p.y));
+}
+
 /** Mãozinha que desenha o gesto com o rastro. Também mostra a linha-guia. */
 export class Demonstracao {
   private readonly rastro: Rastro;

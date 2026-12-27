@@ -155,7 +155,7 @@ export class QuartoSecreto extends Phaser.Scene {
     else this.dizer(['quarto-diario-cedo'], () => this.navegacao.usar(this.escolhas));
   }
 
-  /** Ela entende o que fez. O barulho atrás da estante é a Violeta chegando, na próxima fase. */
+  /** Ela entende o que fez. O barulho atrás da estante é a Violeta chegando. */
   private depoisDoDiario(diario: Phaser.GameObjects.Image, estante: Phaser.GameObjects.Image): void {
     diario.setPosition(LUGAR_HEROINA + 62, CHAO - 72).setDisplaySize(48, 59).setAngle(8);
     this.children.bringToTop(diario);
@@ -165,7 +165,7 @@ export class QuartoSecreto extends Phaser.Scene {
         tocarSom(this.game, 'toc');
         this.tweens.add({ targets: estante, x: '+=5', duration: 70, yoyo: true, repeat: 5 });
         this.heroina.setTexture(heroinaDePe('surpresa'));
-        this.time.delayedCall(1000, () => this.dizer(['quarto-barulho'], () => irPara(this, CENAS.fimCapitulo4)));
+        this.time.delayedCall(1000, () => this.dizer(['quarto-barulho'], () => irPara(this, CENAS.duelo)));
       });
     });
   }
