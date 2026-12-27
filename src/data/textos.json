@@ -21,7 +21,12 @@
   "glub": "Glub!",
   "salvou": "Salvou!",
   "segureParaNadar": "Segure onde quer nadar!",
-  "toqueNaPatinha": "Toque na patinha!",
+  "escolhaBicho": "Escolha o seu bicho!",
+  "bichos": {
+    "gata": { "nome": "Gata", "virar": "Virar gata!" },
+    "coruja": { "nome": "Coruja", "virar": "Virar coruja!" },
+    "peixe": { "nome": "Peixinho", "virar": "Virar peixinho!" }
+  },
   "segureParaAndar": "Segure para andar!",
   "umAnoDepois": "Um ano depois...",
   "continuaEmBreve": "A aventura continua em breve!",

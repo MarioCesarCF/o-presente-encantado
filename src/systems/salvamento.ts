@@ -1,12 +1,13 @@
 // Progresso e preferência de som, guardados só no aparelho.
 // As chaves levam o nome do jogo porque os jogos do GitHub Pages dividem o mesmo localStorage.
 import config from '../data/config.json';
+import { type Animal, ehAnimal } from './animais';
 import { ehItem, ehObjetivo, ehPista, type ItemId, type ObjetivoId, type PistaId } from './aventura';
 import { nomeValido } from './nome';
 
 const CHAVE_PROGRESSO = 'presente-encantado:progresso';
 const CHAVE_SOM = 'presente-encantado:som';
-const VERSAO = 5;
+const VERSAO = 6;
 
 /** Cenas em que o jogo pode ser retomado. */
 export const CENAS_SALVAS = [
@@ -37,6 +38,8 @@ export interface Progresso {
   pistas: PistaId[];
   /** O que a jogadora precisa fazer agora. */
   objetivo: ObjetivoId | null;
+  /** Bicho escolhido na aula de transformação. */
+  animal: Animal | null;
 }
 
 const INICIO: Progresso = {
@@ -47,6 +50,7 @@ const INICIO: Progresso = {
   itens: [],
   pistas: [],
   objetivo: null,
+  animal: null,
 };
 
 export type Armazem = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -116,7 +120,7 @@ export class Salvamento {
 
 function validar(dado: unknown): Progresso | null {
   if (typeof dado !== 'object' || dado === null) return null;
-  const { versao, nome, cena, fala, prologoVisto, itens, pistas, objetivo } = converter(dado as Record<string, unknown>);
+  const { versao, nome, cena, fala, prologoVisto, itens, pistas, objetivo, animal } = converter(dado as Record<string, unknown>);
   if (versao !== VERSAO) return null;
   if (typeof nome !== 'string' || !nomeValido(nome)) return null;
   const cenaSalva = CENAS_SALVAS.find((c) => c === cena);
@@ -126,7 +130,8 @@ function validar(dado: unknown): Progresso | null {
   if (!Array.isArray(itens) || !itens.every(ehItem)) return null;
   if (!Array.isArray(pistas) || !pistas.every(ehPista)) return null;
   if (objetivo !== null && !ehObjetivo(objetivo)) return null;
-  return { nome, cena: cenaSalva, fala, prologoVisto, itens, pistas, objetivo };
+  if (animal !== null && !ehAnimal(animal)) return null;
+  return { nome, cena: cenaSalva, fala, prologoVisto, itens, pistas, objetivo, animal };
 }
 
 /** Traz os jogos guardados nas fases anteriores, uma versão de cada vez. */
@@ -139,7 +144,12 @@ function converter(dado: Record<string, unknown>): Record<string, unknown> {
   }
   // A Fase 3 parava depois da aula de feitiços: a história segue para a aula de transformação.
   if (dado.versao === 4) {
-    return { ...dado, versao: 5, ...(dado.cena === 'fim-aula' && { cena: 'aula-transformacao', fala: 0 }) };
+    return converter({ ...dado, versao: 5, ...(dado.cena === 'fim-aula' && { cena: 'aula-transformacao', fala: 0 }) });
+  }
+  // Antes da escolha, todas viravam gata. Quem ainda não tinha virado pode escolher.
+  if (dado.versao === 5) {
+    const virou = dado.cena === 'fim-capitulo-2' || (dado.cena === 'aula-transformacao' && dado.fala !== 0);
+    return { ...dado, versao: 6, animal: virou ? 'gata' : null };
   }
   return dado;
 }

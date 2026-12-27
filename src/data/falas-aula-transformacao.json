@@ -1,11 +1,21 @@
 [
-  { "id": "gata-chegada-01", "quem": "miau", "texto": "Bem-vinda à aula de Transformação! Hoje você vai virar... miau!" },
-  { "id": "gata-chegada-02", "quem": "heroina", "expressao": "surpresa", "texto": "Virar miau? Professora, a senhora está com rabo!" },
-  { "id": "gata-chegada-03", "quem": "miau", "texto": "Meu caldeirão transbordou! Só uma gata chega até mim sem se molhar." },
-  { "id": "gata-patinha-01", "quem": "miau", "expressao": "decidida", "texto": "Pense em um novelo de lã e toque na patinha!" },
+  { "id": "bicho-chegada-01", "quem": "miau", "texto": "Bem-vinda à aula de Transformação! Hoje você vai virar um bicho!" },
+  { "id": "bicho-chegada-02", "quem": "heroina", "expressao": "surpresa", "texto": "Um bicho? Professora, a senhora está com rabo!" },
+  { "id": "bicho-chegada-03", "quem": "miau", "texto": "É que eu adoro ser gata! E você, qual bicho quer ser?" },
+
   { "id": "gata-virou-01", "quem": "gata", "texto": "Eu tenho bigodes! E a minha bolsinha encolheu comigo!" },
+  { "id": "gata-desafio-01", "quem": "miau", "expressao": "surpresa", "texto": "Miau! Meu caldeirão transbordou! Venha pelos móveis, sem se molhar." },
   { "id": "gata-chegou-01", "quem": "miau", "texto": "Purr-feito! Nem eu pulava assim na minha primeira aula!" },
-  { "id": "gata-volta-01", "quem": "heroina", "texto": "Professora, quem conhece magia muito, muito antiga?" },
-  { "id": "gata-pista-01", "quem": "miau", "expressao": "surpresa", "texto": "Quem viveu naquela época, ora! Pergunte aos fantasmas." },
-  { "id": "gata-fim-01", "quem": "heroina", "expressao": "decidida", "texto": "Fantasmas? Oba! Eu adoro cosquinha!" }
+
+  { "id": "coruja-virou-01", "quem": "coruja", "texto": "Eu tenho asas! E a minha bolsinha encolheu comigo!" },
+  { "id": "coruja-desafio-01", "quem": "miau-coruja", "texto": "Hu-huu! Meu caldeirão transbordou! Siga os anéis e venha voando." },
+  { "id": "coruja-chegou-01", "quem": "miau-coruja", "texto": "Corujástico! Nem eu voava assim na minha primeira aula!" },
+
+  { "id": "peixe-virou-01", "quem": "peixe", "texto": "Blub! Eu tenho nadadeiras! E a minha bolsinha encolheu comigo!" },
+  { "id": "peixe-desafio-01", "quem": "miau-peixe", "texto": "Glub! Meu caldeirão virou um mar de poção! Venha nadando até mim." },
+  { "id": "peixe-chegou-01", "quem": "miau-peixe", "texto": "Peixe-tacular! Nem eu nadava assim na minha primeira aula!" },
+
+  { "id": "bicho-volta-01", "quem": "heroina", "texto": "Professora, quem conhece magia muito, muito antiga?" },
+  { "id": "bicho-pista-01", "quem": "miau", "expressao": "surpresa", "texto": "Quem viveu naquela época, ora! Pergunte aos fantasmas." },
+  { "id": "bicho-fim-01", "quem": "heroina", "expressao": "decidida", "texto": "Fantasmas? Oba! Eu adoro cosquinha!" }
 ]

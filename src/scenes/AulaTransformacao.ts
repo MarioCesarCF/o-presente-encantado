@@ -1,18 +1,14 @@
 import Phaser from 'phaser';
-import ajustes from '../data/ajustes.json';
 import dadosFalas from '../data/falas-aula-transformacao.json';
-import dadosFase from '../data/fase-gata-aula.json';
-import textos from '../data/textos.json';
+import type { Animal } from '../systems/animais';
 import { juntar } from '../systems/aventura';
 import { buscarFalas, heroinaDePe } from '../systems/falas';
-import { type EventoGata, lerFaseGata } from '../systems/plataforma';
 import { salvamento } from '../systems/salvamento';
 import { BarraAventura } from '../ui/BarraAventura';
-import { Botao } from '../ui/Botao';
 import { Conversa } from '../ui/Conversa';
-import { DIREITA, PULAR } from '../ui/controlesGata';
+import { DESAFIOS, type Instrucao, type Percurso } from '../ui/desafios';
+import { escolherBicho } from '../ui/escolhaBicho';
 import { criarMao } from '../ui/mao';
-import { PercursoGata } from '../ui/percursoGata';
 import { NavegacaoTeclado } from '../ui/teclado';
 import { CORES, FONTES, TELA } from '../ui/tema';
 import { transformar } from '../ui/transformacao';
@@ -21,49 +17,50 @@ import { CENAS } from './cenas';
 
 const MEIO = TELA.largura / 2;
 const falaDe = buscarFalas(dadosFalas);
-const fase = lerFaseGata(dadosFase);
-const SEGUROS = fase.plataformas.filter((p) => p.seguro).length;
-const CHEGADA = fase.plataformas.at(-1)!;
-/** Primeira borda com vão: a mãozinha ensina a pular um pouco antes dela. */
-const PRIMEIRO_VAO = fase.plataformas[1]!.x + fase.plataformas[1]!.largura;
+/** Todos pisam acima da caixa de fala. */
+const CHAO = 458;
+const LUGAR_HEROINA = 420;
+const LUGAR_MIAU = 760;
 
-// O salvamento guarda a parte: 0 é a chegada, de 1 em diante o ponto seguro, e a última é a conversa final.
-const PARTE_FINAL = SEGUROS + 1;
+/** A heroína já transformada, parada na sala. O peixinho fica no ar, dentro de uma bolha de água. */
+const BICHOS: Record<Animal, { imagem: string; largura: number; altura: number; base: number; subir: number }> = {
+  gata: { imagem: 'gata-parada', largura: 165, altura: 123, base: 0.985, subir: 0 },
+  coruja: { imagem: 'coruja-parada', largura: 165, altura: 150, base: 0.93, subir: 0 },
+  peixe: { imagem: 'peixe-nada-1', largura: 150, altura: 116, base: 1, subir: 70 },
+};
+const PROFESSORAS: Record<Animal, string> = { gata: 'miau', coruja: 'miau-coruja', peixe: 'miau-peixe' };
 
-/** A heroína vira gata, atravessa a sala pelos móveis e ganha a pista dos fantasmas. */
+/**
+ * A heroína escolhe um bicho, atravessa a sala do jeito dele e ganha a pista dos fantasmas.
+ * O salvamento guarda a parte: 0 é a chegada, de 1 em diante o ponto seguro, e a última é a conversa final.
+ */
 export class AulaTransformacao extends Phaser.Scene {
-  private percurso!: PercursoGata;
-  private parede!: Phaser.GameObjects.TileSprite;
+  private percurso: Percurso | null = null;
+  private fundo!: Phaser.GameObjects.TileSprite;
+  private paralaxe = 0;
+  private palco!: Phaser.GameObjects.Container;
   private heroina!: Phaser.GameObjects.Image;
-  private miau!: Phaser.GameObjects.Image;
   private conversa!: Conversa;
   private barra!: BarraAventura;
   private navegacao!: NavegacaoTeclado;
   private instrucao!: Phaser.GameObjects.Text;
+  private instrucoes: Instrucao[] = [];
   private mao: Phaser.GameObjects.Container | null = null;
-  private ensinando: 'andar' | 'pular' | null = null;
 
   constructor() {
     super(CENAS.aulaTransformacao);
   }
 
   create(): void {
-    const { cena, fala } = salvamento.lerPartida();
-    const parte = cena === CENAS.aulaTransformacao && fala <= PARTE_FINAL ? fala : 0;
+    const { cena, fala, animal } = salvamento.lerPartida();
+    const ultima = animal ? DESAFIOS[animal].pontos + 1 : 0;
+    const parte = cena === CENAS.aulaTransformacao && fala <= ultima ? fala : 0;
+    this.percurso = null;
     this.mao = null;
-    this.ensinando = null;
-    this.parede = this.add.tileSprite(0, 0, TELA.largura, TELA.altura, 'sala-transformacao').setOrigin(0);
-    this.percurso = new PercursoGata(this, fase, {
-      seguro: Math.max(0, Math.min(parte, SEGUROS) - 1),
-      aoAcontecer: (evento) => this.reagir(evento),
-    });
-    this.percurso.controles.ligados = false;
-    const { x, y } = CHEGADA;
-    const caldeirao = this.add.image(x + 480, y + 4, 'caldeirao').setOrigin(0.5, 1).setDisplaySize(130, 130);
-    this.miau = this.add.image(x + 345, y + 4, 'miau').setOrigin(0.5, 0.985).setDisplaySize(168, 280);
-    this.heroina = this.add.image(0, 0, 'heroina-parada').setOrigin(0.5, 0.965).setDisplaySize(166, 249).setVisible(false);
-    this.percurso.acrescentar(caldeirao, this.miau, this.heroina);
-    this.tweens.add({ targets: this.miau, angle: { from: -1.5, to: 1.5 }, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.instrucoes = [];
+    this.fundo = this.add.tileSprite(0, 0, TELA.largura, TELA.altura, 'sala-transformacao').setOrigin(0);
+    if (animal && parte > 0 && parte < ultima) this.montarDesafio(animal, parte);
+    else this.montarSala();
 
     this.instrucao = this.add
       .text(MEIO, 190, '', {
@@ -76,144 +73,153 @@ export class AulaTransformacao extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(8);
     this.conversa = new Conversa(this);
-    this.conversa.aoMostrar = ({ expressao }) => this.heroina.setTexture(heroinaDePe(expressao));
     this.barra = new BarraAventura(this);
     this.navegacao = new NavegacaoTeclado(this);
 
-    if (parte === 0) {
-      this.chegar();
-    } else if (parte < PARTE_FINAL) {
-      this.atravessar(parte);
-    } else {
-      // Já perto da professora: pisar na chegada continua a história.
-      Object.assign(this.percurso.gata, { x: x + 100, y });
-      this.percurso.enquadrar();
+    if (this.percurso) this.barra.anunciar('atravessar-sala');
+    else {
+      this.conversa.aoMostrar = ({ expressao }) => this.heroina.setTexture(heroinaDePe(expressao));
+      if (animal && parte > 0) this.despedir(animal);
+      else this.chegar();
     }
     entrar(this);
   }
 
   override update(_agora: number, ms: number): void {
+    if (!this.percurso) return;
     this.percurso.atualizar(ms);
-    this.parede.tilePositionX = this.percurso.deslocado.x * 0.4;
+    this.fundo.tilePositionX = this.percurso.deslocado.x * this.paralaxe;
     this.ensinar();
   }
 
   private dizer(ids: string[], aoTerminar: () => void): void {
     this.navegacao.usar([]);
-    this.conversa.dizer(
-      ids.map((id) => falaDe(`gata-${id}`)),
-      aoTerminar,
-    );
+    this.conversa.dizer(ids.map(falaDe), aoTerminar);
   }
 
   private gravar(parte: number): void {
-    salvamento.gravarProgresso({ cena: CENAS.aulaTransformacao, fala: parte, objetivo: 'atravessar-sala' });
+    salvamento.gravarProgresso({ cena: CENAS.aulaTransformacao, fala: parte });
   }
 
-  /** A câmera começa na professora, do outro lado da sala, e passeia até a heroína. */
+  // --- A sala, antes e depois do desafio ---
+
+  private montarSala(): void {
+    this.palco = this.add.container();
+    const caldeirao = this.add.image(1010, CHAO, 'caldeirao').setOrigin(0.5, 1).setDisplaySize(150, 150);
+    this.heroina = this.add.image(LUGAR_HEROINA, CHAO, 'heroina-parada').setOrigin(0.5, 0.965).setDisplaySize(166, 249);
+    this.palco.add([caldeirao, this.heroina]);
+  }
+
+  private professora(imagem: string): Phaser.GameObjects.Image {
+    const miau = this.add.image(LUGAR_MIAU, CHAO, imagem).setOrigin(0.5, 0.985).setDisplaySize(168, 280);
+    this.palco.add(miau);
+    return miau;
+  }
+
+  private bicho(animal: Animal): Phaser.GameObjects.Image {
+    const { imagem, largura, altura, base, subir } = BICHOS[animal];
+    const bicho = this.add.image(LUGAR_HEROINA, CHAO - subir, imagem).setOrigin(0.5, base).setDisplaySize(largura, altura);
+    this.palco.add(bicho);
+    return bicho;
+  }
+
+  /** Bolha de água em volta do peixinho, que está fora do mar. Os outros bichos não precisam. */
+  private bolhaDe(animal: Animal, bicho: Phaser.GameObjects.Image): Phaser.GameObjects.Image | null {
+    if (animal !== 'peixe') return null;
+    const bolha = this.add.image(bicho.x, bicho.y - bicho.displayHeight / 2, 'bolha').setDisplaySize(210, 210);
+    this.palco.add(bolha);
+    this.tweens.add({ targets: [bicho, bolha], y: '-=14', duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    return bolha;
+  }
+
   private chegar(): void {
-    salvamento.gravarProgresso({ cena: CENAS.aulaTransformacao, fala: 0 });
-    const { gata, imagem } = this.percurso;
-    imagem.setVisible(false);
-    this.heroina.setPosition(gata.x, gata.y).setVisible(true);
-    const foco = { x: this.miau.x };
-    this.percurso.foco = foco;
-    this.percurso.enquadrar();
-    this.dizer(['chegada-01'], () => {
-      this.tweens.add({
-        targets: foco,
-        x: gata.x,
-        duration: ajustes.gata.passeioMs,
-        ease: 'Sine.inOut',
-        onComplete: () => {
-          this.percurso.foco = null;
-          this.dizer(['chegada-02', 'chegada-03', 'patinha-01'], () => this.pedirPatinha());
-        },
+    salvamento.gravarProgresso({ cena: CENAS.aulaTransformacao, fala: 0, animal: null });
+    const miau = this.professora('miau');
+    this.dizer(['bicho-chegada-01', 'bicho-chegada-02', 'bicho-chegada-03'], () =>
+      escolherBicho(this, this.navegacao, (animal) => this.virar(animal, miau)),
+    );
+  }
+
+  /** Primeiro ela, depois a professora, que já é meio gata e acompanha os outros bichos. */
+  private virar(animal: Animal, miau: Phaser.GameObjects.Image): void {
+    const bicho = this.bicho(animal).setVisible(false);
+    const desafio = () =>
+      this.dizer([`${animal}-desafio-01`], () => {
+        salvamento.gravarProgresso({ animal, fala: 1 });
+        irPara(this, CENAS.aulaTransformacao);
+      });
+    transformar(this, this.heroina, bicho, () => {
+      this.bolhaDe(animal, bicho);
+      this.dizer([`${animal}-virou-01`], () => {
+        if (animal === 'gata') desafio();
+        else transformar(this, miau, this.professora(PROFESSORAS[animal]).setVisible(false), desafio);
       });
     });
   }
 
-  private pedirPatinha(): void {
-    const { imagem } = this.percurso;
-    const lugar = { x: MEIO, y: 350 };
-    const brilho = this.add.circle(lugar.x, lugar.y, 130, CORES.douradoClaro, 0.55);
-    this.tweens.add({ targets: brilho, scale: { from: 0.8, to: 1.25 }, alpha: 0.2, duration: 700, yoyo: true, repeat: -1 });
-    this.instrucao.setText(textos.toqueNaPatinha);
-    const patinha: Botao = new Botao(this, {
-      ...lugar,
-      icone: 'patinha',
-      lado: 170,
-      cor: CORES.creme,
-      aoTocar: () => {
-        for (const peca of [brilho, patinha, mao]) peca.destroy();
-        this.navegacao.usar([]);
-        this.instrucao.setText('');
-        transformar(this, this.heroina, imagem, () => this.dizer(['virou-01'], () => this.atravessar(1)));
-      },
+  private despedir(animal: Animal): void {
+    const bicho = this.bicho(animal);
+    const bolha = this.bolhaDe(animal, bicho);
+    const miau = this.professora(PROFESSORAS[animal]);
+    this.heroina.setVisible(false);
+    this.dizer([`${animal}-chegou-01`], () => {
+      if (bolha) this.tweens.killTweensOf([bicho, bolha]);
+      bolha?.destroy();
+      if (animal !== 'gata') transformar(this, miau, this.professora('miau').setVisible(false), () => {});
+      transformar(this, bicho, this.heroina, () =>
+        this.dizer(['bicho-volta-01', 'bicho-pista-01'], () => this.guardarPista()),
+      );
     });
-    const mao = criarMao(this, lugar.x + 30, lugar.y + 40);
-    this.navegacao.usar([patinha, ...this.barra.botoes]);
-  }
-
-  private atravessar(parte: number): void {
-    this.gravar(parte);
-    this.barra.anunciar('atravessar-sala');
-    this.navegacao.usar([]);
-    this.percurso.controles.ligados = true;
-    if (parte !== 1) return;
-    this.ensinando = 'andar';
-    this.apontar(textos.segureParaAndar, DIREITA);
-  }
-
-  /** Mostra andar e, perto do primeiro vão, pular. */
-  private ensinar(): void {
-    const { gata } = this.percurso;
-    if (this.ensinando === 'andar' && gata.x > PRIMEIRO_VAO - 330) {
-      this.ensinando = 'pular';
-      this.apontar(textos.toqueParaPular, PULAR);
-    }
-  }
-
-  private apontar(texto: string, { x, y }: { x: number; y: number }): void {
-    this.mao?.destroy();
-    this.instrucao.setText(texto);
-    // Vem de cima e de lado, porque embaixo do botão não há espaço para a mão.
-    this.mao = criarMao(this, x, y).setDepth(16).setAngle(x < MEIO ? -135 : 135);
-  }
-
-  private reagir(evento: EventoGata): void {
-    if (evento.tipo === 'pulou' && this.ensinando === 'pular') this.pararDeEnsinar();
-    if (evento.tipo === 'seguro') this.gravar(evento.indice + 1);
-    if (evento.tipo === 'chegou') this.terminar();
-  }
-
-  private pararDeEnsinar(): void {
-    this.ensinando = null;
-    this.mao?.destroy();
-    this.mao = null;
-    this.instrucao.setText('');
-  }
-
-  private terminar(): void {
-    this.pararDeEnsinar();
-    this.gravar(PARTE_FINAL);
-    const { percurso } = this;
-    percurso.controles.ligados = false;
-    percurso.gata.lado = 1; // olhando para a professora
-    percurso.destino = CHEGADA.x + 110;
-    this.time.delayedCall(900, () =>
-      this.dizer(['chegou-01'], () => {
-        this.heroina.setPosition(percurso.gata.x, percurso.gata.y);
-        transformar(this, percurso.imagem, this.heroina, () =>
-          this.dizer(['volta-01', 'pista-01'], () => this.guardarPista()),
-        );
-      }),
-    );
   }
 
   private guardarPista(): void {
     salvamento.gravarProgresso({ pistas: juntar(salvamento.lerPartida().pistas, 'fantasmas-antigos') });
     this.barra.anunciar('falar-fantasmas');
-    this.dizer(['fim-01'], () => irPara(this, CENAS.fimCapitulo2));
+    this.dizer(['bicho-fim-01'], () => irPara(this, CENAS.fimCapitulo2));
+  }
+
+  // --- O desafio do bicho escolhido ---
+
+  private montarDesafio(animal: Animal, parte: number): void {
+    const { fundo, paralaxe, pontos, montar } = DESAFIOS[animal];
+    this.fundo.setTexture(fundo);
+    this.paralaxe = paralaxe;
+    const { percurso, instrucoes } = montar(this, parte - 1, {
+      aoSalvar: (ponto) => this.gravar(ponto + 1),
+      aoChegar: () => this.terminar(pontos + 1),
+    });
+    this.percurso = percurso;
+    // Quem volta no meio do caminho já sabe se mover.
+    if (parte === 1) this.instrucoes = instrucoes;
+  }
+
+  private ensinar(): void {
+    const atual = this.instrucoes[0];
+    if (!atual) return;
+    if (atual.feita()) {
+      this.instrucoes.shift();
+      this.apagarInstrucao();
+      return;
+    }
+    if (this.mao) return;
+    const { x, y } = atual.lugar;
+    this.instrucao.setText(atual.texto);
+    this.mao = criarMao(this, x, y).setDepth(16);
+    // Nos botões de baixo ela vem de cima e de lado, porque embaixo deles não há espaço para a mão.
+    if (y > 500) this.mao.setAngle(x < MEIO ? -135 : 135);
+  }
+
+  private apagarInstrucao(): void {
+    this.mao?.destroy();
+    this.mao = null;
+    this.instrucao.setText('');
+  }
+
+  private terminar(parteFinal: number): void {
+    this.instrucoes = [];
+    this.apagarInstrucao();
+    this.gravar(parteFinal);
+    if (this.percurso) this.percurso.controles.ligados = false;
+    this.time.delayedCall(1600, () => irPara(this, CENAS.aulaTransformacao));
   }
 }

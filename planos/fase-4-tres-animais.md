@@ -1,6 +1,6 @@
 # fase-4-tres-animais — Gata, coruja ou peixinho
 
-**Estado:** `etapa 1 aprovada pelo Mário; etapa 2 ajustada depois do primeiro teste, esperando nova aprovação` · 2026-12-27
+**Estado:** `etapas 1 e 2 aprovadas pelo Mário; etapa 3 pronta, esperando ele jogar a aula` · 2026-12-27
 
 ## Pedido
 
@@ -52,8 +52,17 @@ Arquivos: `src/systems/nado.ts` (regras), `src/data/fase-peixe-aula.json` (labir
 
 ## Etapa 3 — a aula com a escolha
 
-Escolha entre patinha, pena e bolha; professora meio gata, meio coruja ou meio peixe; falas de cada animal;
-salvamento na versão 6 com o animal escolhido (quem já passou da aula fica com a gata); `ROTEIRO.md` e `PLANO.md`.
+- Três cartões com os animais. O primeiro toque escolhe e um botão confirma, porque a escolha vale até o fim do jogo.
+- A professora continua se chamando Miau. Ela vira meio coruja ou meio peixe para acompanhar e volta a ser meio gata no fim.
+- Fora da água, o peixinho fica dentro de uma bolha.
+- Salvamento na versão 6, com o animal. Quem já tinha virado gata continua gata; quem não tinha pode escolher.
+- Fechar o jogo no meio do percurso volta ao último ponto seguro do mesmo animal.
+
+Arquivos: `src/systems/animais.ts`, `src/ui/escolhaBicho.ts`, `src/ui/desafios.ts` (o percurso, a chegada e as instruções de
+cada animal), `src/scenes/AulaTransformacao.ts`. `#aula` abre direto na aula, só no modo de desenvolvimento, e recomeça a aula
+da partida guardada naquele endereço.
+
+**Parada obrigatória:** o Mário joga a aula no Motorola com os três animais.
 
 ## Verificação
 

@@ -70,8 +70,13 @@ export class PercursoCoruja {
   }
 
   /** Quanto o cenário já andou, para a cena mover o fundo. */
-  get deslocado(): number {
-    return this.cameraX;
+  get deslocado(): { x: number; y: number } {
+    return { x: this.cameraX, y: 0 };
+  }
+
+  /** Põe algo no cenário, atrás da coruja e na frente das paredes. */
+  acrescentar(...objetos: Phaser.GameObjects.Image[]): void {
+    this.mundo.addAt(objetos, this.mundo.getIndex(this.imagem));
   }
 
   atualizar(ms: number): void {

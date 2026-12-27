@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { type Armazem, Salvamento } from '../src/systems/salvamento';
 
 const CHAVE = 'presente-encantado:progresso';
-const VAZIO = { itens: [], pistas: [], objetivo: null };
+const VAZIO = { itens: [], pistas: [], objetivo: null, animal: null };
 
 function memoria(inicial: Record<string, string> = {}) {
   const dados = new Map(Object.entries(inicial));
@@ -41,7 +41,7 @@ describe('progresso', () => {
   it('grava a versão do formato', () => {
     const { dados, salvamento } = memoria();
     salvamento.comecar('Zoé');
-    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 5 });
+    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 6 });
   });
 
   it('converte o jogo guardado na Fase 1 sem perder nada', () => {
@@ -54,16 +54,36 @@ describe('progresso', () => {
     const antigo = { nome: 'Zoé', fala: 0, prologoVisto: true, itens: ['bilhete'], pistas: ['tinta-roxa'], objetivo: 'descobrir-culpado' };
     const ler = (cena: string) =>
       memoria({ [CHAVE]: JSON.stringify({ versao: 3, cena, ...antigo }) }).salvamento.lerProgresso();
-    expect(ler('fim-capitulo-1')).toEqual({ ...antigo, cena: 'aula-feiticos' });
-    expect(ler('diretoria')).toEqual({ ...antigo, cena: 'diretoria' });
+    expect(ler('fim-capitulo-1')).toEqual({ ...antigo, animal: null, cena: 'aula-feiticos' });
+    expect(ler('diretoria')).toEqual({ ...antigo, animal: null, cena: 'diretoria' });
   });
 
   it('leva quem terminou a Fase 3 para a aula de transformação sem perder nada', () => {
     const antigo = { nome: 'Zoé', fala: 0, prologoVisto: true, itens: ['bilhete', 'leque'], pistas: ['tinta-roxa', 'magia-antiga'], objetivo: 'descobrir-culpado' };
     const ler = (cena: string, fala = 0) =>
       memoria({ [CHAVE]: JSON.stringify({ versao: 4, ...antigo, cena, fala }) }).salvamento.lerProgresso();
-    expect(ler('fim-aula')).toEqual({ ...antigo, cena: 'aula-transformacao' });
-    expect(ler('aula-feiticos', 2)).toEqual({ ...antigo, cena: 'aula-feiticos', fala: 2 });
+    expect(ler('fim-aula')).toEqual({ ...antigo, animal: null, cena: 'aula-transformacao' });
+    expect(ler('aula-feiticos', 2)).toEqual({ ...antigo, animal: null, cena: 'aula-feiticos', fala: 2 });
+  });
+
+  it('quem já tinha virado gata continua gata, e quem não tinha pode escolher', () => {
+    const antigo = { nome: 'Zoé', prologoVisto: true, itens: ['leque'], pistas: [], objetivo: null };
+    const ler = (cena: string, fala: number) =>
+      memoria({ [CHAVE]: JSON.stringify({ versao: 5, ...antigo, cena, fala }) }).salvamento.lerProgresso();
+    expect(ler('fim-capitulo-2', 0)).toEqual({ ...antigo, cena: 'fim-capitulo-2', fala: 0, animal: 'gata' });
+    expect(ler('aula-transformacao', 3)).toEqual({ ...antigo, cena: 'aula-transformacao', fala: 3, animal: 'gata' });
+    expect(ler('aula-transformacao', 0)).toMatchObject({ animal: null });
+    expect(ler('aula-feiticos', 2)).toMatchObject({ animal: null });
+  });
+
+  it('lembra o bicho escolhido e o limpa em um jogo novo', () => {
+    const { dados, salvamento } = memoria();
+    salvamento.comecar('Zoé');
+    salvamento.gravarProgresso({ animal: 'coruja' });
+    salvamento.gravarProgresso({ cena: 'fim-capitulo-2' });
+    expect(memoria(Object.fromEntries(dados)).salvamento.lerPartida().animal).toBe('coruja');
+    salvamento.comecar('Bia');
+    expect(salvamento.lerPartida().animal).toBeNull();
   });
 
   it('lembra a bolsinha, as pistas e o objetivo', () => {
@@ -82,7 +102,7 @@ describe('progresso', () => {
     expect(salvamento.lerProgresso()).toBeNull();
   });
 
-  const certo = { versao: 5, nome: 'Zoé', cena: 'corrida', fala: 0, prologoVisto: false, ...VAZIO };
+  const certo = { versao: 6, nome: 'Zoé', cena: 'corrida', fala: 0, prologoVisto: false, ...VAZIO };
   const com = (mudanca: object) => JSON.stringify({ ...certo, ...mudanca });
 
   it('aceita o modelo usado nos casos inválidos', () => {
@@ -108,6 +128,8 @@ describe('progresso', () => {
     ['item que não existe', com({ itens: ['espada'] })],
     ['itens fora de lista', com({ itens: 'bilhete' })],
     ['pista que não existe', com({ pistas: ['toString'] })],
+    ['animal que não existe', com({ animal: 'dragao' })],
+    ['sem animal', com({ animal: undefined })],
     ['objetivo que não existe', com({ objetivo: 'voar' })],
     ['versão 2 estragada', '{"versao":2,"nome":"Z","cena":"corrida","fala":0,"prologoVisto":true}'],
     ['marca do prólogo em texto', com({ prologoVisto: 'sim' })],

@@ -11,6 +11,8 @@ export interface OpcoesBotao {
   largura?: number;
   /** Tamanho do botão quadrado. O desenho cresce junto. */
   lado?: number;
+  /** Tamanho do desenho no botão quadrado, quando a imagem tem muita folga em volta. */
+  tamanhoIcone?: number;
   cor?: number;
   aoTocar: () => void;
 }
@@ -20,7 +22,7 @@ export class Botao extends Phaser.GameObjects.Container {
   private readonly desenho: Phaser.GameObjects.Image;
   private readonly aoTocar: () => void;
 
-  constructor(cena: Phaser.Scene, { x, y, icone, texto, largura, lado = BOTAO_MINIMO, cor = CORES.dourado, aoTocar }: OpcoesBotao) {
+  constructor(cena: Phaser.Scene, { x, y, icone, texto, largura, lado = BOTAO_MINIMO, tamanhoIcone = lado * 0.6, cor = CORES.dourado, aoTocar }: OpcoesBotao) {
     super(cena, x, y);
     this.aoTocar = aoTocar;
     const altura = texto ? 100 : lado;
@@ -35,7 +37,7 @@ export class Botao extends Phaser.GameObjects.Container {
     this.contorno.lineStyle(6, CORES.branco).strokeRoundedRect(-w / 2 - 9, -altura / 2 - 9, w + 18, altura + 18, raio + 9);
     this.contorno.setVisible(false);
     this.desenho = cena.add.image(texto ? -w / 2 + 62 : 0, 0, icone);
-    this.caber(texto ? 52 : lado * 0.6);
+    this.caber(texto ? 52 : tamanhoIcone);
     this.add([fundo, this.contorno, this.desenho]);
     if (texto) {
       const rotulo = cena.add

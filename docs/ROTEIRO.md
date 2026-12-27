@@ -2,7 +2,7 @@
 
 24 de dez. de 2026 · @Mário
 
-Uma aluna do segundo ano é acusada de uma pegadinha que não fez. Para limpar seu nome, ela aprende feitiços, vira gata, conversa com fantasmas e descobre que a culpada precisava mesmo era de uma amiga.
+Uma aluna do segundo ano é acusada de uma pegadinha que não fez. Para limpar seu nome, ela aprende feitiços, vira um bicho, conversa com fantasmas e descobre que a culpada precisava mesmo era de uma amiga.
 
 ## Mundo e personagens
 
@@ -16,7 +16,7 @@ A história se passa na **Escola de Magia Ipê-Dourado**, um castelo escondido p
 | **Seu Bartolomeu** | O fantasma mais antigo da escola, que morre de cócegas | É com ele que Violeta sonhava conversar |
 | **Dona Filó** | Fantasma cozinheira, fofoqueira e esquecida | Leva Nina até o quarto secreto |
 | **Professor Rabugildo** | Professor de Feitiços, bravo e atrapalhado | Acusa Nina e termina todo manchado de tinta |
-| **Professora Miau** | Professora de Transformação, vive meio gata | Ensina Nina a virar gata e dá a primeira pista |
+| **Professora Miau** | Professora de Transformação, vive meio gata | Ensina Nina a virar bicho, acompanha a escolha dela (meio coruja ou meio peixe) e dá a segunda pista |
 | **Diretor Jequitibá** | Muito velho, calmo e justo | Dá o castigo e a chance de investigar |
 
 ## História
@@ -37,7 +37,11 @@ Nina guarda o bilhete. É sua primeira pista.
 
 ### Capítulo 2: as aulas
 
-Em Feitiços, Nina aprende três magias desenhando no ar: **Luz**, **Escudo** e **Vento**. O Vento é sua especialidade: ela o lança com um leque dourado, que deixa um rastro de arco-íris. Em Transformação, vira gata pela primeira vez e atravessa a sala pulando pelos móveis.
+Em Feitiços, Nina aprende três magias desenhando no ar: **Luz**, **Escudo** e **Vento**. O Vento é sua especialidade: ela o lança com um leque dourado, que deixa um rastro de arco-íris. Em Transformação, ela escolhe um bicho, e a escolha vale até o fim do jogo:
+
+- **Gata:** o caldeirão transborda e ela atravessa a sala pulando pelos móveis, sem cair na espuma.
+- **Coruja:** ela voa por cima da espuma, seguindo anéis dourados e passando entre paredes.
+- **Peixe-palhaço:** o caldeirão vira um mar de poção, e ela nada por um labirinto de pedras, baiacus e águas-vivas.
 
 No fim da aula, a professora Miau dá a segunda pista: ninguém conhece mais magia antiga do que quem viveu naquela época, os fantasmas.
 
@@ -49,7 +53,7 @@ Dona Filó a leva até uma parede sem porta. No chão, há só um buraquinho de 
 
 ### Capítulo 4: o quarto secreto
 
-Nina vira gata, passa por um pequeno labirinto e sobe por dentro da torre. No alto, encontra um quarto com pelúcias, livros antigos, um pote de tinta roxa e duas xícaras de chá, uma delas nunca usada. A letra do diário é igual à do bilhete.
+Nina vira o bicho que escolheu na aula e chega ao alto da torre pelo caminho dele: a gata entra pelo buraquinho e passa por um pequeno labirinto, a coruja voa até uma janela alta e o peixinho sobe por um cano d'água. No alto, encontra um quarto com pelúcias, livros antigos, um pote de tinta roxa e duas xícaras de chá, uma delas nunca usada. A letra do diário é igual à do bilhete.
 
 O diário conta o que aconteceu no prólogo, agora pelos olhos de Violeta. Ela tinha passado meses procurando Seu Bartolomeu. Quando enfim criou coragem para falar com ele, Nina passou correndo e o fantasma foi embora brincar. Violeta ficou sozinha e planejou a pegadinha.
 
@@ -76,9 +80,9 @@ Cada habilidade é aprendida em uma aula e volta depois em um momento importante
 | Prólogo | Corrida no corredor | Toca para pular baldes e livros; ensina a se mover |
 | 1. O presente | Explorar a sala | Toca nos objetos, abre o presente e guarda o bilhete |
 | 2. As aulas | Desenhar feitiços | Segue com o dedo um círculo (Luz), um triângulo (Escudo) e um vaivém de leque (Vento) |
-| 2. As aulas | Primeira fase como gata | Anda e pula por móveis, com quedas sem punição |
+| 2. As aulas | Primeira fase como gata, coruja ou peixinho | Pula por móveis, voa por anéis ou nada em um labirinto, com erros sem punição |
 | 3. Os fantasmas | Descobrir o fantasma certo | Ouve três pistas e elimina quem não combina |
-| 4. O quarto secreto | Labirinto e subida da torre | Usa os controles de gata, com plataformas um pouco mais difíceis |
+| 4. O quarto secreto | Subida da torre, com um caminho para cada bicho | Usa os controles do bicho escolhido, um pouco mais difícil que a aula |
 | 4. O quarto secreto | Comparar as pistas | Arrasta o bilhete até o diário para ver que a letra é igual |
 | 5. O duelo | Duelo de feitiços | Desenha Escudo contra tinta, Luz contra sombra e Vento contra fumaça |
 | 6. A amizade | Seguir o fantasma | Visita os lugares na ordem das pistas, com ajuda de Violeta |
@@ -88,6 +92,8 @@ Cada habilidade é aprendida em uma aula e volta depois em um momento importante
 
 - **Feitiços:** começam com 8 segundos por desenho. Depois de 2 erros seguidos, o tempo sobe para 12 segundos; depois de 4, o limite some e aparece uma linha-guia.
 - **Plataforma:** a gata volta ao último ponto seguro. Depois de 3 quedas no mesmo lugar, surge uma plataforma extra.
+- **Voo:** a coruja volta ao último poleiro. Na terceira batida no mesmo trecho, a passagem fica mais larga.
+- **Nado:** o peixinho volta à última anêmona. Na terceira vez no mesmo trecho, o bicho em que ele encostou dorme.
 - **Puzzles:** Turbo aparece com uma dica depois de 30 segundos sem progresso.
 - **Duelo:** não existe derrota. Um erro deixa Nina com o cabelo colorido por alguns segundos, e a rodada recomeça.
 
@@ -124,7 +130,7 @@ Os tempos são um ponto de partida para ajustar vendo a sua filha jogar.
 A primeira versão jogável cobre o prólogo, o capítulo 1 e a aula de Feitiços. Ela testa o que mais importa: se a história prende e se desenhar com o dedo é gostoso.
 
 1. Prólogo, capítulo 1 e desenho de feitiços
-2. Fases da gata: aula, labirinto e torre
+2. Fases da gata, da coruja e do peixinho: aula e torre
 3. Fantasmas, diário e duelo
 4. Final, poção, Turbo, sons e arte
 

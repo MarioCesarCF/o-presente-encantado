@@ -4,5 +4,9 @@
   "rabugildo": { "nome": "Professor Rabugildo", "retrato": "retrato-rabugildo" },
   "diretor": { "nome": "Diretor Jequitibá", "retrato": "retrato-diretor" },
   "miau": { "nome": "Professora Miau", "retrato": "retrato-miau" },
-  "gata": { "nome": "{heroina}", "retrato": "retrato-gata" }
+  "gata": { "nome": "{heroina}", "retrato": "retrato-gata" },
+  "coruja": { "nome": "{heroina}", "retrato": "retrato-coruja" },
+  "peixe": { "nome": "{heroina}", "retrato": "retrato-peixe" },
+  "miau-coruja": { "nome": "Professora Miau", "retrato": "retrato-miau-coruja" },
+  "miau-peixe": { "nome": "Professora Miau", "retrato": "retrato-miau-peixe" }
 }

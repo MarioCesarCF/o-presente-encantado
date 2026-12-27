@@ -162,10 +162,11 @@ Anote as respostas em `docs/TESTES.md` e peça ao Claude Code para propor ajuste
 **Ampliação: a jogadora escolhe virar gata, coruja ou peixe-palhaço** (`planos/fase-4-tres-animais.md`)
 
 - [x] Voo da coruja e percurso de teste (`#coruja`), aprovados pelo Mário
-- [x] Nado do peixinho e percurso de teste (`#peixe`); falta o Mário aprovar no Motorola
-- [ ] Aula com a escolha, a professora e as falas de cada animal, e a escolha guardada no salvamento
+- [x] Nado do peixinho e percurso de teste (`#peixe`), aprovados pelo Mário
+- [x] Aula com a escolha, a professora e as falas de cada animal, e a escolha guardada no salvamento
 
-> Pulo aprovado pelo Mário. Falta jogar a aula inteira no Motorola, medir o tempo do percurso e conferir o modo avião.
+> Pulo, voo e nado aprovados pelo Mário. Falta jogar a aula inteira no Motorola com os três animais (`#aula` abre direto nela),
+> medir o tempo de cada percurso e conferir o modo avião.
 
 **Pronto quando:** o percurso termina em 1 a 2 minutos e cair nunca faz repetir um trecho longo.
 
@@ -196,8 +197,10 @@ Espere minha aprovação antes de programar.
 
 ## Fase 6: o quarto secreto
 
-- [ ] Labirinto pequeno, com um caminho principal e um cantinho surpresa
-- [ ] Subida da torre em 3 trechos, um pouco mais difícil que a aula
+- [ ] Caminho da gata: buraquinho e labirinto pequeno, com um cantinho surpresa
+- [ ] Caminho da coruja: voo até uma janela alta
+- [ ] Caminho do peixinho: subida por um cano d'água
+- [ ] Os três um pouco mais difíceis que a aula, seguindo o animal guardado no salvamento
 - [ ] Quarto da Violeta com objetos para explorar
 - [ ] Comparar o bilhete com o diário
 - [ ] Cena do prólogo repetida pelo ponto de vista da Violeta

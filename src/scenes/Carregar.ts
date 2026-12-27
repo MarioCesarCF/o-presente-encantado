@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { aplicarSomSalvo } from '../systems/audio';
 import { EXPRESSOES, heroinaDePe } from '../systems/falas';
+import { salvamento } from '../systems/salvamento';
 import { FONTES, TELA } from '../ui/tema';
 import { CENAS } from './cenas';
 import { CORREDOR } from './corredor';
@@ -19,6 +20,7 @@ const ICONES = [
   'piar',
   'blub',
 ];
+const BICHOS = ['miau', 'miau-coruja', 'miau-peixe', 'gata', 'coruja', 'peixe'];
 const PESSOAS = [
   'heroina-acena',
   'heroina-parada',
@@ -100,6 +102,8 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   bolha: [200, 200],
   'sala-transformacao': [TELA.largura, TELA.altura],
   miau: [208, 346],
+  'miau-coruja': [208, 346],
+  'miau-peixe': [208, 346],
   patinha: [200, 200],
   caldeirao: [200, 200],
   'pista-fantasmas': [200, 140],
@@ -133,7 +137,7 @@ export class Carregar extends Phaser.Scene {
     this.load.svg('icone-bolsinha', 'imagens/bolsinha.svg', { width: 128, height: 128 });
     this.load.svg('icone-caderno', 'imagens/caderno-pistas.svg', { width: 128, height: 128 });
     const rostos = EXPRESSOES.map((e) => `heroina-${e}`);
-    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', 'miau', 'gata']) {
+    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', ...BICHOS]) {
       this.load.svg(`retrato-${quem}`, `imagens/retrato-${quem}.svg`, { width: 340, height: 340 });
     }
     for (const icone of ICONES) {
@@ -158,6 +162,12 @@ export class Carregar extends Phaser.Scene {
     }
     if (import.meta.env.DEV && location.hash === '#peixe') {
       void import('./TestePeixe').then(({ TestePeixe }) => this.scene.add('teste-peixe', TestePeixe, true));
+      return;
+    }
+    // Pula direto para a aula, com a partida guardada neste endereço.
+    if (import.meta.env.DEV && location.hash === '#aula') {
+      salvamento.gravarProgresso({ cena: CENAS.aulaTransformacao, fala: 0, animal: null });
+      this.scene.start(CENAS.aulaTransformacao);
       return;
     }
     this.scene.start(CENAS.titulo);

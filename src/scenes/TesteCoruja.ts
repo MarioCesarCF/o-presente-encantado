@@ -38,7 +38,7 @@ export class TesteCoruja extends Phaser.Scene {
 
   override update(_agora: number, ms: number): void {
     this.percurso.atualizar(ms);
-    this.parede.tilePositionX = this.percurso.deslocado * 0.4;
+    this.parede.tilePositionX = this.percurso.deslocado.x * 0.4;
     this.placar.atualizar(ms);
   }
 }

@@ -77,6 +77,11 @@ export class PercursoPeixe {
     return this.camera;
   }
 
+  /** Põe algo no cenário, atrás do peixinho. */
+  acrescentar(...objetos: Phaser.GameObjects.Image[]): void {
+    this.mundo.addAt(objetos, this.mundo.getIndex(this.imagem));
+  }
+
   atualizar(ms: number): void {
     const { peixe } = this;
     peixe.direcao = this.controles.direcao({ x: peixe.x - this.camera.x, y: peixe.y - this.camera.y });
