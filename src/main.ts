@@ -13,6 +13,7 @@ import { CorridaCorredor } from './scenes/CorridaCorredor';
 import { Diretoria } from './scenes/Diretoria';
 import { EncontroFantasma } from './scenes/EncontroFantasma';
 import { EscolherNome } from './scenes/EscolherNome';
+import { Salao } from './scenes/Salao';
 import { Sala } from './scenes/Sala';
 import { SalaPintada } from './scenes/SalaPintada';
 import { Titulo } from './scenes/Titulo';
@@ -48,6 +49,7 @@ const jogo = new Phaser.Game({
     AulaFeiticos,
     AulaTransformacao,
     ContinuaEmBreve,
+    Salao,
     // Os painéis abrem por cima das outras cenas, por isso vêm por último.
     Bolsinha,
     Caderno,

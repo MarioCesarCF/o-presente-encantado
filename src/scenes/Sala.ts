@@ -11,6 +11,7 @@ import { cobrirDeFumaca } from '../ui/fumaca';
 import { criarMao } from '../ui/mao';
 import { type Escolhivel, NavegacaoTeclado } from '../ui/teclado';
 import { CORES, FONTES, TELA } from '../ui/tema';
+import { tornarTocavel } from '../ui/tocavel';
 import { aoTocarNaTela } from '../ui/toqueNaTela';
 import { entrar, ligarControles } from '../ui/transicao';
 import { CENAS } from './cenas';
@@ -51,8 +52,8 @@ export class Sala extends Phaser.Scene {
     this.navegacao = new NavegacaoTeclado(this);
     this.escolhas = [
       ...this.barra.botoes,
-      ...objetos.map((objeto) => this.tornarTocavel(objeto.imagem, () => this.reagir(objeto))),
-      this.tornarTocavel(presente, () => this.verPresente()),
+      ...objetos.map((objeto) => tornarTocavel(this, objeto.imagem, () => this.reagir(objeto))),
+      tornarTocavel(this, presente, () => this.verPresente()),
     ];
 
     this.conversa.dizer([falaDe('sala-chegada')], () => {
@@ -64,17 +65,6 @@ export class Sala extends Phaser.Scene {
 
   private explorar(): void {
     this.navegacao.usar(this.escolhas);
-  }
-
-  private tornarTocavel(imagem: Phaser.GameObjects.Image, acionar: () => void): Escolhivel {
-    const { x, y } = imagem.getCenter();
-    const w = imagem.displayWidth + 20;
-    const h = imagem.displayHeight + 20;
-    const contorno = this.add.graphics().lineStyle(7, CORES.branco).strokeRoundedRect(x - w / 2, y - h / 2, w, h, 24);
-    contorno.setVisible(false);
-    // O retângulo inteiro vale, não só a parte desenhada.
-    imagem.setInteractive({ useHandCursor: true }).on(Phaser.Input.Events.POINTER_DOWN, acionar);
-    return { acionar, destacar: (ligado) => contorno.setVisible(ligado) };
   }
 
   private reagir({ imagem, fala, reacao }: ObjetoSala): void {

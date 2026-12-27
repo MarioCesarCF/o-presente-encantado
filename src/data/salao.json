@@ -1,0 +1,14 @@
+{
+  "fantasmas": [
+    { "id": "ze", "x": 318, "marcas": [] },
+    { "id": "pirueta", "x": 508, "marcas": ["cabeca", "bolinhas"] },
+    { "id": "filo", "x": 698, "marcas": ["cabeca", "mao", "bolinhas"] },
+    { "id": "maestro", "x": 888, "marcas": ["mao", "bolinhas"] },
+    { "id": "capitao", "x": 1078, "marcas": ["cabeca", "mao"] }
+  ],
+  "pistas": [
+    { "marca": "cabeca", "quemConta": "ze" },
+    { "marca": "mao", "quemConta": "pirueta" },
+    { "marca": "bolinhas", "quemConta": "capitao" }
+  ]
+}

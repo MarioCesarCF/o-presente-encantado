@@ -21,6 +21,7 @@ export const CENAS_SALVAS = [
   'aula-feiticos',
   'aula-transformacao',
   'fim-capitulo-2',
+  'salao',
 ] as const;
 export type CenaSalva = (typeof CENAS_SALVAS)[number];
 

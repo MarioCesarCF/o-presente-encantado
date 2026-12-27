@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { aplicarSomSalvo } from '../systems/audio';
 import { EXPRESSOES, heroinaDePe } from '../systems/falas';
+import { FANTASMAS } from '../systems/fantasmas';
 import { salvamento } from '../systems/salvamento';
 import { FONTES, TELA } from '../ui/tema';
 import { CENAS } from './cenas';
@@ -21,6 +22,7 @@ const ICONES = [
   'blub',
 ];
 const BICHOS = ['miau', 'miau-coruja', 'miau-peixe', 'gata', 'coruja', 'peixe'];
+const FANTASMAS_SALAO = FANTASMAS.map(({ id }) => id);
 const PESSOAS = [
   'heroina-acena',
   'heroina-parada',
@@ -107,6 +109,10 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   patinha: [200, 200],
   caldeirao: [200, 200],
   'pista-fantasmas': [200, 140],
+  salao: [TELA.largura, TELA.altura],
+  'pista-cabeca': [200, 140],
+  'pista-mao': [200, 140],
+  'pista-bolinhas': [200, 140],
   'bolha-firme': [200, 110],
   espuma: [320, 160],
 };
@@ -123,7 +129,7 @@ export class Carregar extends Phaser.Scene {
     this.load.svg('fundo-escola', 'imagens/fundo-escola.svg', { width: TELA.largura, height: TELA.altura });
     this.load.svg('corredor', 'imagens/corredor.svg', { width: CORREDOR.largura, height: CORREDOR.altura });
     for (const pessoa of PESSOAS) this.load.svg(pessoa, `imagens/${pessoa}.svg`, { width: 260, height: 390 });
-    for (const fantasma of ['bartolomeu', 'bartolomeu-ri']) {
+    for (const fantasma of ['bartolomeu', 'bartolomeu-ri', ...FANTASMAS_SALAO]) {
       this.load.svg(fantasma, `imagens/${fantasma}.svg`, { width: 320, height: 400 });
     }
     for (const objeto of ['balde', 'livros', 'sino', 'bolsinha', 'caderno-pistas']) {
@@ -137,7 +143,7 @@ export class Carregar extends Phaser.Scene {
     this.load.svg('icone-bolsinha', 'imagens/bolsinha.svg', { width: 128, height: 128 });
     this.load.svg('icone-caderno', 'imagens/caderno-pistas.svg', { width: 128, height: 128 });
     const rostos = EXPRESSOES.map((e) => `heroina-${e}`);
-    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', ...BICHOS]) {
+    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', ...BICHOS, ...FANTASMAS_SALAO]) {
       this.load.svg(`retrato-${quem}`, `imagens/retrato-${quem}.svg`, { width: 340, height: 340 });
     }
     for (const icone of ICONES) {
@@ -168,6 +174,11 @@ export class Carregar extends Phaser.Scene {
     if (import.meta.env.DEV && location.hash === '#aula') {
       salvamento.gravarProgresso({ cena: CENAS.aulaTransformacao, fala: 0, animal: null });
       this.scene.start(CENAS.aulaTransformacao);
+      return;
+    }
+    if (import.meta.env.DEV && location.hash === '#salao') {
+      salvamento.gravarProgresso({ cena: CENAS.salao, fala: 0 });
+      this.scene.start(CENAS.salao);
       return;
     }
     this.scene.start(CENAS.titulo);

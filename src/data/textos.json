@@ -43,6 +43,11 @@
   "pegueLeque": "Abra a bolsinha!",
   "feiticoErrou": "Quase! De novo!",
   "treinoLivre": "Brinque à vontade!",
+  "quemNao": {
+    "cabeca": "Quem não tem nada na cabeça?",
+    "mao": "Quem está de mãos vazias?",
+    "bolinhas": "Quem não tem bolinhas?"
+  },
   "feiticos": {
     "luz": { "nome": "Luz", "instrucao": "Desenhe um círculo!" },
     "escudo": { "nome": "Escudo", "instrucao": "Desenhe um triângulo!" },

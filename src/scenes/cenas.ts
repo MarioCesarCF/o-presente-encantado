@@ -14,6 +14,7 @@ export const CENAS = {
   aulaFeiticos: 'aula-feiticos' satisfies CenaSalva,
   aulaTransformacao: 'aula-transformacao' satisfies CenaSalva,
   fimCapitulo2: 'fim-capitulo-2' satisfies CenaSalva,
+  salao: 'salao' satisfies CenaSalva,
   bolsinha: 'bolsinha',
   caderno: 'caderno',
   treinoLivre: 'treino-livre',

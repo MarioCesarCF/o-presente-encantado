@@ -1,0 +1,33 @@
+[
+  { "id": "salao-chegada-01", "quem": "heroina", "expressao": "surpresa", "texto": "Uau! Um almoço cheio de fantasmas!" },
+  { "id": "salao-chegada-02", "quem": "heroina", "texto": "Com licença! Alguém aqui já viu magia muito, muito antiga?" },
+  { "id": "salao-chegada-03", "quem": "maestro", "texto": "Um de nós viu, sim! Mas quem foi? Fantasma é péssimo com nomes!" },
+  { "id": "salao-chegada-04", "quem": "heroina", "expressao": "decidida", "texto": "Então me contem como era esse fantasma!" },
+
+  { "id": "ze-conversa", "quem": "ze", "texto": "Zzz... Mais cinco minutinhos... Ou cem anos... Zzz..." },
+  { "id": "pirueta-conversa", "quem": "pirueta", "texto": "Estou rodando desde 1820! Você sabe como é que para?" },
+  { "id": "filo-conversa", "quem": "filo", "texto": "Magia antiga? Ih, esqueci! Fiz uma sopa. Ou foi ontem?" },
+  { "id": "maestro-conversa", "quem": "maestro", "texto": "Silêncio! A sopa vai começar o solo. Glub, glub, glub... Bravo!" },
+  { "id": "capitao-conversa", "quem": "capitao", "texto": "Naveguei os sete mares! E enjoei em todos eles." },
+
+  { "id": "pista-cabeca", "quem": "ze", "texto": "Zzz... Quem viu a magia usava uma coisa na cabeça... Zzz..." },
+  { "id": "pista-mao", "quem": "pirueta", "texto": "Lembrei! Quem viu a magia não largava uma coisa da mão!" },
+  { "id": "pista-bolinhas", "quem": "capitao", "texto": "Por mil marolas! Quem viu a magia usava roupa de bolinhas!" },
+
+  { "id": "ze-sai", "quem": "ze", "texto": "Na minha cabeça só tem sono... Oba, brigadeiro! Zzz... Nham..." },
+  { "id": "maestro-sai", "quem": "maestro", "texto": "Não fui eu! E o Bartolomeu? Faz tempo que ninguém vê aquele risonho!" },
+  { "id": "pirueta-sai", "quem": "pirueta", "texto": "Minhas mãos são livres para dançar! E para pegar brigadeiro!" },
+  { "id": "capitao-sai", "quem": "capitao", "texto": "Bolinhas? Marujo só usa listras! Brigadeiro à vista!" },
+
+  { "id": "pirueta-fica-cabeca", "quem": "pirueta", "texto": "E a minha coroa, querida? Ela está grudada desde o baile!" },
+  { "id": "filo-fica-cabeca", "quem": "filo", "texto": "Olhe a minha touca! Sem ela, cai cabelo de fantasma na sopa!" },
+  { "id": "capitao-fica-cabeca", "quem": "capitao", "texto": "E este chapelão? Uma gaivota já morou aqui dentro!" },
+  { "id": "filo-fica-mao", "quem": "filo", "texto": "Olhe a minha colher! Eu durmo com ela. É minha melhor amiga!" },
+  { "id": "capitao-fica-mao", "quem": "capitao", "texto": "E a minha luneta? Estou vendo o seu nariz bem de pertinho!" },
+  { "id": "filo-fica-bolinhas", "quem": "filo", "texto": "Olhe o meu avental! Eu conto as bolinhas e sempre me perco!" },
+
+  { "id": "salao-achou-01", "quem": "heroina", "expressao": "surpresa", "texto": "Touca, colher e bolinhas... Dona Filó, foi a senhora!" },
+  { "id": "salao-achou-02", "quem": "filo", "texto": "Fui eu? Fui eu! Vi uma aluna treinando essa magia, escondidinha!" },
+  { "id": "salao-achou-03", "quem": "filo", "texto": "Eu lembro da menina! Só esqueci o nome, o rosto e o dia. Mas o lugar eu sei!" },
+  { "id": "salao-achou-04", "quem": "heroina", "expressao": "decidida", "texto": "Me leva até lá, Dona Filó?" }
+]
