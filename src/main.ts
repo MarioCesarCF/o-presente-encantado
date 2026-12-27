@@ -4,7 +4,9 @@ import visoes from './data/visoes-fantasma.json';
 import { Apresentacao } from './scenes/Apresentacao';
 import { AulaFeiticos } from './scenes/AulaFeiticos';
 import { AulaTransformacao } from './scenes/AulaTransformacao';
+import { Biblioteca } from './scenes/Biblioteca';
 import { Bolsinha } from './scenes/Bolsinha';
+import { Busca } from './scenes/Busca';
 import { Caderno } from './scenes/Caderno';
 import { CaminhoParede } from './scenes/CaminhoParede';
 import { Carregar } from './scenes/Carregar';
@@ -63,6 +65,8 @@ const jogo = new Phaser.Game({
     new EncontroFantasma(CENAS.diario, visoes.violeta),
     Duelo,
     Reconciliacao,
+    Busca,
+    Biblioteca,
     ContinuaEmBreve,
     // Os painéis abrem por cima das outras cenas, por isso vêm por último.
     Bolsinha,

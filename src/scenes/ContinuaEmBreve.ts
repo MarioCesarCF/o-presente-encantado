@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 import textos from '../data/textos.json';
-import { salvamento } from '../systems/salvamento';
 import { BarraAventura } from '../ui/BarraAventura';
 import { Botao } from '../ui/Botao';
 import { soltarPetalas } from '../ui/petalas';
@@ -11,14 +10,13 @@ import { CENAS } from './cenas';
 
 const MEIO = TELA.largura / 2;
 
-/** Fim do que já existe do jogo. */
+/** Fim do que já existe do jogo. Não guarda a posição: quem continuar volta para a última cena da história. */
 export class ContinuaEmBreve extends Phaser.Scene {
   constructor() {
-    super(CENAS.fimCapitulo5);
+    super(CENAS.continuaEmBreve);
   }
 
   create(): void {
-    salvamento.gravarProgresso({ cena: CENAS.fimCapitulo5, fala: 0 });
     this.add.image(MEIO, TELA.altura / 2, 'fundo-escola');
     this.add.rectangle(MEIO, TELA.altura / 2, TELA.largura, TELA.altura, CORES.roxoEscuro, 0.72);
     soltarPetalas(this);

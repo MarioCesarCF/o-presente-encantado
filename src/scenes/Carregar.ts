@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { ehAnimal } from '../systems/animais';
 import { aplicarSomSalvo } from '../systems/audio';
+import { CHARADAS, LUGARES, parteDoMapa } from '../systems/busca';
 import { EXPRESSOES, heroinaDePe } from '../systems/falas';
 import { FANTASMAS } from '../systems/fantasmas';
 import { salvamento } from '../systems/salvamento';
@@ -171,6 +172,10 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   'marca-estrela': [120, 120],
   'pista-letra': [200, 140],
   passagem: [255, 425],
+  mapa: [TELA.largura, TELA.altura],
+  biblioteca: [TELA.largura, TELA.altura],
+  'rastro-gelado': [320, 320],
+  ...Object.fromEntries([...LUGARES.map((l) => l.imagem), ...CHARADAS.map((c) => c.desenho)].map((nome) => [nome, [300, 210]])),
   'maos-dadas': [421, 390],
   'ataque-tinta': [300, 300],
   'ataque-sombra': [300, 300],
@@ -271,6 +276,18 @@ export class Carregar extends Phaser.Scene {
     if (import.meta.env.DEV && location.hash === '#reconciliacao') {
       salvamento.gravarProgresso({ cena: CENAS.reconciliacao, fala: 0 });
       this.scene.start(CENAS.reconciliacao);
+      return;
+    }
+    // `#busca` começa na primeira charada; `#busca-1` a `#busca-3`, depois de tantos rastros achados.
+    const busca = import.meta.env.DEV && /^#busca(?:-([1-3]))?$/.exec(location.hash);
+    if (busca) {
+      salvamento.gravarProgresso({ cena: CENAS.busca, fala: parteDoMapa(Number(busca[1] ?? 0)) });
+      this.scene.start(CENAS.busca);
+      return;
+    }
+    if (import.meta.env.DEV && location.hash === '#biblioteca') {
+      salvamento.gravarProgresso({ cena: CENAS.biblioteca, fala: 0 });
+      this.scene.start(CENAS.biblioteca);
       return;
     }
     // Por exemplo, `#torre-gata`, ou `#torre-gata-3` para começar no terceiro ponto seguro.

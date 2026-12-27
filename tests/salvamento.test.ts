@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { type Armazem, Salvamento } from '../src/systems/salvamento';
 
 const CHAVE = 'presente-encantado:progresso';
-const VAZIO = { itens: [], pistas: [], objetivo: null, animal: null };
+const VAZIO = { itens: [], pistas: [], objetivo: null, animal: null, terminou: false };
 
 function memoria(inicial: Record<string, string> = {}) {
   const dados = new Map(Object.entries(inicial));
@@ -41,7 +41,7 @@ describe('progresso', () => {
   it('grava a versão do formato', () => {
     const { dados, salvamento } = memoria();
     salvamento.comecar('Zoé');
-    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 9 });
+    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 10 });
   });
 
   it('converte o jogo guardado na Fase 1 sem perder nada', () => {
@@ -54,40 +54,48 @@ describe('progresso', () => {
     const antigo = { nome: 'Zoé', fala: 0, prologoVisto: true, itens: ['bilhete'], pistas: ['tinta-roxa'], objetivo: 'descobrir-culpado' };
     const ler = (cena: string) =>
       memoria({ [CHAVE]: JSON.stringify({ versao: 3, cena, ...antigo }) }).salvamento.lerProgresso();
-    expect(ler('fim-capitulo-1')).toEqual({ ...antigo, animal: null, cena: 'aula-feiticos' });
-    expect(ler('diretoria')).toEqual({ ...antigo, animal: null, cena: 'diretoria' });
+    expect(ler('fim-capitulo-1')).toEqual({ ...antigo, terminou: false, animal: null, cena: 'aula-feiticos' });
+    expect(ler('diretoria')).toEqual({ ...antigo, terminou: false, animal: null, cena: 'diretoria' });
   });
 
   it('leva quem terminou a Fase 3 para a aula de transformação sem perder nada', () => {
     const antigo = { nome: 'Zoé', fala: 0, prologoVisto: true, itens: ['bilhete', 'leque'], pistas: ['tinta-roxa', 'magia-antiga'], objetivo: 'descobrir-culpado' };
     const ler = (cena: string, fala = 0) =>
       memoria({ [CHAVE]: JSON.stringify({ versao: 4, ...antigo, cena, fala }) }).salvamento.lerProgresso();
-    expect(ler('fim-aula')).toEqual({ ...antigo, animal: null, cena: 'aula-transformacao' });
-    expect(ler('aula-feiticos', 2)).toEqual({ ...antigo, animal: null, cena: 'aula-feiticos', fala: 2 });
+    expect(ler('fim-aula')).toEqual({ ...antigo, terminou: false, animal: null, cena: 'aula-transformacao' });
+    expect(ler('aula-feiticos', 2)).toEqual({ ...antigo, terminou: false, animal: null, cena: 'aula-feiticos', fala: 2 });
   });
 
   it('leva quem parou na frente da parede para a torre, com o mesmo bicho', () => {
     const antigo = { nome: 'Zoé', prologoVisto: true, itens: ['bilhete', 'leque'], pistas: ['aluna-escondida'], objetivo: 'passar-parede', animal: 'coruja' };
     const ler = (cena: string, fala: number) =>
       memoria({ [CHAVE]: JSON.stringify({ versao: 7, ...antigo, cena, fala }) }).salvamento.lerProgresso();
-    expect(ler('fim-capitulo-3', 0)).toEqual({ ...antigo, cena: 'torre', fala: 0 });
-    expect(ler('caminho-parede', 2)).toEqual({ ...antigo, cena: 'caminho-parede', fala: 2 });
+    expect(ler('fim-capitulo-3', 0)).toEqual({ ...antigo, terminou: false, cena: 'torre', fala: 0 });
+    expect(ler('caminho-parede', 2)).toEqual({ ...antigo, terminou: false, cena: 'caminho-parede', fala: 2 });
   });
 
   it('leva quem parou no barulho atrás da estante para o duelo', () => {
     const antigo = { nome: 'Zoé', prologoVisto: true, itens: ['bilhete', 'leque'], pistas: ['letra-igual'], objetivo: 'pedir-desculpas', animal: 'peixe' };
     const ler = (cena: string, fala: number) =>
       memoria({ [CHAVE]: JSON.stringify({ versao: 8, ...antigo, cena, fala }) }).salvamento.lerProgresso();
-    expect(ler('fim-capitulo-4', 0)).toEqual({ ...antigo, cena: 'duelo', fala: 0 });
-    expect(ler('quarto-secreto', 2)).toEqual({ ...antigo, cena: 'quarto-secreto', fala: 2 });
+    expect(ler('fim-capitulo-4', 0)).toEqual({ ...antigo, terminou: false, cena: 'duelo', fala: 0 });
+    expect(ler('quarto-secreto', 2)).toEqual({ ...antigo, terminou: false, cena: 'quarto-secreto', fala: 2 });
+  });
+
+  it('leva quem fez as pazes com a Violeta para a busca', () => {
+    const antigo = { nome: 'Zoé', prologoVisto: true, itens: ['bilhete', 'leque'], pistas: ['letra-igual'], objetivo: 'buscar-bartolomeu', animal: 'gata' };
+    const ler = (cena: string, fala: number) =>
+      memoria({ [CHAVE]: JSON.stringify({ versao: 9, ...antigo, cena, fala }) }).salvamento.lerProgresso();
+    expect(ler('fim-capitulo-5', 0)).toEqual({ ...antigo, terminou: false, cena: 'busca', fala: 0 });
+    expect(ler('duelo', 2)).toEqual({ ...antigo, terminou: false, cena: 'duelo', fala: 2 });
   });
 
   it('quem já tinha virado gata continua gata, e quem não tinha pode escolher', () => {
     const antigo = { nome: 'Zoé', prologoVisto: true, itens: ['leque'], pistas: [], objetivo: null };
     const ler = (cena: string, fala: number) =>
       memoria({ [CHAVE]: JSON.stringify({ versao: 5, ...antigo, cena, fala }) }).salvamento.lerProgresso();
-    expect(ler('fim-capitulo-2', 0)).toEqual({ ...antigo, cena: 'salao', fala: 0, animal: 'gata' });
-    expect(ler('aula-transformacao', 3)).toEqual({ ...antigo, cena: 'aula-transformacao', fala: 3, animal: 'gata' });
+    expect(ler('fim-capitulo-2', 0)).toEqual({ ...antigo, terminou: false, cena: 'salao', fala: 0, animal: 'gata' });
+    expect(ler('aula-transformacao', 3)).toEqual({ ...antigo, terminou: false, cena: 'aula-transformacao', fala: 3, animal: 'gata' });
     expect(ler('aula-transformacao', 0)).toMatchObject({ animal: null });
     expect(ler('aula-feiticos', 2)).toMatchObject({ animal: null });
   });
@@ -96,8 +104,8 @@ describe('progresso', () => {
     const antigo = { nome: 'Zoé', prologoVisto: true, itens: ['bilhete', 'leque'], pistas: ['fantasmas-antigos'], objetivo: 'falar-fantasmas', animal: 'coruja' };
     const ler = (cena: string, fala: number) =>
       memoria({ [CHAVE]: JSON.stringify({ versao: 6, ...antigo, cena, fala }) }).salvamento.lerProgresso();
-    expect(ler('fim-capitulo-2', 0)).toEqual({ ...antigo, cena: 'salao', fala: 0 });
-    expect(ler('aula-transformacao', 3)).toEqual({ ...antigo, cena: 'aula-transformacao', fala: 3 });
+    expect(ler('fim-capitulo-2', 0)).toEqual({ ...antigo, terminou: false, cena: 'salao', fala: 0 });
+    expect(ler('aula-transformacao', 3)).toEqual({ ...antigo, terminou: false, cena: 'aula-transformacao', fala: 3 });
   });
 
   it('lembra o bicho escolhido e o limpa em um jogo novo', () => {
@@ -126,7 +134,7 @@ describe('progresso', () => {
     expect(salvamento.lerProgresso()).toBeNull();
   });
 
-  const certo = { versao: 8, nome: 'Zoé', cena: 'corrida', fala: 0, prologoVisto: false, ...VAZIO };
+  const certo = { versao: 10, nome: 'Zoé', cena: 'corrida', fala: 0, prologoVisto: false, ...VAZIO };
   const com = (mudanca: object) => JSON.stringify({ ...certo, ...mudanca });
 
   it('aceita o modelo usado nos casos inválidos', () => {
@@ -144,6 +152,8 @@ describe('progresso', () => {
     ['cena antiga em versão nova', com({ cena: 'fim-aula' })],
     ['fim do capítulo 2 em versão nova', com({ cena: 'fim-capitulo-2' })],
     ['fim do capítulo 3 em versão nova', com({ cena: 'fim-capitulo-3' })],
+    ['fim do capítulo 5 em versão nova', com({ cena: 'fim-capitulo-5' })],
+    ['sem a marca do fim', com({ terminou: undefined })],
     ['fala negativa', com({ fala: -1 })],
     ['fala quebrada', com({ fala: 1.5 })],
     ['fala em texto', com({ fala: '1' })],

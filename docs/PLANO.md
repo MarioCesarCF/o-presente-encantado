@@ -243,13 +243,15 @@ violência. Espere minha aprovação antes de programar.
 
 ## Fase 8: a amizade
 
-- [ ] Busca por Seu Bartolomeu, com pistas em ordem e Violeta ajudando
-- [ ] Conversa de Violeta com o fantasma
+- [x] Busca por Seu Bartolomeu, com pistas em ordem e Violeta ajudando
+- [x] Conversa de Violeta com o fantasma
 - [ ] Confissão ao diretor
 - [ ] Poção tira-tinta: ingredientes na ordem da receita
 - [ ] Final do Futebol de Bruxo e as duas xícaras usadas
 - [ ] Créditos com uma dedicatória para a sua filha
 - [ ] Escolher capítulo para jogar de novo
+
+> Falta o Mário jogar a etapa A. `#busca`, `#busca-1` a `#busca-3` e `#biblioteca` abrem direto em cada parte.
 
 **Pronto quando:** dá para jogar do começo ao fim, offline, sem travar.
 

@@ -7,7 +7,7 @@ import { nomeValido } from './nome';
 
 const CHAVE_PROGRESSO = 'presente-encantado:progresso';
 const CHAVE_SOM = 'presente-encantado:som';
-const VERSAO = 9;
+const VERSAO = 10;
 
 /** Cenas em que o jogo pode ser retomado. */
 export const CENAS_SALVAS = [
@@ -27,7 +27,8 @@ export const CENAS_SALVAS = [
   'diario',
   'duelo',
   'reconciliacao',
-  'fim-capitulo-5',
+  'busca',
+  'biblioteca',
 ] as const;
 export type CenaSalva = (typeof CENAS_SALVAS)[number];
 
@@ -47,6 +48,8 @@ export interface Progresso {
   objetivo: ObjetivoId | null;
   /** Bicho escolhido na aula de transformação. */
   animal: Animal | null;
+  /** Já viu o fim da história. */
+  terminou: boolean;
 }
 
 const INICIO: Progresso = {
@@ -58,6 +61,7 @@ const INICIO: Progresso = {
   pistas: [],
   objetivo: null,
   animal: null,
+  terminou: false,
 };
 
 export type Armazem = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -127,7 +131,7 @@ export class Salvamento {
 
 function validar(dado: unknown): Progresso | null {
   if (typeof dado !== 'object' || dado === null) return null;
-  const { versao, nome, cena, fala, prologoVisto, itens, pistas, objetivo, animal } = converter(dado as Record<string, unknown>);
+  const { versao, nome, cena, fala, prologoVisto, itens, pistas, objetivo, animal, terminou } = converter(dado as Record<string, unknown>);
   if (versao !== VERSAO) return null;
   if (typeof nome !== 'string' || !nomeValido(nome)) return null;
   const cenaSalva = CENAS_SALVAS.find((c) => c === cena);
@@ -138,7 +142,8 @@ function validar(dado: unknown): Progresso | null {
   if (!Array.isArray(pistas) || !pistas.every(ehPista)) return null;
   if (objetivo !== null && !ehObjetivo(objetivo)) return null;
   if (animal !== null && !ehAnimal(animal)) return null;
-  return { nome, cena: cenaSalva, fala, prologoVisto, itens, pistas, objetivo, animal };
+  if (typeof terminou !== 'boolean') return null;
+  return { nome, cena: cenaSalva, fala, prologoVisto, itens, pistas, objetivo, animal, terminou };
 }
 
 /** Traz os jogos guardados nas fases anteriores, uma versão de cada vez. */
@@ -168,7 +173,11 @@ function converter(dado: Record<string, unknown>): Record<string, unknown> {
   }
   // A Fase 6 parava no barulho atrás da estante: a história segue para o duelo.
   if (dado.versao === 8) {
-    return { ...dado, versao: 9, ...(dado.cena === 'fim-capitulo-4' && { cena: 'duelo', fala: 0 }) };
+    return converter({ ...dado, versao: 9, ...(dado.cena === 'fim-capitulo-4' && { cena: 'duelo', fala: 0 }) });
+  }
+  // A Fase 7 parava depois das pazes: a história segue para a busca pelo Seu Bartolomeu.
+  if (dado.versao === 9) {
+    return { ...dado, versao: 10, terminou: false, ...(dado.cena === 'fim-capitulo-5' && { cena: 'busca', fala: 0 }) };
   }
   return dado;
 }

@@ -1,0 +1,26 @@
+[
+  { "id": "busca-01", "quem": "violeta-feliz", "texto": "Eu anotei tudo sobre ele no meu caderno. Vamos seguir as pistas!" },
+  { "id": "busca-02", "quem": "heroina", "texto": "Você é uma detetive, Violeta!" },
+
+  { "id": "busca-errou-salao", "quem": "heroina", "texto": "A sopa disse “glub”, mas nada do Seu Bartolomeu!" },
+  { "id": "busca-errou-feiticos", "quem": "heroina", "texto": "Só achei o professor Rabugildo penteando a peruca. Shhh!" },
+  { "id": "busca-errou-diretoria", "quem": "heroina", "texto": "O diretor está cochilando, enrolado na própria barba!" },
+  { "id": "busca-errou-torre", "quem": "heroina", "texto": "Aqui só tem pelúcias. E nenhuma delas é fantasma!" },
+  { "id": "busca-errou-transformacao", "quem": "heroina", "texto": "A professora Miau está correndo atrás do próprio rabo!" },
+  { "id": "busca-errou-biblioteca", "quem": "heroina", "expressao": "surpresa", "texto": "A biblioteca ainda está fechada. Vamos voltar mais tarde!" },
+  { "id": "busca-de-novo", "quem": "violeta", "texto": "Hum, aqui não tem nem um arrepio. Vamos ler a pista de novo?" },
+  { "id": "busca-ajuda", "quem": "violeta-feliz", "texto": "Acho que já sei! Olha ali no mapa!" },
+
+  { "id": "rastro-salao", "quem": "heroina", "expressao": "surpresa", "texto": "Brrr! Que friozinho! Ele passou por aqui!" },
+  { "id": "rastro-feiticos", "quem": "violeta-feliz", "texto": "O esqueleto ainda está rindo! Ele esteve aqui agorinha!" },
+  { "id": "rastro-transformacao", "quem": "heroina", "expressao": "surpresa", "texto": "Olha, bolhas geladas! Estamos quase lá!" },
+
+  { "id": "biblioteca-01", "quem": "violeta-susto", "texto": "É ele... E se eu esquecer o que ia dizer?" },
+  { "id": "biblioteca-02", "quem": "heroina", "texto": "Eu espero aqui, bem quietinha. A vez é sua." },
+  { "id": "biblioteca-03", "quem": "violeta", "texto": "O... oi." },
+  { "id": "biblioteca-04", "quem": "bartolomeu", "texto": "Oi! Que voz gentil! Chega mais perto!" },
+  { "id": "biblioteca-05", "quem": "violeta-feliz", "texto": "O senhor me conta como era a magia de antigamente?" },
+  { "id": "biblioteca-06", "quem": "bartolomeu", "texto": "Passei anos esperando alguém que gostasse de ouvir as minhas histórias!" },
+  { "id": "biblioteca-07", "quem": "bartolomeu", "texto": "Volte amanhã! Eu tenho histórias para uns trezentos anos." },
+  { "id": "biblioteca-08", "quem": "violeta", "texto": "{heroina}, agora eu preciso fazer uma coisa. Vou falar com o diretor." }
+]

@@ -1,0 +1,53 @@
+{
+  "partida": "torre",
+  "errosParaAjudar": 2,
+  "lugares": [
+    { "id": "salao", "nome": "Salão", "imagem": "lugar-salao", "x": 270, "y": 200 },
+    { "id": "feiticos", "nome": "Sala de Feitiços", "imagem": "lugar-feiticos", "x": 640, "y": 200 },
+    { "id": "diretoria", "nome": "Diretoria", "imagem": "lugar-diretoria", "x": 1010, "y": 200 },
+    { "id": "torre", "nome": "Torre", "imagem": "lugar-torre", "x": 270, "y": 372 },
+    { "id": "transformacao", "nome": "Sala de Transformação", "imagem": "lugar-transformacao", "x": 640, "y": 372 },
+    { "id": "biblioteca", "nome": "Biblioteca", "imagem": "lugar-biblioteca", "x": 1010, "y": 372 }
+  ],
+  "charadas": [
+    {
+      "texto": "“Ele almoça onde a sopa canta.”",
+      "desenho": "charada-prato",
+      "lugar": "salao",
+      "visita": {
+        "fundo": ["salao"],
+        "enfeites": [
+          { "imagem": "maestro", "x": 1090, "y": 344, "largura": 180, "altura": 225 },
+          { "imagem": "filo", "x": 130, "y": 344, "largura": 180, "altura": 225 }
+        ],
+        "rastro": { "x": 830, "y": 290 }
+      }
+    },
+    {
+      "texto": "“Fui fazer cócegas em quem só tem ossos!”",
+      "desenho": "charada-osso",
+      "lugar": "feiticos",
+      "visita": {
+        "fundo": ["sala", "sala-tinta"],
+        "enfeites": [{ "imagem": "esqueleto-pintado", "x": 960, "y": 330, "largura": 150, "altura": 300 }],
+        "rastro": { "x": 740, "y": 280 }
+      }
+    },
+    {
+      "texto": "“Agora vou aonde o caldeirão borbulha!”",
+      "desenho": "charada-bolhas",
+      "lugar": "transformacao",
+      "visita": {
+        "fundo": ["sala-transformacao"],
+        "enfeites": [{ "imagem": "caldeirao", "x": 960, "y": 385, "largura": 190, "altura": 190 }],
+        "rastro": { "x": 720, "y": 425 }
+      }
+    },
+    {
+      "texto": "“Vou descansar onde as histórias dormem em pé.”",
+      "desenho": "charada-livros",
+      "lugar": "biblioteca",
+      "visita": null
+    }
+  ]
+}

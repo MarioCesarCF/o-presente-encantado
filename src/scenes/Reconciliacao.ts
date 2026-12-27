@@ -122,7 +122,7 @@ export class Reconciliacao extends Phaser.Scene {
         largura: 390,
         icone: 'icone-jogar',
         texto: textos.continuar,
-        aoTocar: () => irPara(this, CENAS.fimCapitulo5),
+        aoTocar: () => irPara(this, CENAS.busca),
       });
       new NavegacaoTeclado(this).usar([seguir, ...this.barra.botoes]);
     });
