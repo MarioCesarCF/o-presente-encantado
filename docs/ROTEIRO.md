@@ -49,7 +49,7 @@ No fim da aula, a professora Miau dá a segunda pista: ninguém conhece mais mag
 
 O salão está cheio de fantasmas. Nina conversa com vários e junta pistas para descobrir quem entende de magia antiga. Chega a Dona Filó, que já viu uma aluna treinando esses feitiços às escondidas. Ela não lembra o nome, porque fantasmas são péssimos com nomes de gente viva.
 
-Dona Filó a leva até uma parede sem porta. No chão, há só um buraquinho de rato.
+Dona Filó a leva até uma parede sem porta. Só há um buraquinho de rato no chão, uma janela lá no alto e um cano d'água. Nina repara no caminho que serve para o bicho dela.
 
 ### Capítulo 4: o quarto secreto
 

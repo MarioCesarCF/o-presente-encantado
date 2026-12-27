@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import dadosFalas from '../src/data/falas-salao.json';
+import falasParede from '../src/data/falas-parede.json';
 import textos from '../src/data/textos.json';
+import { ANIMAIS } from '../src/systems/animais';
 import { buscarFalas, retratoDe } from '../src/systems/falas';
 import { combina, FANTASMAS, MARCAS, PISTAS_SALAO, quemFica } from '../src/systems/fantasmas';
 
@@ -40,6 +42,10 @@ describe('falas e desenhos do salão', () => {
       const resposta = combina(fantasma, pista) ? `${fantasma.id}-fica-${pista.marca}` : `${fantasma.id}-sai`;
       expect(falaDe(resposta).quem).toBe(fantasma.id);
     }
+  });
+
+  it.each(ANIMAIS)('na parede, %s tem o seu caminho', (animal) => {
+    expect(buscarFalas(falasParede)(`parede-${animal}`).quem).toBe('heroina');
   });
 
   it.each(PISTAS_SALAO)('a pista $marca tem fala, cartão e pergunta', ({ marca, quemConta }) => {

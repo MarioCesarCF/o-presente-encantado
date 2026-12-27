@@ -1,0 +1,15 @@
+[
+  { "id": "caminho-01", "quem": "filo", "texto": "Venha comigo! É logo ali, depois do logo ali!" },
+
+  { "id": "caminho-errou-01", "quem": "filo", "texto": "É aqui! Eu tenho certeza! Quase certeza! Já volto!" },
+  { "id": "caminho-errou-02", "quem": "filo", "texto": "Ih! Aqui é o armário das vassouras! Atchim!" },
+  { "id": "caminho-errou-03", "quem": "heroina", "texto": "Hihihi! Vamos tentar mais para a frente, Dona Filó?" },
+
+  { "id": "parede-01", "quem": "filo", "texto": "Agora sim! A menina treinava a magia antiga bem aí atrás!" },
+  { "id": "parede-02", "quem": "heroina", "expressao": "surpresa", "texto": "Atrás da parede? Mas cadê a porta?" },
+  { "id": "parede-03", "quem": "filo", "texto": "Porta? O que é isso? Eu atravesso! Ai, a minha sopa! Tchauzinho!" },
+
+  { "id": "parede-gata", "quem": "heroina", "expressao": "decidida", "texto": "Um buraquinho de rato! Uma gata bem pequenininha passa ali!" },
+  { "id": "parede-coruja", "quem": "heroina", "expressao": "decidida", "texto": "Uma janela lá no alto! Uma coruja chega lá voando!" },
+  { "id": "parede-peixe", "quem": "heroina", "expressao": "decidida", "texto": "Um cano cheio de água! Um peixinho sobe por ali!" }
+]

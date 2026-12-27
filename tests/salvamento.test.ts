@@ -41,7 +41,7 @@ describe('progresso', () => {
   it('grava a versão do formato', () => {
     const { dados, salvamento } = memoria();
     salvamento.comecar('Zoé');
-    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 6 });
+    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 7 });
   });
 
   it('converte o jogo guardado na Fase 1 sem perder nada', () => {
@@ -70,17 +70,25 @@ describe('progresso', () => {
     const antigo = { nome: 'Zoé', prologoVisto: true, itens: ['leque'], pistas: [], objetivo: null };
     const ler = (cena: string, fala: number) =>
       memoria({ [CHAVE]: JSON.stringify({ versao: 5, ...antigo, cena, fala }) }).salvamento.lerProgresso();
-    expect(ler('fim-capitulo-2', 0)).toEqual({ ...antigo, cena: 'fim-capitulo-2', fala: 0, animal: 'gata' });
+    expect(ler('fim-capitulo-2', 0)).toEqual({ ...antigo, cena: 'salao', fala: 0, animal: 'gata' });
     expect(ler('aula-transformacao', 3)).toEqual({ ...antigo, cena: 'aula-transformacao', fala: 3, animal: 'gata' });
     expect(ler('aula-transformacao', 0)).toMatchObject({ animal: null });
     expect(ler('aula-feiticos', 2)).toMatchObject({ animal: null });
+  });
+
+  it('leva quem terminou a Fase 4 para o salão com o bicho escolhido', () => {
+    const antigo = { nome: 'Zoé', prologoVisto: true, itens: ['bilhete', 'leque'], pistas: ['fantasmas-antigos'], objetivo: 'falar-fantasmas', animal: 'coruja' };
+    const ler = (cena: string, fala: number) =>
+      memoria({ [CHAVE]: JSON.stringify({ versao: 6, ...antigo, cena, fala }) }).salvamento.lerProgresso();
+    expect(ler('fim-capitulo-2', 0)).toEqual({ ...antigo, cena: 'salao', fala: 0 });
+    expect(ler('aula-transformacao', 3)).toEqual({ ...antigo, cena: 'aula-transformacao', fala: 3 });
   });
 
   it('lembra o bicho escolhido e o limpa em um jogo novo', () => {
     const { dados, salvamento } = memoria();
     salvamento.comecar('Zoé');
     salvamento.gravarProgresso({ animal: 'coruja' });
-    salvamento.gravarProgresso({ cena: 'fim-capitulo-2' });
+    salvamento.gravarProgresso({ cena: 'salao' });
     expect(memoria(Object.fromEntries(dados)).salvamento.lerPartida().animal).toBe('coruja');
     salvamento.comecar('Bia');
     expect(salvamento.lerPartida().animal).toBeNull();
@@ -102,7 +110,7 @@ describe('progresso', () => {
     expect(salvamento.lerProgresso()).toBeNull();
   });
 
-  const certo = { versao: 6, nome: 'Zoé', cena: 'corrida', fala: 0, prologoVisto: false, ...VAZIO };
+  const certo = { versao: 7, nome: 'Zoé', cena: 'corrida', fala: 0, prologoVisto: false, ...VAZIO };
   const com = (mudanca: object) => JSON.stringify({ ...certo, ...mudanca });
 
   it('aceita o modelo usado nos casos inválidos', () => {
@@ -118,6 +126,7 @@ describe('progresso', () => {
     ['versão futura', com({ versao: 99 })],
     ['cena que não existe', com({ cena: 'lua' })],
     ['cena antiga em versão nova', com({ cena: 'fim-aula' })],
+    ['fim do capítulo 2 em versão nova', com({ cena: 'fim-capitulo-2' })],
     ['fala negativa', com({ fala: -1 })],
     ['fala quebrada', com({ fala: 1.5 })],
     ['fala em texto', com({ fala: '1' })],

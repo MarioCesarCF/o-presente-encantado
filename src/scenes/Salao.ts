@@ -224,8 +224,7 @@ export class Salao extends Phaser.Scene {
     this.aoTocar = () => {};
     tocarSom(this.game, 'puf');
     this.dizer(['salao-achou-01', 'salao-achou-02', 'salao-achou-03', 'salao-achou-04'], () =>
-      // A caminhada até a parede é a etapa B da Fase 5.
-      irPara(this, CENAS.fimCapitulo2),
+      irPara(this, CENAS.caminhoParede),
     );
   }
 }

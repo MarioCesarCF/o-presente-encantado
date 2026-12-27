@@ -6,7 +6,8 @@
   "pistas": {
     "tinta-roxa": { "imagem": "bilhete", "texto": "O bilhete foi escrito com tinta roxa." },
     "magia-antiga": { "imagem": "pista-magia", "texto": "A magia do presente é muito antiga. Quase ninguém usa!" },
-    "fantasmas-antigos": { "imagem": "pista-fantasmas", "texto": "Os fantasmas conhecem magia antiga." }
+    "fantasmas-antigos": { "imagem": "pista-fantasmas", "texto": "Os fantasmas conhecem magia antiga." },
+    "aluna-escondida": { "imagem": "pista-aluna", "texto": "Uma aluna treina magia antiga atrás de uma parede." }
   },
   "objetivos": {
     "ver-mesa": "Veja o que tem na sua mesa.",
@@ -16,6 +17,8 @@
     "descobrir-culpado": "Descubra quem mandou o presente.",
     "atravessar-sala": "Atravesse a sala até a professora.",
     "falar-fantasmas": "Converse com os fantasmas.",
-    "descobrir-fantasma": "Descubra quem viu a magia antiga."
+    "descobrir-fantasma": "Descubra quem viu a magia antiga.",
+    "seguir-filo": "Siga a Dona Filó.",
+    "passar-parede": "Passe para trás da parede."
   }
 }

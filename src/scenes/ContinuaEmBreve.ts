@@ -11,14 +11,14 @@ import { CENAS } from './cenas';
 
 const MEIO = TELA.largura / 2;
 
-/** Fim do que já existe do jogo. A Fase 5 continua daqui, no almoço com os fantasmas. */
+/** Fim do que já existe do jogo. A Fase 6 continua daqui, na subida até o quarto secreto. */
 export class ContinuaEmBreve extends Phaser.Scene {
   constructor() {
-    super(CENAS.fimCapitulo2);
+    super(CENAS.fimCapitulo3);
   }
 
   create(): void {
-    salvamento.gravarProgresso({ cena: CENAS.fimCapitulo2, fala: 0, objetivo: 'falar-fantasmas' });
+    salvamento.gravarProgresso({ cena: CENAS.fimCapitulo3, fala: 0, objetivo: 'passar-parede' });
     this.add.image(MEIO, TELA.altura / 2, 'fundo-escola');
     this.add.rectangle(MEIO, TELA.altura / 2, TELA.largura, TELA.altura, CORES.roxoEscuro, 0.72);
     soltarPetalas(this);

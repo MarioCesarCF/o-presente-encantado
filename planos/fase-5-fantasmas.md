@@ -1,6 +1,6 @@
 # fase-5-fantasmas — Almoço com fantasmas
 
-**Estado:** `etapa A implementada; falta o Mário jogar` · 2026-12-27
+**Estado:** `implementado; falta o Mário jogar a etapa B no Motorola` · 2026-12-27
 
 ## Pedido
 
@@ -66,16 +66,17 @@ no lugar, comendo brigadeiro em uma mesinha. Quem conta a pista ainda está em j
 
 **Etapa B — Dona Filó e a parede**
 
-9. [ ] `src/scenes/CaminhoParede.ts` — a caminhada e a chegada
-10. [ ] `src/data/aventura.json` — objetivo da parede e pista da aluna que treinava às escondidas
-11. [ ] `src/systems/salvamento.ts` — versão 7; quem parou no fim do capítulo 2 continua no salão
-12. [ ] `src/scenes/ContinuaEmBreve.ts` — passa para o fim do capítulo 3
-13. [ ] `docs/ROTEIRO.md` — a parede com os três caminhos
+9. [x] `src/scenes/CaminhoParede.ts` — a caminhada e a chegada
+10. [x] `src/data/aventura.json` — objetivo da parede e pista da aluna que treinava às escondidas
+11. [x] `src/systems/salvamento.ts` — versão 7; quem parou no fim do capítulo 2 continua no salão
+12. [x] `src/scenes/ContinuaEmBreve.ts` — passa para o fim do capítulo 3
+13. [x] `docs/ROTEIRO.md` — a parede com os três caminhos
 
 ## Verificação
 
 - `npm test` · `npm run build`
-- Celular, na rede de casa: `npm run dev` e abrir o endereço "Network" com `#salao` no fim.
+- Celular, na rede de casa: `npm run dev` e abrir o endereço "Network" com `#salao` ou `#parede` no fim.
   1. Resolver sem ajuda, lendo só os cartões.
   2. Tocar de propósito em quem combina: vem uma piada e nada se perde.
   3. Fechar no meio e tocar em Continuar: volta na mesma pista.
+  4. Seguir a Dona Filó, soltar no meio e ver se ela espera; conferir a passagem que brilha para o bicho escolhido.

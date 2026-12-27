@@ -72,6 +72,7 @@
     "virarMs": 110,
     "endireitarMs": 450
   },
+  "caminhada": { "velocidade": 210, "pixelsPorPasso": 34 },
   "umAnoDepoisBotaoMs": 1800,
   "faixaObjetivoMs": 4500,
   "fumacaMs": 700,

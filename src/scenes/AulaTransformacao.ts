@@ -175,7 +175,7 @@ export class AulaTransformacao extends Phaser.Scene {
   private guardarPista(): void {
     salvamento.gravarProgresso({ pistas: juntar(salvamento.lerPartida().pistas, 'fantasmas-antigos') });
     this.barra.anunciar('falar-fantasmas');
-    this.dizer(['bicho-fim-01'], () => irPara(this, CENAS.fimCapitulo2));
+    this.dizer(['bicho-fim-01'], () => irPara(this, CENAS.salao));
   }
 
   // --- O desafio do bicho escolhido ---

@@ -180,10 +180,12 @@ usa o mesmo sistema. Espere minha aprovação antes de programar.
 
 ## Fase 5: almoço com fantasmas
 
-- [ ] Salão com 5 fantasmas, cada um com aparência e fala próprias
-- [ ] Três pistas que eliminam candidatos até sobrar Dona Filó
-- [ ] Escolha errada rende uma conversa engraçada e uma dica
-- [ ] Caminhada até a parede com o buraquinho
+- [x] Salão com 5 fantasmas, cada um com aparência e fala próprias
+- [x] Três pistas que eliminam candidatos até sobrar Dona Filó
+- [x] Escolha errada rende uma conversa engraçada e uma dica
+- [x] Caminhada até a parede com o buraquinho, a janela alta e o cano
+
+> Salão aprovado pelo Mário. Falta jogar a caminhada no Motorola (`#parede` abre direto nela).
 
 **Pronto quando:** as pistas levam a uma única resposta e dá para resolver sem chutar.
 

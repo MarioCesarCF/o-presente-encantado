@@ -6,6 +6,7 @@ import { AulaFeiticos } from './scenes/AulaFeiticos';
 import { AulaTransformacao } from './scenes/AulaTransformacao';
 import { Bolsinha } from './scenes/Bolsinha';
 import { Caderno } from './scenes/Caderno';
+import { CaminhoParede } from './scenes/CaminhoParede';
 import { Carregar } from './scenes/Carregar';
 import { CENAS } from './scenes/cenas';
 import { ContinuaEmBreve } from './scenes/ContinuaEmBreve';
@@ -48,8 +49,9 @@ const jogo = new Phaser.Game({
     Diretoria,
     AulaFeiticos,
     AulaTransformacao,
-    ContinuaEmBreve,
     Salao,
+    CaminhoParede,
+    ContinuaEmBreve,
     // Os painéis abrem por cima das outras cenas, por isso vêm por último.
     Bolsinha,
     Caderno,

@@ -110,6 +110,7 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   caldeirao: [200, 200],
   'pista-fantasmas': [200, 140],
   salao: [TELA.largura, TELA.altura],
+  'pista-aluna': [200, 140],
   'pista-cabeca': [200, 140],
   'pista-mao': [200, 140],
   'pista-bolinhas': [200, 140],
@@ -128,6 +129,7 @@ export class Carregar extends Phaser.Scene {
     this.load.font(FONTES.forte, 'fontes/baloo2-700.woff2', 'woff2');
     this.load.svg('fundo-escola', 'imagens/fundo-escola.svg', { width: TELA.largura, height: TELA.altura });
     this.load.svg('corredor', 'imagens/corredor.svg', { width: CORREDOR.largura, height: CORREDOR.altura });
+    this.load.svg('parede-torre', 'imagens/parede-torre.svg', { width: CORREDOR.largura, height: CORREDOR.altura });
     for (const pessoa of PESSOAS) this.load.svg(pessoa, `imagens/${pessoa}.svg`, { width: 260, height: 390 });
     for (const fantasma of ['bartolomeu', 'bartolomeu-ri', ...FANTASMAS_SALAO]) {
       this.load.svg(fantasma, `imagens/${fantasma}.svg`, { width: 320, height: 400 });
@@ -179,6 +181,11 @@ export class Carregar extends Phaser.Scene {
     if (import.meta.env.DEV && location.hash === '#salao') {
       salvamento.gravarProgresso({ cena: CENAS.salao, fala: 0 });
       this.scene.start(CENAS.salao);
+      return;
+    }
+    if (import.meta.env.DEV && location.hash === '#parede') {
+      salvamento.gravarProgresso({ cena: CENAS.caminhoParede, fala: 0 });
+      this.scene.start(CENAS.caminhoParede);
       return;
     }
     this.scene.start(CENAS.titulo);
