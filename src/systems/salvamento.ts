@@ -27,6 +27,8 @@ export const CENAS_SALVAS = [
   'diario',
   'duelo',
   'estender-mao',
+  'reconciliacao',
+  'fim-capitulo-5',
 ] as const;
 export type CenaSalva = (typeof CENAS_SALVAS)[number];
 

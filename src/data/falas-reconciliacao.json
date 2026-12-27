@@ -1,0 +1,8 @@
+[
+  { "id": "pazes-01", "quem": "heroina", "expressao": "triste", "texto": "Eu não fiz por mal, mas machucou você. Desculpa. Agora eu estou te vendo." },
+  { "id": "pazes-02", "quem": "heroina", "expressao": "preocupada", "texto": "E desculpa por ler o seu diário. Ele é só seu." },
+  { "id": "pazes-03", "quem": "violeta-susto", "texto": "Você está... me vendo? De verdade?" },
+  { "id": "pazes-04", "quem": "violeta-triste", "expressao": "preocupada", "texto": "A pegadinha foi errada. Você levou a culpa por minha causa. Desculpa, {heroina}." },
+  { "id": "pazes-05", "quem": "heroina", "texto": "Eu desculpo! E se a gente procurar o Seu Bartolomeu juntas?" },
+  { "id": "pazes-06", "quem": "violeta-feliz", "texto": "Juntas? Eu... eu quero muito!" }
+]

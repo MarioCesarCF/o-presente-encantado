@@ -21,12 +21,12 @@ import { CORES, FONTES, TELA } from '../ui/tema';
 import { TentativaFeitico } from '../ui/tentativaFeitico';
 import { entrar, irPara } from '../ui/transicao';
 import { CENAS } from './cenas';
+import { CHAO, criarPessoa, mobiliar } from './quartoDaVioleta';
 
 const A = ajustes.feiticos.aula;
 const D = ajustes.duelo;
 const falaDe = buscarFalas(dadosFalas);
 const MEIO = TELA.largura / 2;
-const CHAO = 462;
 const HEROINA = 330;
 const VIOLETA = 865;
 /** Onde a mão levantada da Violeta fica. */
@@ -73,14 +73,9 @@ export class Duelo extends Phaser.Scene {
       .setOrigin(0.5, 1)
       .setDisplaySize(estante.largura - 16, estante.altura - 16)
       .setVisible(parte === 0);
-    const moveis = new Map(
-      [...quarto.objetos, quarto.diario].map(({ imagem, x, y, largura, altura }) => [
-        imagem,
-        this.add.image(x, y, imagem).setDisplaySize(largura, altura),
-      ]),
-    );
-    this.violeta = this.pessoa(VIOLETA, 'violeta-brava').setFlipX(true).setDepth(2);
-    this.heroina = this.pessoa(HEROINA, heroinaDePe('surpresa')).setDepth(4);
+    const moveis = mobiliar(this);
+    this.violeta = criarPessoa(this, VIOLETA, 'violeta-brava').setFlipX(true).setDepth(2);
+    this.heroina = criarPessoa(this, HEROINA, heroinaDePe('surpresa')).setDepth(4);
 
     this.efeitos = new EfeitosFeiticos(this, this.heroina);
     this.tentativa = new TentativaFeitico(this, this.estado.dificuldade, {
@@ -101,10 +96,6 @@ export class Duelo extends Phaser.Scene {
     if (parte === 0) this.chegar(moveis.get('estante-quarto')!, passagem, moveis.get(quarto.diario.imagem)!);
     else this.lembrar();
     entrar(this);
-  }
-
-  private pessoa(x: number, imagem: string): Phaser.GameObjects.Image {
-    return this.add.image(x, CHAO, imagem).setOrigin(0.5, 0.95).setDisplaySize(147, 220);
   }
 
   private dizer(ids: string[], aoTerminar: () => void): void {

@@ -20,6 +20,8 @@ export const CENAS = {
   diario: 'diario' satisfies CenaSalva,
   duelo: 'duelo' satisfies CenaSalva,
   estenderMao: 'estender-mao' satisfies CenaSalva,
+  reconciliacao: 'reconciliacao' satisfies CenaSalva,
+  fimCapitulo5: 'fim-capitulo-5' satisfies CenaSalva,
   compararLetras: 'comparar-letras',
   bolsinha: 'bolsinha',
   caderno: 'caderno',

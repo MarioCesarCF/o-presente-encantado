@@ -1,6 +1,6 @@
 # fase-7-duelo — O duelo
 
-**Estado:** `etapa A pronta; falta o Mário jogar` · 2026-12-27
+**Estado:** `etapas A e B prontas; falta o Mário jogar` · 2026-12-27
 
 ## Pedido
 
@@ -113,13 +113,13 @@ símbolo pequeno do gesto agora serve ao treino e ao balão). `#duelo` começa n
 
 **Etapa B — a mão e a reconciliação**
 
-20. [ ] `src/scenes/EstenderMao.ts` — o gesto final
-21. [ ] `src/scenes/Reconciliacao.ts` — a conversa e as duas de mãos dadas
-22. [ ] `src/data/falas-reconciliacao.json` — as falas depois da mão
-23. [ ] `src/data/textos.json` — “Estenda a mão!”
-24. [ ] `public/assets/imagens/` — Violeta sentada de perto, braço da heroína, Violeta sorrindo e as duas de mãos dadas
-25. [ ] `src/scenes/Carregar.ts` — imagens e atalhos `#mao` e `#reconciliacao`
-26. [ ] `docs/PLANO.md` — marcar a Fase 7
+20. [x] `src/scenes/EstenderMao.ts` — o gesto final
+21. [x] `src/scenes/Reconciliacao.ts` — a conversa e as duas de mãos dadas (móveis e pessoas em `src/scenes/quartoDaVioleta.ts`, junto com o duelo)
+22. [x] `src/data/falas-reconciliacao.json` — as falas depois da mão
+23. [x] `src/data/textos.json` — “Estenda a mão!”
+24. [x] `public/assets/imagens/` — Violeta sentada de perto, braço da heroína, Violeta sorrindo e as duas de mãos dadas
+25. [x] `src/scenes/Carregar.ts` — imagens e atalhos `#mao` e `#reconciliacao`
+26. [x] `docs/PLANO.md` — marcar a Fase 7
 
 **Parada obrigatória:** o Mário joga do barulho na estante até o fim do capítulo.
 

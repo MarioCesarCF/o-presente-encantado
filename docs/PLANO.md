@@ -222,12 +222,14 @@ do prólogo e mude o enquadramento. Espere minha aprovação antes de programar.
 
 ## Fase 7: o duelo
 
-- [ ] Três rodadas: Escudo contra tinta, Luz contra sombra, Vento contra fumaça
-- [ ] Aviso visual do ataque com tempo de sobra para reagir
-- [ ] A mesma dificuldade adaptável da aula
-- [ ] Vento do leque como feitiço decisivo
-- [ ] Final em que a jogadora arrasta a mão da heroína até Violeta
-- [ ] Conversa de reconciliação
+- [x] Três rodadas: Escudo contra tinta, Luz contra sombra, Vento contra fumaça
+- [x] Aviso visual do ataque com tempo de sobra para reagir
+- [x] A mesma dificuldade adaptável da aula
+- [x] Vento do leque como feitiço decisivo
+- [x] Final em que a jogadora arrasta a mão da heroína até Violeta
+- [x] Conversa de reconciliação
+
+> Falta o Mário jogar no celular e conferir o modo avião. `#duelo`, `#duelo-1` a `#duelo-3`, `#mao` e `#reconciliacao` abrem direto em cada parte.
 
 **Pronto quando:** é impossível perder, ninguém parece machucado e o gesto final é da jogadora.
 
