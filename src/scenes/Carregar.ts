@@ -20,6 +20,10 @@ const ICONES = [
   'voar',
   'piar',
   'blub',
+  'instalar',
+  'menu',
+  'compartilhar',
+  'adicionar',
 ];
 const BICHOS = ['miau', 'miau-coruja', 'miau-peixe', 'gata', 'coruja', 'peixe'];
 const FANTASMAS_SALAO = FANTASMAS.map(({ id }) => id);

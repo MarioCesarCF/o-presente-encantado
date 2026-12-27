@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
 import textos from '../data/textos.json';
-import { permitirAtualizacao, quandoProntoOffline } from '../systems/pwa';
+import { abrirConvite, acompanharInstalacao, comoInstalar, permitirAtualizacao, quandoProntoOffline } from '../systems/pwa';
 import { salvamento } from '../systems/salvamento';
 import { Botao } from '../ui/Botao';
 import { criarBotaoSom } from '../ui/botaoSom';
+import { abrirPainel } from '../ui/Painel';
 import { NavegacaoTeclado } from '../ui/teclado';
 import { CORES, FONTES, TELA } from '../ui/tema';
 import { entrar, irPara } from '../ui/transicao';
@@ -14,6 +15,7 @@ const MEIO = TELA.largura / 2;
 export class Titulo extends Phaser.Scene {
   private navegacao!: NavegacaoTeclado;
   private menu: Botao[] = [];
+  private perguntando = false;
 
   constructor() {
     super(CENAS.titulo);
@@ -33,6 +35,7 @@ export class Titulo extends Phaser.Scene {
 
     const progresso = salvamento.lerProgresso();
     this.menu = [];
+    this.perguntando = false;
     if (progresso) {
       this.menu.push(
         new Botao(this, {
@@ -58,11 +61,41 @@ export class Titulo extends Phaser.Scene {
       criarBotaoSom(this),
     );
     this.navegacao = new NavegacaoTeclado(this);
-    this.navegacao.usar(this.menu);
+    this.criarBotaoInstalar();
+    this.usarMenu();
 
     this.mostrarAvisoOffline();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, permitirAtualizacao());
     entrar(this);
+  }
+
+  /** Só os botões que estão aparecendo. */
+  private usarMenu(): void {
+    this.navegacao.usar(this.menu.filter((botao) => botao.visible));
+  }
+
+  private criarBotaoInstalar(): void {
+    const botao = new Botao(this, {
+      x: TELA.largura - 200,
+      y: 630,
+      largura: 310,
+      icone: 'icone-instalar',
+      texto: textos.instalar,
+      cor: CORES.verde,
+      aoTocar: () => {
+        const modo = comoInstalar();
+        if (modo === 'convite') abrirConvite();
+        else if (modo) abrirPainel(this, CENAS.instalar, { modo });
+      },
+    });
+    botao.setVisible(comoInstalar() !== null);
+    this.menu.push(botao);
+    // O convite do navegador costuma chegar depois que a tela já abriu.
+    const parar = acompanharInstalacao(() => {
+      botao.setVisible(comoInstalar() !== null);
+      if (!this.perguntando) this.usarMenu();
+    });
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, parar);
   }
 
   private comecar(): void {
@@ -71,6 +104,7 @@ export class Titulo extends Phaser.Scene {
   }
 
   private perguntarRecomeco(): void {
+    this.perguntando = true;
     const sombra = this.add
       .rectangle(MEIO, TELA.altura / 2, TELA.largura, TELA.altura, CORES.roxoEscuro, 0.75)
       .setInteractive(); // segura os toques que iriam para o menu
@@ -87,7 +121,8 @@ export class Titulo extends Phaser.Scene {
 
     const fechar = () => {
       for (const parte of [sombra, cartao, pergunta, aviso, voltar, sim]) parte.destroy();
-      this.navegacao.usar(this.menu);
+      this.perguntando = false;
+      this.usarMenu();
     };
     const voltar: Botao = new Botao(this, {
       x: MEIO - 205,

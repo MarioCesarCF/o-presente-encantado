@@ -53,18 +53,20 @@ O jogo instalado procura a versão nova quando abre com internet e só troca na 
 
 1. Abra o endereço no **Chrome**, com internet.
 2. Espere aparecer **"Pronto para jogar offline"** na tela de título.
-3. Menu ⋮ → **Adicionar à tela inicial** → **Instalar**.
+3. Toque em **Instalar**, na tela de título, e confirme. Se o botão mostrar um passo a passo, siga-o:
+   menu ⋮ → **Adicionar à tela inicial** → **Instalar**.
 4. Abra pelo ícone uma vez, ainda com internet.
 
 ### iPhone ou iPad
 
-1. Abra no **Safari** e toque em Compartilhar → **Adicionar à Tela de Início**.
+1. Abra no **Safari** e toque em Compartilhar → **Adicionar à Tela de Início**. O botão
+   **Instalar** da tela de título mostra esses passos; no iPhone, nenhum site consegue instalar sozinho.
 2. Abra pelo ícone, com internet, e espere "Pronto para jogar offline". O jogo instalado guarda o
    progresso separado do Safari.
 
 ### Computador
 
-No Chrome ou no Edge, use o botão de instalar na barra de endereço.
+No Chrome ou no Edge, use o botão **Instalar** da tela de título ou o da barra de endereço.
 
 ## Teste em modo avião
 

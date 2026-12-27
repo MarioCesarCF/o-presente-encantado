@@ -14,6 +14,7 @@ import { CorridaCorredor } from './scenes/CorridaCorredor';
 import { Diretoria } from './scenes/Diretoria';
 import { EncontroFantasma } from './scenes/EncontroFantasma';
 import { EscolherNome } from './scenes/EscolherNome';
+import { Instalar } from './scenes/Instalar';
 import { Salao } from './scenes/Salao';
 import { Sala } from './scenes/Sala';
 import { SalaPintada } from './scenes/SalaPintada';
@@ -56,6 +57,7 @@ const jogo = new Phaser.Game({
     Bolsinha,
     Caderno,
     TreinoLivre,
+    Instalar,
   ],
 });
 

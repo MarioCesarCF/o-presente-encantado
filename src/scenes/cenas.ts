@@ -19,4 +19,5 @@ export const CENAS = {
   bolsinha: 'bolsinha',
   caderno: 'caderno',
   treinoLivre: 'treino-livre',
+  instalar: 'instalar',
 } as const;

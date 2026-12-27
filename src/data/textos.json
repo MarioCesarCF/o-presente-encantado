@@ -2,6 +2,18 @@
   "titulo": "O Presente Encantado",
   "jogar": "Jogar",
   "continuar": "Continuar",
+  "instalar": "Instalar",
+  "instalacao": {
+    "titulo": "Instalar o jogo",
+    "passosAndroid": [
+      { "icone": "icone-menu", "texto": "Abra o menu do navegador." },
+      { "icone": "icone-adicionar", "texto": "Toque em “Instalar” ou em\n“Adicionar à tela inicial”." }
+    ],
+    "passosIos": [
+      { "icone": "icone-compartilhar", "texto": "Toque em “Compartilhar”, na barra\nou no menu do navegador." },
+      { "icone": "icone-adicionar", "texto": "Toque em “Adicionar à Tela\nde Início”." }
+    ]
+  },
   "offline": "Pronto para jogar offline",
   "recomecarPergunta": "Começar de novo?",
   "recomecarAviso": "O jogo guardado será apagado.",
