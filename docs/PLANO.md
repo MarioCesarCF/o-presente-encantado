@@ -11,7 +11,7 @@ Cada fase termina com algo que dá para jogar no celular. As fases 0 a 3 formam 
 | — | **Teste com a jogadora** | A fazer |
 | 4 | Capítulo 2, parte 2: aula de transformação | Pronta |
 | 5 | Capítulo 3: almoço com fantasmas | Pronta |
-| 6 | Capítulo 4: o quarto secreto | Falta o Mário aprovar |
+| 6 | Capítulo 4: o quarto secreto | Pronta |
 | 7 | Capítulo 5: o duelo | A fazer |
 | 8 | Capítulo 6: a amizade | A fazer |
 | 9 | Acabamento: Turbo, sons e arte final | A fazer |
@@ -207,7 +207,7 @@ Espere minha aprovação antes de programar.
 - [x] Comparar o bilhete com o diário
 - [x] Cena do prólogo repetida pelo ponto de vista da Violeta
 
-> Implementada; a torre foi aprovada pelo Mário. Falta ele aprovar o quarto e o diário e conferir o modo avião.
+> Aprovada pelo Mário. Conferir na versão publicada o modo avião.
 > `#torre-gata`, `#torre-coruja`, `#torre-peixe`, `#quarto` e `#diario` abrem direto em cada parte.
 
 **Pronto quando:** a cena do diário mostra claramente a menina que estava no fundo do prólogo.

@@ -1,6 +1,6 @@
 # fase-6-quarto-secreto — O quarto secreto
 
-**Estado:** `etapa A aprovada; etapas B e C implementadas, à espera de o Mário ver o prólogo e o diário` · 2026-12-27
+**Estado:** `pronta e aprovada pelo Mário; falta conferir o modo avião na versão publicada` · 2026-12-27
 
 ## Pedido
 
