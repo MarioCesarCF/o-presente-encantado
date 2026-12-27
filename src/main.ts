@@ -58,6 +58,7 @@ const jogo = new Phaser.Game({
     Torre,
     QuartoSecreto,
     CompararLetras,
+    new EncontroFantasma(CENAS.diario, visoes.violeta),
     ContinuaEmBreve,
     // Os painéis abrem por cima das outras cenas, por isso vêm por último.
     Bolsinha,

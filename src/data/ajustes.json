@@ -2,6 +2,7 @@
   "transicaoMs": 350,
   "esperaEntreFalasMs": 200,
   "volumeSons": 0.25,
+  "cameraDiarioMs": 1400,
   "corrida": {
     "velocidade": 420,
     "velocidadeTropeco": 170,

@@ -14,5 +14,11 @@
 
   { "id": "letra-igual-01", "quem": "heroina", "expressao": "surpresa", "texto": "O mesmo coração, o mesmo caracol e a mesma estrela! A letra é igual!" },
   { "id": "letra-igual-02", "quem": "heroina", "expressao": "decidida", "texto": "Quem escreveu este diário também mandou o presente!" },
-  { "id": "letra-igual-03", "quem": "heroina", "expressao": "preocupada", "texto": "Violeta... Por que ela faria isso comigo?" }
+  { "id": "letra-igual-03", "quem": "heroina", "expressao": "preocupada", "texto": "Violeta... Por que ela faria isso comigo?" },
+  { "id": "letra-igual-04", "quem": "heroina", "expressao": "surpresa", "texto": "Espera... Esta página fala do Seu Bartolomeu!" },
+
+  { "id": "quarto-depois-01", "quem": "heroina", "expressao": "triste", "texto": "Era eu... Eu passei correndo bem na hora em que ela ia falar com ele." },
+  { "id": "quarto-depois-02", "quem": "heroina", "expressao": "triste", "texto": "A Violeta ficou sozinha, e eu nem vi que ela estava lá." },
+  { "id": "quarto-depois-03", "quem": "heroina", "expressao": "decidida", "texto": "Preciso encontrar a Violeta e pedir desculpas!" },
+  { "id": "quarto-barulho", "quem": "heroina", "expressao": "surpresa", "texto": "Ué, que barulhinho foi esse? Veio de trás da estante!" }
 ]

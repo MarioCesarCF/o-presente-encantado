@@ -39,6 +39,7 @@ const PESSOAS = [
   ...EXPRESSOES.map(heroinaDePe),
   'violeta-espera',
   'violeta-susto',
+  'violeta-triste',
   'aluno-1',
   'aluno-2',
   'aluno-3',
@@ -180,7 +181,7 @@ export class Carregar extends Phaser.Scene {
     this.load.svg('icone-bolsinha', 'imagens/bolsinha.svg', { width: 128, height: 128 });
     this.load.svg('icone-caderno', 'imagens/caderno-pistas.svg', { width: 128, height: 128 });
     const rostos = EXPRESSOES.map((e) => `heroina-${e}`);
-    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', ...BICHOS, 'ratinho', ...FANTASMAS_SALAO]) {
+    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', ...BICHOS, 'ratinho', 'violeta', ...FANTASMAS_SALAO]) {
       this.load.svg(`retrato-${quem}`, `imagens/retrato-${quem}.svg`, { width: 340, height: 340 });
     }
     for (const icone of ICONES) {
@@ -223,7 +224,12 @@ export class Carregar extends Phaser.Scene {
       this.scene.start(CENAS.caminhoParede);
       return;
     }
-    // `#quarto` começa na chegada; `#quarto-2` já com o diário liberado.
+    if (import.meta.env.DEV && location.hash === '#diario') {
+      salvamento.gravarProgresso({ cena: CENAS.diario, fala: 0 });
+      this.scene.start(CENAS.diario);
+      return;
+    }
+    // `#quarto` começa na chegada; `#quarto-2` já com o diário liberado; `#quarto-3` depois do diário.
     const quarto = import.meta.env.DEV && /^#quarto(?:-(\d))?$/.exec(location.hash);
     if (quarto) {
       salvamento.gravarProgresso({ cena: CENAS.quartoSecreto, fala: Number(quarto[1] ?? 0) });

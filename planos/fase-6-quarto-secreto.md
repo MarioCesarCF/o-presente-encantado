@@ -1,6 +1,6 @@
 # fase-6-quarto-secreto — O quarto secreto
 
-**Estado:** `etapa A aprovada; etapa B implementada, à espera do teste no Motorola` · 2026-12-27
+**Estado:** `etapa A aprovada; etapas B e C implementadas, à espera de o Mário ver o prólogo e o diário` · 2026-12-27
 
 ## Pedido
 
@@ -101,14 +101,18 @@ Também: `tests/quarto.test.ts`; `mexer`, em `src/ui/tocavel.ts`, é a reação 
 
 **Etapa C — o diário**
 
-22. [ ] `src/systems/visaoFantasma.ts` — um passo pode mudar o enquadramento
-23. [ ] `src/scenes/EncontroFantasma.ts` — a câmera desliza entre enquadramentos; o prólogo continua igual
-24. [ ] `src/data/visoes-fantasma.json` — a visão da Violeta, com os mesmos momentos na mesma ordem
-25. [ ] `src/data/falas-encontro.json` e `src/data/personagens.json` — as falas do diário e a Violeta, com retrato
-26. [ ] `tests/visaoFantasma.test.ts` — a Violeta fica dentro da tela em todos os enquadramentos da visão dela
-27. [ ] `src/main.ts` — a cena do diário, com chave própria
-28. [ ] `src/scenes/QuartoSecreto.ts` — depois do diário: a heroína entende o que fez e ouve o barulho
-29. [ ] `docs/PLANO.md` — Fase 6, e a Fase 4, que está aprovada mas aparece como “A fazer”
+22. [x] `src/systems/visaoFantasma.ts` — um passo pode mudar o enquadramento
+23. [x] `src/scenes/EncontroFantasma.ts` — a câmera desliza entre enquadramentos; o prólogo continua igual
+24. [x] `src/data/visoes-fantasma.json` — a visão da Violeta, com os mesmos momentos na mesma ordem
+25. [x] `src/data/falas-encontro.json` e `src/data/personagens.json` — as falas do diário e a Violeta, com retrato
+26. [x] `tests/visaoFantasma.test.ts` — a Violeta fica dentro da tela em todos os enquadramentos da visão dela
+27. [x] `src/main.ts` — a cena do diário, com chave própria
+28. [x] `src/scenes/QuartoSecreto.ts` — depois do diário: a heroína entende o que fez e ouve o barulho
+29. [x] `docs/PLANO.md` — Fase 6, e a Fase 4, que está aprovada mas aparece como “A fazer”
+
+Também: `violeta-triste` e `retrato-violeta`; o objetivo “Encontre a Violeta e peça desculpas.”; o som `toc`; uma fala em
+`CompararLetras.ts` que liga a letra ao diário. `src/scenes/ContinuaEmBreve.ts` agora é a cena `fim-capitulo-4`.
+`#quarto-3` abre depois do diário.
 
 **Parada obrigatória:** o Mário vê o prólogo e o diário, um depois do outro. `#diario` abre direto, só no desenvolvimento.
 

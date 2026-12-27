@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
+import ajustes from '../data/ajustes.json';
 import dadosFalas from '../data/falas-encontro.json';
 import { tocarSom } from '../systems/audio';
 import { type Fala, lerFalas } from '../systems/falas';
 import { CENAS_SALVAS, type CenaSalva, salvamento } from '../systems/salvamento';
-import { lerVisao, type Momento, type Visao } from '../systems/visaoFantasma';
+import { type Enquadramento, lerVisao, type Momento, type Visao } from '../systems/visaoFantasma';
 import { criarBotaoInicio } from '../ui/botaoInicio';
 import { criarBotaoSom } from '../ui/botaoSom';
 import { Conversa } from '../ui/Conversa';
@@ -12,7 +13,7 @@ import { entrar, irPara } from '../ui/transicao';
 import { CORREDOR } from './corredor';
 
 const FALAS = new Map<string, Fala>(lerFalas(dadosFalas).map((f) => [f.id, f]));
-const X = { violeta: 330, fantasma: 600, heroina: 850 } as const;
+const X = { fantasma: 600, heroina: 850 } as const;
 /** Longe o bastante para sair da tela. */
 const FORA = CORREDOR.largura + 300;
 
@@ -30,6 +31,7 @@ export class EncontroFantasma extends Phaser.Scene {
   private fantasma!: Phaser.GameObjects.Image;
   private violeta!: Phaser.GameObjects.Image;
   private caderno!: Phaser.GameObjects.Image;
+  private camera!: Enquadramento;
   private passo = -1;
   private readonly risos = new Map<Phaser.GameObjects.Image, Phaser.Tweens.Tween>();
 
@@ -44,8 +46,8 @@ export class EncontroFantasma extends Phaser.Scene {
   create(): void {
     salvamento.gravarProgresso({ cena: this.chave, fala: 0 });
     this.montarPalco();
-    const { x, y, zoom } = this.visao.enquadramento;
-    this.palco.setScale(zoom).setPosition(TELA.largura / 2 - x * zoom, TELA.altura / 2 - y * zoom);
+    this.camera = { ...this.visao.enquadramento };
+    this.enquadrar();
 
     this.conversa = new Conversa(this, () => this.avancar());
     criarBotaoInicio(this);
@@ -59,24 +61,36 @@ export class EncontroFantasma extends Phaser.Scene {
   private avancar(): void {
     const passo = this.visao.passos[++this.passo];
     if (!passo) {
-      salvamento.gravarProgresso({ cena: this.visao.proxima, fala: 0, prologoVisto: true });
+      salvamento.gravarProgresso({ cena: this.visao.proxima, fala: this.visao.proximaParte ?? 0, prologoVisto: true });
       irPara(this, this.visao.proxima);
       return;
     }
     const fala = passo.fala === undefined ? undefined : FALAS.get(passo.fala);
     if (fala) this.conversa.mostrar(fala);
     else this.conversa.esconder();
-    if (passo.momento) {
-      const duracao = this.momentos[passo.momento]();
-      if (!fala) this.time.delayedCall(duracao, () => this.avancar());
-    }
+    if (passo.violeta) this.violeta.setTexture(`violeta-${passo.violeta}`);
+    const camera = passo.enquadramento ? this.deslizar(passo.enquadramento) : 0;
+    const momento = passo.momento ? this.momentos[passo.momento]() : 0;
+    if (!fala) this.time.delayedCall(Math.max(camera, momento), () => this.avancar());
+  }
+
+  private enquadrar(): void {
+    const { x, y, zoom } = this.camera;
+    this.palco.setScale(zoom).setPosition(TELA.largura / 2 - x * zoom, TELA.altura / 2 - y * zoom);
+  }
+
+  private deslizar(destino: Enquadramento): number {
+    this.tweens.killTweensOf(this.camera);
+    const duration = ajustes.cameraDiarioMs;
+    this.tweens.add({ targets: this.camera, ...destino, duration, ease: 'Sine.inOut', onUpdate: () => this.enquadrar() });
+    return duration;
   }
 
   /** Cada momento começa a animação e devolve quantos milissegundos ela dura. */
   private readonly momentos: Record<Momento, () => number> = {
     atravessa: () => {
       // Violeta toma coragem e vai chegando perto do fantasma, antes de alguém passar correndo.
-      this.tweens.add({ targets: this.violeta, x: X.violeta + 60, delay: 300, duration: 1300, ease: 'Sine.inOut' });
+      this.tweens.add({ targets: this.violeta, x: CORREDOR.violeta.coragem, delay: 300, duration: 1300, ease: 'Sine.inOut' });
       let atravessou = false;
       this.correrAte(X.heroina, {
         delay: 1600,
@@ -123,7 +137,7 @@ export class EncontroFantasma extends Phaser.Scene {
       this.add.image(x, chaoFundo, imagem).setOrigin(0.5, 1).setDisplaySize(...tamanhoFundo);
     // Três trechos de corredor, para qualquer enquadramento ter cenário dos lados.
     const parede = this.add.tileSprite(-largura, 0, largura * 3, altura, 'corredor').setOrigin(0);
-    this.violeta = figurante(X.violeta, 'violeta-espera');
+    this.violeta = figurante(CORREDOR.violeta.espera, 'violeta-espera');
     this.caderno = this.add.image(0, 0, 'caderno-roxo').setDisplaySize(21, 26).setVisible(false);
     this.fantasma = this.add
       .image(X.fantasma, chaoFrente - 20, 'bartolomeu')

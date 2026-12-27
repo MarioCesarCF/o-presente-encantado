@@ -156,7 +156,7 @@ export class CompararLetras extends Phaser.Scene {
   }
 
   private concluir(): void {
-    this.conversa.dizer(['letra-igual-01', 'letra-igual-02', 'letra-igual-03'].map(falaDe), () => {
+    this.conversa.dizer(['letra-igual-01', 'letra-igual-02', 'letra-igual-03', 'letra-igual-04'].map(falaDe), () => {
       salvamento.gravarProgresso({ pistas: juntar(salvamento.lerPartida().pistas, 'letra-igual') });
       irPara(this, CENAS.diario);
     });

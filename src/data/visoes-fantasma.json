@@ -13,5 +13,20 @@
       { "momento": "heroina-sai" }
     ],
     "proxima": "um-ano-depois"
+  },
+  "violeta": {
+    "enquadramento": { "x": 355, "y": 496, "zoom": 2.4 },
+    "passos": [
+      { "fala": "diario-01" },
+      { "momento": "atravessa", "enquadramento": { "x": 640, "y": 506, "zoom": 1 } },
+      { "momento": "caderno", "fala": "diario-02", "enquadramento": { "x": 500, "y": 477, "zoom": 1.7 } },
+      { "momento": "acalma" },
+      { "momento": "fantasma-sai" },
+      { "momento": "heroina-sai", "fala": "diario-03" },
+      { "violeta": "triste", "enquadramento": { "x": 520, "y": 506, "zoom": 2.4 } },
+      { "fala": "diario-04" }
+    ],
+    "proxima": "quarto-secreto",
+    "proximaParte": 3
   }
 }

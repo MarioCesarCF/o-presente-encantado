@@ -8,4 +8,6 @@ export const CORREDOR = {
   chaoFundo: 546,
   tamanhoFrente: [154, 231],
   tamanhoFundo: [98, 147],
+  /** Onde a Violeta espera e até onde ela chega perto do fantasma. */
+  violeta: { espera: 330, coragem: 390 },
 } as const;

@@ -18,6 +18,7 @@ export const CENAS = {
   torre: 'torre' satisfies CenaSalva,
   quartoSecreto: 'quarto-secreto' satisfies CenaSalva,
   diario: 'diario' satisfies CenaSalva,
+  fimCapitulo4: 'fim-capitulo-4' satisfies CenaSalva,
   compararLetras: 'comparar-letras',
   bolsinha: 'bolsinha',
   caderno: 'caderno',

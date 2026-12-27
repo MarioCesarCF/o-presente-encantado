@@ -26,7 +26,7 @@ const ENTRADAS: Record<Animal, { x: number; y: number }> = {
   coruja: { x: 200, y: 330 },
   peixe: { x: 1195, y: 330 },
 };
-const PARTE = { chegada: 0, explorar: 1, diario: 2 } as const;
+const PARTE = { chegada: 0, explorar: 1, diario: 2, depois: 3 } as const;
 
 type Objeto = (typeof dados.objetos)[number];
 
@@ -46,7 +46,7 @@ export class QuartoSecreto extends Phaser.Scene {
 
   create(): void {
     const { cena, fala, itens, animal } = salvamento.lerPartida();
-    const parte = cena === CENAS.quartoSecreto && fala <= PARTE.diario ? fala : PARTE.chegada;
+    const parte = cena === CENAS.quartoSecreto && fala <= PARTE.depois ? fala : PARTE.chegada;
     this.liberado = false;
     this.faltam.clear();
     for (const { imagem, necessario } of dados.objetos) if (necessario) this.faltam.add(imagem);
@@ -74,7 +74,11 @@ export class QuartoSecreto extends Phaser.Scene {
 
     if (parte === PARTE.chegada) this.chegar(palco, animal ?? 'gata');
     else if (parte === PARTE.explorar) this.explorar();
-    else this.liberarDiario();
+    else if (parte === PARTE.diario) this.liberarDiario();
+    else {
+      const estante = imagens.find(({ objeto }) => objeto.imagem === 'estante-quarto')!.imagem;
+      this.depoisDoDiario(diario, estante);
+    }
     entrar(this);
   }
 
@@ -149,5 +153,20 @@ export class QuartoSecreto extends Phaser.Scene {
     mexer(diario, 'balanca');
     if (this.liberado) this.dizer(['quarto-diario'], () => irPara(this, CENAS.compararLetras));
     else this.dizer(['quarto-diario-cedo'], () => this.navegacao.usar(this.escolhas));
+  }
+
+  /** Ela entende o que fez. O barulho atrás da estante é a Violeta chegando, na próxima fase. */
+  private depoisDoDiario(diario: Phaser.GameObjects.Image, estante: Phaser.GameObjects.Image): void {
+    diario.setPosition(LUGAR_HEROINA + 62, CHAO - 72).setDisplaySize(48, 59).setAngle(8);
+    this.children.bringToTop(diario);
+    this.dizer(['quarto-depois-01', 'quarto-depois-02', 'quarto-depois-03'], () => {
+      this.barra.anunciar('pedir-desculpas');
+      this.time.delayedCall(1400, () => {
+        tocarSom(this.game, 'toc');
+        this.tweens.add({ targets: estante, x: '+=5', duration: 70, yoyo: true, repeat: 5 });
+        this.heroina.setTexture(heroinaDePe('surpresa'));
+        this.time.delayedCall(1000, () => this.dizer(['quarto-barulho'], () => irPara(this, CENAS.fimCapitulo4)));
+      });
+    });
   }
 }

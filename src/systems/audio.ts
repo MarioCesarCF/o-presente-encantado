@@ -91,6 +91,7 @@ const SONS = {
     { em: 0, de: 360, ate: 900, dura: 0.45 },
     { em: 0.4, de: 1200, ate: 1500, dura: 0.12 },
   ],
+  toc: [0, 0.18, 0.5].map((em) => ({ em, de: 190, ate: 130, dura: 0.12 })),
 } satisfies Record<string, Nota[]>;
 
 /** Sons feitos em código. Passam pelo volume do Phaser, então respeitam o botão de som. */
