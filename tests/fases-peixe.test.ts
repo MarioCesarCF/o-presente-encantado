@@ -99,6 +99,18 @@ describe.each(fases)('%s', (_arquivo, dados) => {
     }
   });
 
+  it('não dá para seguir adiante sem guardar o ponto', () => {
+    const { anemonas, celula, mapa } = fase;
+    anemonas.slice(1, -1).forEach((anemona, i) => {
+      // Fecha a coluna de água acima da anêmona: ninguém pode achar outro caminho.
+      let alto = Math.floor(anemona.y / celula);
+      const coluna = Math.floor(anemona.x / celula);
+      while (mapa[alto - 1]![coluna] !== '#') alto--;
+      const naColuna = ({ x, y }: Ponto) => x === anemona.x && y >= alto * celula && y <= anemona.y;
+      expect(caminho(fase, anemonas[i]!, anemonas[i + 2]!, naColuna), `anêmona ${i + 2}`).toBeNull();
+    });
+  });
+
   it('o baiacu murcho dá tempo de sobra para passar', () => {
     const travessiaMs = ((A.baiacu.raioCheio + A.raio) * 2 * 1000) / A.velocidade;
     expect(A.baiacu.murchoMs + A.baiacu.avisoMs).toBeGreaterThan(travessiaMs * 2);

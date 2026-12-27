@@ -69,7 +69,9 @@
     "glubMs": 800,
     "bolhaMs": 1200,
     "falaMs": 600,
-    "rabadaMs": 130
+    "rabadaMs": 130,
+    "virarMs": 110,
+    "endireitarMs": 450
   },
   "umAnoDepoisBotaoMs": 1800,
   "faixaObjetivoMs": 4500,

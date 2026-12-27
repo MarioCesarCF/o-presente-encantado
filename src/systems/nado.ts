@@ -79,8 +79,6 @@ export class Peixe {
   y = 0;
   /** Para onde ela aponta, com força de 0 a 1. */
   direcao: Ponto = { x: 0, y: 0 };
-  /** Lado para onde ele olha. */
-  lado: -1 | 1 = 1;
   estado: 'nadando' | 'glub' | 'bolha' = 'nadando';
   chegou = false;
   readonly pegas = new Set<number>();
@@ -158,8 +156,6 @@ export class Peixe {
     aproximar(this.corrente, { x: agua.x * A.correnteza, y: agua.y * A.correnteza }, A.correntezaMs);
     this.x += (this.velocidade.x + this.corrente.x) * PASSO_S;
     this.y += (this.velocidade.y + this.corrente.y) * PASSO_S;
-    // Quase na vertical, ele continua olhando para o mesmo lado.
-    if (Math.abs(alvo.x) > 0.2) this.lado = alvo.x > 0 ? 1 : -1;
     this.sairDasPedras();
     if (this.chegou) return;
 
@@ -214,7 +210,7 @@ export class Peixe {
   }
 
   private procurarAbrigo(eventos: EventoPeixe[]): void {
-    const nova = this.fase.anemonas.findIndex((a, i) => i > this.anemona && this.distancia(a) < A.raioAnemona);
+    const nova = this.fase.anemonas.findIndex((a, i) => i > this.anemona && this.passaPor(a));
     if (nova === -1) return;
     this.anemona = nova;
     this.toquesNoTrecho = 0;
@@ -222,6 +218,18 @@ export class Peixe {
     if (nova < this.fase.anemonas.length - 1) return;
     this.chegou = true;
     eventos.push({ tipo: 'chegou' });
+  }
+
+  /** Basta passar por cima, em qualquer altura, desde que não haja pedra entre os dois. */
+  private passaPor({ x, y }: Ponto): boolean {
+    if (Math.abs(x - this.x) > A.raioAnemona) return false;
+    const { celula, mapa } = this.fase;
+    const partes = Math.ceil(this.distancia({ x, y }) / (celula / 4));
+    for (let i = 1; i < partes; i++) {
+      const [px, py] = [this.x + ((x - this.x) * i) / partes, this.y + ((y - this.y) * i) / partes];
+      if (mapa[Math.floor(py / celula)]?.[Math.floor(px / celula)] === '#') return false;
+    }
+    return true;
   }
 
   private voltar(eventos: EventoPeixe[]): void {
@@ -257,7 +265,6 @@ export class Peixe {
     this.anterior = { x, y };
     this.velocidade = { x: 0, y: 0 };
     this.corrente = { x: 0, y: 0 };
-    this.lado = 1;
     this.estado = 'nadando';
   }
 }

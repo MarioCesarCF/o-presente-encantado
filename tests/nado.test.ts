@@ -110,6 +110,20 @@ describe('peixe', () => {
     expect(peixe.x).toBeGreaterThan(400);
   });
 
+  it('passar por cima da anêmona já guarda o ponto, mas não através da pedra', () => {
+    const alto = lerFasePeixe(mapa('#######', '#1....#', '#.....#', '#.....#', '#..2.3#', '#######'));
+    const peixe = new Peixe(alto);
+    peixe.direcao = { x: 1, y: 0 };
+    expect(esperar(peixe, 'abrigou')).toContainEqual({ tipo: 'abrigou', indice: 1 });
+    expect(peixe.y).toBe(150);
+
+    const fechado = lerFasePeixe(mapa('#######', '#1....#', '#.###.#', '#..2.3#', '#######'));
+    const outro = new Peixe(fechado);
+    outro.direcao = { x: 1, y: 0 };
+    const eventos = Array.from({ length: 300 }, () => outro.atualizar(QUADRO)).flat();
+    expect(eventos.filter((e) => e.tipo === 'abrigou')).not.toContainEqual({ tipo: 'abrigou', indice: 1 });
+  });
+
   it('chega uma vez só', () => {
     const peixe = new Peixe(rio);
     peixe.direcao = { x: 1, y: 0 };

@@ -1,6 +1,6 @@
 # fase-4-tres-animais — Gata, coruja ou peixinho
 
-**Estado:** `etapa 1 aprovada pelo Mário; etapa 2 pronta, esperando o teste no Motorola` · 2026-12-27
+**Estado:** `etapa 1 aprovada pelo Mário; etapa 2 ajustada depois do primeiro teste, esperando nova aprovação` · 2026-12-27
 
 ## Pedido
 
@@ -36,6 +36,9 @@ Arquivos: `src/systems/voo.ts` (regras), `src/data/fase-coruja-aula.json` (percu
 - Segurar em qualquer lugar da tela chama o peixinho para lá; soltar o deixa parado. No teclado: setas ou W, A, S, D.
 - Não há pressa: ele nunca avança sozinho, só nas correntezas, que empurram em um sentido.
 - Encostar nas pedras não é erro. Só o baiacu cheio e a água-viva fazem "glub!", e uma bolha o leva à última anêmona.
+- O ponto é guardado só de passar pela anêmona, em qualquer altura: ela abre, solta estrelas e diz "Salvou!".
+  Não há caminho que desvie dela.
+- O rosto do peixinho aponta para onde ele nada. Parado, ele volta a ficar deitado.
 - O baiacu avisa antes de inchar: bochechas cheias, tremor e "!". Murcho, é manso.
 - Na terceira vez no mesmo trecho, o bicho em que ele encostou dorme até o fim.
 - As pérolas mostram o caminho, há algumas em cantinhos fora dele, e as que ele pegou continuam pegas.

@@ -13,6 +13,8 @@ const TAMANHO = [118, 91] as const;
 /** O corpo do baiacu cheio tem 78 de raio em um desenho de 200 de lado, e os espinhos chegam a 97. */
 const LADO_BAIACU = (A.baiacu.raioCheio * 2 * 100) / 97;
 const CORRENTEZAS: Record<string, number> = { '>': 0, v: 90, '<': 180, '^': 270 };
+/** Anêmona por onde ele ainda não passou: encolhida. */
+const FECHADA = 0.55;
 const ENTRE_BOLHAS_MS = 260;
 
 interface Opcoes {
@@ -28,6 +30,7 @@ export class PercursoPeixe {
   readonly imagem: Phaser.GameObjects.Image;
   private readonly mundo: Phaser.GameObjects.Container;
   private readonly bolha: Phaser.GameObjects.Image;
+  private readonly anemonas: Phaser.GameObjects.Image[];
   private readonly perolas: Phaser.GameObjects.Image[];
   private readonly perigos: Phaser.GameObjects.Image[];
   private readonly correntes: { imagem: Phaser.GameObjects.Image; x: number; y: number; letra: string }[] = [];
@@ -35,7 +38,10 @@ export class PercursoPeixe {
   private falandoMs = 0;
   private relogioMs = 0;
   private bolhaMs = 0;
-  private inclinado = 0;
+  /** Para onde aponta o rosto, em radianos: 0 é a direita e cresce no sentido do relógio. */
+  private rosto = 0;
+  /** 1 com a barriga para baixo olhando para a direita, -1 olhando para a esquerda. No meio, está virando. */
+  private virada = 1;
 
   constructor(
     private readonly cena: Phaser.Scene,
@@ -47,10 +53,12 @@ export class PercursoPeixe {
     this.desenharCorrentezas();
     this.enfeitar();
     this.mundo.add(desenharPedras(cena, fase));
-    for (const { x, y } of fase.anemonas) {
+    this.anemonas = fase.anemonas.map(({ x, y }, i) => {
       const chao = y + fase.celula / 2 + 4;
-      this.mundo.add(cena.add.image(x, chao, 'anemona').setOrigin(0.5, 1).setDisplaySize(150, 140));
-    }
+      const imagem = cena.add.image(x, chao, 'anemona').setOrigin(0.5, 1).setDisplaySize(150, 140);
+      return i > (opcoes.anemona ?? 0) ? imagem.setScale(imagem.scaleX * FECHADA, imagem.scaleY * FECHADA) : imagem;
+    });
+    this.mundo.add(this.anemonas);
     this.perolas = fase.perolas.map(({ x, y }) => cena.add.image(x, y, 'perola').setDisplaySize(44, 44));
     this.perigos = fase.perigos.map(({ x, y, tipo }) => {
       const imagem = cena.add.image(x, y, tipo === 'baiacu' ? 'baiacu-murcho' : 'agua-viva-1');
@@ -80,7 +88,7 @@ export class PercursoPeixe {
     const parte = 1 - Math.exp(-ms / ajustes.gata.cameraMs);
     this.camera.x += (alvo.x - this.camera.x) * parte;
     this.camera.y += (alvo.y - this.camera.y) * parte;
-    this.inclinado += (peixe.direcao.y * 28 * peixe.lado - this.inclinado) * parte;
+    this.virar(ms);
     this.soltarBolhinhas(ms);
     this.posicionar();
   }
@@ -97,8 +105,7 @@ export class PercursoPeixe {
     if (evento.tipo === 'perola') this.pegarPerola(evento.indice, evento.seguidas);
     if (evento.tipo === 'abrigou') {
       tocarSom(jogo, 'plim');
-      const { x, y } = this.fase.anemonas[evento.indice]!;
-      this.estrelas(x, y);
+      this.abrirAnemona(evento.indice);
     }
     if (evento.tipo === 'glub') {
       tocarSom(jogo, 'glub');
@@ -109,13 +116,33 @@ export class PercursoPeixe {
     this.opcoes.aoAcontecer?.(evento);
   }
 
+  /** O rosto vai para onde ele nada. Parado, ele volta a ficar deitado, olhando para o mesmo lado. */
+  private virar(ms: number): void {
+    const { direcao, estado } = this.peixe;
+    if (estado !== 'nadando') {
+      this.rosto = 0;
+      this.virada = 1;
+      return;
+    }
+    const nadando = Math.hypot(direcao.x, direcao.y) > 0.05;
+    const parado = Math.cos(this.rosto) >= 0 ? 0 : Math.PI;
+    const alvo = nadando ? Math.atan2(direcao.y, direcao.x) : parado;
+    const parte = 1 - Math.exp(-ms / (nadando ? A.virarMs : A.endireitarMs));
+    this.rosto = Phaser.Math.Angle.Wrap(this.rosto + Phaser.Math.Angle.Wrap(alvo - this.rosto) * parte);
+    // Só desvira a barriga quando já passou da vertical, para não ficar trocando enquanto sobe ou desce.
+    const lado = Math.cos(this.rosto);
+    const barriga = Math.abs(lado) > 0.25 ? Math.sign(lado) : this.virada >= 0 ? 1 : -1;
+    this.virada += Phaser.Math.Clamp(barriga - this.virada, -ms / 70, ms / 70);
+  }
+
   private posicionar(): void {
     const { peixe, imagem } = this;
     const { x, y } = peixe.desenhado;
     this.mundo.setPosition(-this.camera.x, -this.camera.y);
     const solto = peixe.estado === 'nadando';
-    imagem.setTexture(this.pose()).setPosition(x, y).setFlipX(peixe.lado === -1);
-    imagem.setAngle(solto ? this.inclinado : Math.sin(this.relogioMs / 90) * 14);
+    imagem.setTexture(this.pose()).setPosition(x, y);
+    imagem.setDisplaySize(...TAMANHO).setRotation(solto ? this.rosto : Math.sin(this.relogioMs / 90) * 0.25);
+    if (solto) imagem.scaleY *= this.virada;
     this.bolha.setPosition(x, y).setVisible(peixe.estado === 'bolha');
     this.perigos.forEach((perigo, i) => this.posicionarPerigo(perigo, i));
     for (const { imagem: corrente, x: cx, y: cy, letra } of this.correntes) {
@@ -189,6 +216,21 @@ export class PercursoPeixe {
     });
   }
 
+  /** Abre com um pulinho e continua aberta, para mostrar que o ponto está guardado. */
+  private abrirAnemona(indice: number): void {
+    const imagem = this.anemonas[indice]!;
+    const { x, y } = this.fase.anemonas[indice]!;
+    this.estrelas(x, y);
+    soltarBalao(this.mundo, this.peixe.x, this.peixe.y - 80, textos.salvou);
+    this.cena.tweens.add({
+      targets: imagem,
+      scaleX: imagem.scaleX / FECHADA,
+      scaleY: imagem.scaleY / FECHADA,
+      duration: 600,
+      ease: 'Back.out',
+    });
+  }
+
   private pegarPerola(indice: number, seguidas: number): void {
     tocarNotaDaEscala(this.cena.game, seguidas);
     const imagem = this.perolas[indice]!;
@@ -218,17 +260,17 @@ export class PercursoPeixe {
     this.bolhaMs += ms;
     if (estado !== 'nadando' || Math.hypot(direcao.x, direcao.y) < 0.3 || this.bolhaMs < ENTRE_BOLHAS_MS) return;
     this.bolhaMs = 0;
-    this.bolhinha(-this.peixe.lado * 50, Phaser.Math.Between(5, 10));
+    this.bolhinha(-Math.cos(this.rosto) * 50, Phaser.Math.Between(5, 10), -Math.sin(this.rosto) * 50);
   }
 
-  private bolhinha(dx: number, raio: number): void {
+  private bolhinha(dx: number, raio: number, dy = 0): void {
     const { x, y } = this.peixe;
-    const bolha = this.cena.add.circle(x + dx, y, raio, CORES.branco, 0.45).setStrokeStyle(3, 0x5fa8d0);
+    const bolha = this.cena.add.circle(x + dx, y + dy, raio, CORES.branco, 0.45).setStrokeStyle(3, 0x5fa8d0);
     this.mundo.addAt(bolha, this.mundo.getIndex(this.imagem));
     this.cena.tweens.add({
       targets: bolha,
       x: bolha.x + dx * 0.4,
-      y: y - Phaser.Math.Between(60, 130),
+      y: y + dy - Phaser.Math.Between(60, 130),
       alpha: 0,
       duration: Phaser.Math.Between(700, 1100),
       onComplete: () => bolha.destroy(),
