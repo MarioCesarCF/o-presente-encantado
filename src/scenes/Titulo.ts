@@ -36,15 +36,30 @@ export class Titulo extends Phaser.Scene {
     const progresso = salvamento.lerProgresso();
     this.menu = [];
     this.perguntando = false;
-    if (progresso) {
+    const capitulos = progresso?.terminou ?? false;
+    // Quem já viu a última imagem não tem o que continuar: escolhe um capítulo.
+    if (progresso && !(progresso.cena === CENAS.creditos && progresso.fala > 0)) {
       this.menu.push(
         new Botao(this, {
           x: MEIO,
-          y: 440,
+          y: capitulos ? 318 : 440,
           largura: 400,
           icone: 'icone-continuar',
           texto: textos.continuar,
           aoTocar: () => irPara(this, progresso.cena),
+        }),
+      );
+    }
+    if (capitulos) {
+      this.menu.push(
+        new Botao(this, {
+          x: MEIO,
+          y: 442,
+          largura: 400,
+          icone: 'icone-caderno',
+          texto: textos.capitulos,
+          cor: this.menu.length > 0 ? CORES.verde : CORES.dourado,
+          aoTocar: () => irPara(this, CENAS.capitulos),
         }),
       );
     }
@@ -56,7 +71,7 @@ export class Titulo extends Phaser.Scene {
         icone: 'icone-jogar',
         texto: textos.jogar,
         cor: progresso ? CORES.lilas : CORES.dourado,
-        aoTocar: () => (progresso ? this.perguntarRecomeco() : this.comecar()),
+        aoTocar: () => (progresso ? this.perguntarRecomeco(capitulos) : this.comecar()),
       }),
       criarBotaoSom(this),
     );
@@ -103,7 +118,7 @@ export class Titulo extends Phaser.Scene {
     irPara(this, CENAS.escolherNome);
   }
 
-  private perguntarRecomeco(): void {
+  private perguntarRecomeco(capitulos: boolean): void {
     this.perguntando = true;
     const sombra = this.add
       .rectangle(MEIO, TELA.altura / 2, TELA.largura, TELA.altura, CORES.roxoEscuro, 0.75)
@@ -116,7 +131,7 @@ export class Titulo extends Phaser.Scene {
       .text(MEIO, 246, textos.recomecarPergunta, { ...estilo, fontFamily: FONTES.forte, fontSize: 56 })
       .setOrigin(0.5);
     const aviso = this.add
-      .text(MEIO, 322, textos.recomecarAviso, { ...estilo, fontFamily: FONTES.normal, fontSize: 38 })
+      .text(MEIO, 330, capitulos ? textos.recomecarAvisoCapitulos : textos.recomecarAviso, { ...estilo, align: 'center', fontFamily: FONTES.normal, fontSize: 38 })
       .setOrigin(0.5);
 
     const fechar = () => {

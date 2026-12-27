@@ -182,6 +182,13 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   'rabugildo-manchado': [200, 350],
   ...Object.fromEntries(INGREDIENTES.map(({ id }) => [imagemDe(id), [180, 180]])),
   ...Object.fromEntries([...LUGARES.map((l) => l.imagem), ...CHARADAS.map((c) => c.desenho)].map((nome) => [nome, [300, 210]])),
+  estadio: [TELA.largura, TELA.altura],
+  mureta: [TELA.largura, 290],
+  'gol-voador': [360, 300],
+  'bola-bruxo': [120, 120],
+  'jogador-ipe': [315, 234],
+  'jogador-rival': [315, 234],
+  'xicaras-usadas': [630, 294],
   'maos-dadas': [421, 390],
   'ataque-tinta': [300, 300],
   'ataque-sombra': [300, 300],
@@ -306,6 +313,18 @@ export class Carregar extends Phaser.Scene {
     if (pocao) {
       salvamento.gravarProgresso({ cena: CENAS.pocao, fala: Number(pocao[1] ?? 0) });
       this.scene.start(CENAS.pocao);
+      return;
+    }
+    // `#final`, `#creditos` e `#capitulos`, que só aparece depois do fim.
+    for (const cena of [CENAS.final, CENAS.creditos] as const) {
+      if (!import.meta.env.DEV || location.hash !== `#${cena}`) continue;
+      salvamento.gravarProgresso({ cena, fala: 0 });
+      this.scene.start(cena);
+      return;
+    }
+    if (import.meta.env.DEV && location.hash === '#capitulos') {
+      salvamento.gravarProgresso({ terminou: true });
+      this.scene.start(CENAS.capitulos);
       return;
     }
     // Por exemplo, `#torre-gata`, ou `#torre-gata-3` para começar no terceiro ponto seguro.

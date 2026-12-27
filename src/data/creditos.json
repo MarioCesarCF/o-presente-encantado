@@ -1,0 +1,14 @@
+{
+  "rolagem": [
+    { "titulo": "O Presente Encantado", "linhas": ["Uma aventura na Escola Ipê-Dourado"] },
+    { "titulo": "Heroína", "linhas": ["{heroina}"] },
+    { "titulo": "Melhor amiga", "linhas": ["Violeta"] },
+    { "titulo": "Fantasmas", "linhas": ["Seu Bartolomeu", "Dona Filó", "Capitão Ventania", "Madame Pirueta", "Maestro Sustenido", "Zé Soneca"] },
+    { "titulo": "Professores e diretor", "linhas": ["Professor Rabugildo, ainda manchado", "Professora Miau", "Diretor Jequitibá"] },
+    { "titulo": "Desenhos e sons", "linhas": ["Feitos para este jogo"] },
+    { "titulo": "Letras", "linhas": ["Baloo 2, de The Baloo 2 Project Authors", "SIL Open Font License 1.1"] },
+    { "titulo": "Feito com", "linhas": ["Phaser, licença MIT"] },
+    { "titulo": "Obrigada por jogar, {heroina}!", "linhas": [] }
+  ],
+  "dedicatoria": "Para a minha filha, que faz magia todos os dias."
+}

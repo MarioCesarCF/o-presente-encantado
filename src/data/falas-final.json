@@ -1,0 +1,7 @@
+[
+  { "id": "final-01", "quem": "heroina", "texto": "Chegamos a tempo! Guardei este lugar para você." },
+  { "id": "final-02", "quem": "violeta-feliz", "texto": "Eu nunca tinha vindo com uma amiga." },
+  { "id": "final-03", "quem": "heroina", "expressao": "surpresa", "texto": "Gol do Ipê-Dourado!" },
+
+  { "id": "cha-01", "quem": "violeta-feliz", "texto": "Mais chá, {heroina}?" }
+]

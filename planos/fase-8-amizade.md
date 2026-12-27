@@ -1,6 +1,6 @@
 # fase-8-amizade — A amizade
 
-**Estado:** `etapas A e B prontas; falta o Mário jogar a B` · 2026-12-27
+**Estado:** `etapas A, B e C prontas; falta o Mário jogar tudo no celular` · 2026-12-27
 
 ## Pedido
 
@@ -144,18 +144,21 @@ escola. Sugestão: “Para a minha filha, que faz magia todos os dias.”
 
 **Etapa C — a final, os créditos e os capítulos**
 
-22. [ ] `src/data/falas-final.json` — falas da final e do chá
-23. [ ] `src/scenes/FinalFutebol.ts` — as duas na arquibancada, a torcida e o gol
-24. [ ] `src/data/ajustes.json` — toques até o gol, tempo do gol sozinho e velocidade dos créditos
-25. [ ] `public/assets/imagens/` — campo, jogadores em vassouras, as duas sentadas e as xícaras usadas
-26. [ ] `src/scenes/Creditos.ts` — o quarto com as xícaras usadas, os créditos e a volta ao início; grava `terminou`
-27. [ ] `src/data/creditos.json` — dedicatória e créditos, incluindo a fonte e o Phaser de `docs/CREDITOS.md`
-28. [ ] `src/data/capitulos.json` — do prólogo ao capítulo 6: nome, desenho, cena, itens e pistas do começo
-29. [ ] `tests/capitulos.test.ts` — cada capítulo aponta para uma cena, itens e pistas que existem
-30. [ ] `src/scenes/Capitulos.ts` — a tela com os 7 cartões
-31. [ ] `src/scenes/Titulo.ts` e `src/data/textos.json` — botão “Capítulos” depois do fim e o aviso de recomeço
-32. [ ] `src/scenes/ContinuaEmBreve.ts` — apagar a cena, seu texto e suas referências
-33. [ ] `docs/PLANO.md` — marcar a Fase 8
+22. [x] `src/data/falas-final.json` — falas da final e do chá
+23. [x] `src/scenes/FinalFutebol.ts` — as duas na arquibancada, a torcida e o gol
+24. [x] `src/data/ajustes.json` — toques até o gol, tempo do gol sozinho e velocidade dos créditos
+25. [x] `public/assets/imagens/` — campo, jogadores em vassouras, a mureta que cobre as pernas das duas e as xícaras usadas
+26. [x] `src/scenes/Creditos.ts` — o quarto com as xícaras usadas, os créditos e a volta ao início; grava `terminou`
+27. [x] `src/data/creditos.json` — dedicatória e créditos, incluindo a fonte e o Phaser de `docs/CREDITOS.md`
+28. [x] `src/data/capitulos.json` — do prólogo ao capítulo 6: nome, desenho, cena, itens e pistas do começo
+29. [x] `tests/capitulos.test.ts` — cada capítulo aponta para uma cena, itens e pistas que existem
+30. [x] `src/scenes/Capitulos.ts` — a tela com os 7 cartões
+31. [x] `src/scenes/Titulo.ts` e `src/data/textos.json` — botão “Capítulos” depois do fim e o aviso de recomeço
+32. [x] `src/scenes/ContinuaEmBreve.ts` — apagar a cena, seu texto e suas referências
+33. [x] `docs/PLANO.md` — marcar a Fase 8
+
+**Diferenças do plano:** as duas não têm desenho sentado, ficam atrás da mureta. Os créditos só mostram o botão de início
+no fim; antes, tocar acelera.
 
 **Parada obrigatória:** o Mário joga o jogo inteiro no celular.
 

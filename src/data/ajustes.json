@@ -77,6 +77,15 @@
   "duelo": { "avisoMs": 1500, "ataqueMs": 550, "cabeloMs": 3000, "risadinhaMs": 1100 },
   "pazes": { "velocidade": 105, "pixelsPorPasso": 9.4, "olharDistancia": 170 },
   "busca": { "velocidadeMapa": 420, "coragemMs": 1500, "historiaMs": 1100 },
+  "final": { "toquesParaGol": 14, "golSozinhoMs": 16000, "toquesDaAjuda": 3 },
+  "creditos": {
+    "aproximarMs": 2200,
+    "pixelsPorSegundo": 75,
+    "pressa": 5,
+    "pressaMs": 500,
+    "letras": { "titulo": 48, "linha": 38 },
+    "dedicatoria": { "tamanho": 38, "largura": 800 }
+  },
   "umAnoDepoisBotaoMs": 1800,
   "faixaObjetivoMs": 4500,
   "fumacaMs": 700,

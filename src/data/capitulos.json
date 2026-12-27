@@ -1,0 +1,9 @@
+[
+  { "numero": "Prólogo", "nome": "O primeiro dia", "imagem": "retrato-bartolomeu", "cena": "apresentacao", "itens": [], "pistas": [], "objetivo": null },
+  { "numero": "Capítulo 1", "nome": "O presente", "imagem": "presente", "cena": "um-ano-depois", "itens": [], "pistas": [], "objetivo": null },
+  { "numero": "Capítulo 2", "nome": "As aulas", "imagem": "leque", "cena": "aula-feiticos", "itens": ["bilhete"], "pistas": ["tinta-roxa", "magia-antiga"], "objetivo": "aprender-feiticos" },
+  { "numero": "Capítulo 3", "nome": "Os fantasmas", "imagem": "retrato-filo", "cena": "salao", "itens": ["bilhete", "leque"], "pistas": ["tinta-roxa", "magia-antiga", "fantasmas-antigos"], "objetivo": "falar-fantasmas" },
+  { "numero": "Capítulo 4", "nome": "O quarto secreto", "imagem": "caderno-roxo", "cena": "torre", "itens": ["bilhete", "leque"], "pistas": ["tinta-roxa", "magia-antiga", "fantasmas-antigos", "aluna-escondida"], "objetivo": "subir-torre" },
+  { "numero": "Capítulo 5", "nome": "O duelo", "imagem": "retrato-violeta-brava", "cena": "duelo", "itens": ["bilhete", "leque"], "pistas": ["tinta-roxa", "magia-antiga", "fantasmas-antigos", "aluna-escondida", "letra-igual"], "objetivo": "pedir-desculpas" },
+  { "numero": "Capítulo 6", "nome": "A amizade", "imagem": "maos-dadas", "cena": "busca", "itens": ["bilhete", "leque"], "pistas": ["tinta-roxa", "magia-antiga", "fantasmas-antigos", "aluna-escondida", "letra-igual"], "objetivo": "buscar-bartolomeu" }
+]
