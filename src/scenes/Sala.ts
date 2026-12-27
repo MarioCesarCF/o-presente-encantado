@@ -11,7 +11,7 @@ import { cobrirDeFumaca } from '../ui/fumaca';
 import { criarMao } from '../ui/mao';
 import { type Escolhivel, NavegacaoTeclado } from '../ui/teclado';
 import { CORES, FONTES, TELA } from '../ui/tema';
-import { tornarTocavel } from '../ui/tocavel';
+import { mexer, tornarTocavel } from '../ui/tocavel';
 import { aoTocarNaTela } from '../ui/toqueNaTela';
 import { entrar, ligarControles } from '../ui/transicao';
 import { CENAS } from './cenas';
@@ -69,14 +69,7 @@ export class Sala extends Phaser.Scene {
 
   private reagir({ imagem, fala, reacao }: ObjetoSala): void {
     tocarSom(this.game, 'pulo');
-    if (!this.tweens.isTweening(imagem)) {
-      const movimento = {
-        balanca: { angle: { from: -6, to: 6 }, duration: 110, yoyo: true, repeat: 3, onComplete: () => imagem.setAngle(0) },
-        gira: { scaleX: 0, duration: 130, yoyo: true, repeat: 3 },
-        pula: { y: '-=26', duration: 150, yoyo: true, repeat: 1, ease: 'Quad.out' },
-      }[reacao];
-      this.tweens.add({ targets: imagem, ...movimento });
-    }
+    mexer(imagem, reacao);
     this.navegacao.usar([]);
     this.conversa.dizer([falaDe(fala)], () => this.explorar());
   }

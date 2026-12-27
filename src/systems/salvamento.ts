@@ -24,6 +24,7 @@ export const CENAS_SALVAS = [
   'caminho-parede',
   'torre',
   'quarto-secreto',
+  'diario',
 ] as const;
 export type CenaSalva = (typeof CENAS_SALVAS)[number];
 

@@ -140,6 +140,17 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   nuvens: [320, 160],
   'fundo-cano': [TELA.largura, TELA.altura],
   'saida-cano': [240, 240],
+  quarto: [TELA.largura, TELA.altura],
+  'estante-quarto': [306, 510],
+  pelucias: [354, 195],
+  tinta: [150, 165],
+  xicaras: [315, 147],
+  aquario: [195, 195],
+  'diario-aberto': [960, 600],
+  'marca-coracao': [120, 120],
+  'marca-caracol': [120, 120],
+  'marca-estrela': [120, 120],
+  'pista-letra': [200, 140],
 };
 
 export class Carregar extends Phaser.Scene {
@@ -210,6 +221,13 @@ export class Carregar extends Phaser.Scene {
     if (import.meta.env.DEV && location.hash === '#parede') {
       salvamento.gravarProgresso({ cena: CENAS.caminhoParede, fala: 0 });
       this.scene.start(CENAS.caminhoParede);
+      return;
+    }
+    // `#quarto` começa na chegada; `#quarto-2` já com o diário liberado.
+    const quarto = import.meta.env.DEV && /^#quarto(?:-(\d))?$/.exec(location.hash);
+    if (quarto) {
+      salvamento.gravarProgresso({ cena: CENAS.quartoSecreto, fala: Number(quarto[1] ?? 0) });
+      this.scene.start(CENAS.quartoSecreto);
       return;
     }
     // Por exemplo, `#torre-gata`, ou `#torre-gata-3` para começar no terceiro ponto seguro.

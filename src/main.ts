@@ -9,12 +9,14 @@ import { Caderno } from './scenes/Caderno';
 import { CaminhoParede } from './scenes/CaminhoParede';
 import { Carregar } from './scenes/Carregar';
 import { CENAS } from './scenes/cenas';
+import { CompararLetras } from './scenes/CompararLetras';
 import { ContinuaEmBreve } from './scenes/ContinuaEmBreve';
 import { CorridaCorredor } from './scenes/CorridaCorredor';
 import { Diretoria } from './scenes/Diretoria';
 import { EncontroFantasma } from './scenes/EncontroFantasma';
 import { EscolherNome } from './scenes/EscolherNome';
 import { Instalar } from './scenes/Instalar';
+import { QuartoSecreto } from './scenes/QuartoSecreto';
 import { Salao } from './scenes/Salao';
 import { Sala } from './scenes/Sala';
 import { SalaPintada } from './scenes/SalaPintada';
@@ -54,6 +56,8 @@ const jogo = new Phaser.Game({
     Salao,
     CaminhoParede,
     Torre,
+    QuartoSecreto,
+    CompararLetras,
     ContinuaEmBreve,
     // Os painéis abrem por cima das outras cenas, por isso vêm por último.
     Bolsinha,

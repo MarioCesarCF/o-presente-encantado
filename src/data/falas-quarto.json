@@ -1,0 +1,18 @@
+[
+  { "id": "quarto-chegada-01", "quem": "heroina", "expressao": "surpresa", "texto": "Uau! Um quarto secreto no alto da torre!" },
+  { "id": "quarto-chegada-02", "quem": "heroina", "texto": "De quem será? Vou olhar com muito cuidado." },
+
+  { "id": "quarto-livros", "quem": "heroina", "expressao": "surpresa", "texto": "Quantos livros de magia antiga! E este aqui é só sobre fantasmas!" },
+  { "id": "quarto-pelucias", "quem": "heroina", "texto": "Que pelúcias fofas! Estão bem juntinhas, como melhores amigas." },
+  { "id": "quarto-xicaras", "quem": "heroina", "expressao": "preocupada", "texto": "Duas xícaras de chá... Mas uma delas nunca foi usada." },
+  { "id": "quarto-tinta", "quem": "heroina", "expressao": "surpresa", "texto": "Tinta roxa! Igualzinha à do bilhete!" },
+  { "id": "quarto-aquario", "quem": "heroina", "texto": "O cano d'água acaba neste aquário. Que esperto!" },
+
+  { "id": "quarto-diario-cedo", "quem": "heroina", "texto": "Um diário! Isso é particular. Vou olhar as outras coisas primeiro." },
+  { "id": "quarto-pronto", "quem": "heroina", "expressao": "decidida", "texto": "A tinta é a mesma do bilhete. Será que a letra do diário também é?" },
+  { "id": "quarto-diario", "quem": "heroina", "expressao": "decidida", "texto": "Eu só vou comparar a letra. Prometo!" },
+
+  { "id": "letra-igual-01", "quem": "heroina", "expressao": "surpresa", "texto": "O mesmo coração, o mesmo caracol e a mesma estrela! A letra é igual!" },
+  { "id": "letra-igual-02", "quem": "heroina", "expressao": "decidida", "texto": "Quem escreveu este diário também mandou o presente!" },
+  { "id": "letra-igual-03", "quem": "heroina", "expressao": "preocupada", "texto": "Violeta... Por que ela faria isso comigo?" }
+]

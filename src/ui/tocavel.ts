@@ -13,3 +13,15 @@ export function tornarTocavel(cena: Phaser.Scene, imagem: Phaser.GameObjects.Ima
   imagem.setInteractive({ useHandCursor: true }).on(Phaser.Input.Events.POINTER_DOWN, acionar);
   return { acionar, destacar: (ligado) => contorno.setVisible(ligado) };
 }
+
+/** Movimento do objeto tocado. A reação vem do JSON da cena. */
+export function mexer(imagem: Phaser.GameObjects.Image, reacao: string): void {
+  const { tweens } = imagem.scene;
+  if (tweens.isTweening(imagem)) return;
+  const movimento = {
+    balanca: { angle: { from: -6, to: 6 }, duration: 110, yoyo: true, repeat: 3, onComplete: () => imagem.setAngle(0) },
+    gira: { scaleX: 0, duration: 130, yoyo: true, repeat: 3 },
+    pula: { y: '-=26', duration: 150, yoyo: true, repeat: 1, ease: 'Quad.out' },
+  }[reacao];
+  tweens.add({ targets: imagem, ...movimento });
+}

@@ -39,6 +39,8 @@
     "coruja": { "nome": "Coruja", "virar": "Virar coruja!" },
     "peixe": { "nome": "Peixinho", "virar": "Virar peixinho!" }
   },
+  "leveBilhete": "Leve o bilhete até o diário!",
+  "capaDiario": "Diário\nda Violeta",
   "segureParaAndar": "Segure para andar!",
   "umAnoDepois": "Um ano depois...",
   "continuaEmBreve": "A aventura continua em breve!",

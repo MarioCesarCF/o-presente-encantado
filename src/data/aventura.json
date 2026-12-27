@@ -7,7 +7,8 @@
     "tinta-roxa": { "imagem": "bilhete", "texto": "O bilhete foi escrito com tinta roxa." },
     "magia-antiga": { "imagem": "pista-magia", "texto": "A magia do presente é muito antiga. Quase ninguém usa!" },
     "fantasmas-antigos": { "imagem": "pista-fantasmas", "texto": "Os fantasmas conhecem magia antiga." },
-    "aluna-escondida": { "imagem": "pista-aluna", "texto": "Uma aluna treina magia antiga atrás de uma parede." }
+    "aluna-escondida": { "imagem": "pista-aluna", "texto": "Uma aluna treina magia antiga atrás de uma parede." },
+    "letra-igual": { "imagem": "pista-letra", "texto": "A letra do bilhete é igual à do diário da Violeta." }
   },
   "objetivos": {
     "ver-mesa": "Veja o que tem na sua mesa.",
@@ -20,6 +21,8 @@
     "descobrir-fantasma": "Descubra quem viu a magia antiga.",
     "seguir-filo": "Siga a Dona Filó.",
     "passar-parede": "Passe para trás da parede.",
-    "subir-torre": "Suba até o alto da torre."
+    "subir-torre": "Suba até o alto da torre.",
+    "explorar-quarto": "Descubra de quem é este quarto.",
+    "comparar-letra": "Compare o bilhete com o diário."
   }
 }

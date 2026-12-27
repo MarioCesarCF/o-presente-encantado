@@ -1,0 +1,10 @@
+{
+  "objetos": [
+    { "imagem": "estante-quarto", "x": 545, "y": 319, "largura": 170, "altura": 283, "fala": "quarto-livros", "reacao": "balanca" },
+    { "imagem": "pelucias", "x": 758, "y": 184, "largura": 218, "altura": 120, "fala": "quarto-pelucias", "reacao": "pula" },
+    { "imagem": "xicaras", "x": 748, "y": 314, "largura": 190, "altura": 89, "fala": "quarto-xicaras", "reacao": "balanca", "necessario": true },
+    { "imagem": "tinta", "x": 945, "y": 303, "largura": 92, "altura": 101, "fala": "quarto-tinta", "reacao": "pula", "necessario": true },
+    { "imagem": "aquario", "x": 1195, "y": 308, "largura": 130, "altura": 130, "fala": "quarto-aquario", "reacao": "balanca" }
+  ],
+  "diario": { "imagem": "caderno-roxo", "x": 1050, "y": 298, "largura": 90, "altura": 111 }
+}

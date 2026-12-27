@@ -1,6 +1,6 @@
 # fase-6-quarto-secreto — O quarto secreto
 
-**Estado:** `etapa A implementada, à espera do teste no Motorola` · 2026-12-27
+**Estado:** `etapa A aprovada; etapa B implementada, à espera do teste no Motorola` · 2026-12-27
 
 ## Pedido
 
@@ -86,13 +86,16 @@ Um número no fim do atalho começa em outro ponto seguro: `#torre-gata-3` abre 
 
 **Etapa B — o quarto e a letra**
 
-15. [ ] `src/data/quarto.json` — objetos, lugares, falas e quais são necessários para abrir o diário
-16. [ ] `src/data/falas-quarto.json` — uma fala por objeto; a das xícaras diz que uma nunca foi usada
-17. [ ] `src/scenes/QuartoSecreto.ts` — volta a ser menina, explora e chega ao diário
-18. [ ] `src/scenes/CompararLetras.ts` — arrastar o bilhete e ver as marcas iguais brilharem aos pares
-19. [ ] `src/ui/cartaoItem.ts` — as três marcas no bilhete
-20. [ ] `src/data/aventura.json` — objetivos do quarto e a pista da letra igual
-21. [ ] `public/assets/imagens/` — quarto, pelúcias, livros, pote de tinta, xícaras, diário aberto, marcas e pista
+15. [x] `src/data/quarto.json` — objetos, lugares, falas e quais são necessários para abrir o diário
+16. [x] `src/data/falas-quarto.json` — uma fala por objeto; a das xícaras diz que uma nunca foi usada
+17. [x] `src/scenes/QuartoSecreto.ts` — volta a ser menina, explora e chega ao diário
+18. [x] `src/scenes/CompararLetras.ts` — arrastar o bilhete e ver as marcas iguais brilharem aos pares
+19. [x] `src/ui/cartaoItem.ts` — as três marcas no bilhete
+20. [x] `src/data/aventura.json` — objetivos do quarto e a pista da letra igual
+21. [x] `public/assets/imagens/` — quarto, pelúcias, livros, pote de tinta, xícaras, diário aberto, marcas e pista
+
+Também: `tests/quarto.test.ts`; `mexer`, em `src/ui/tocavel.ts`, é a reação dos objetos que antes ficava só na sala de aula.
+`src/scenes/ContinuaEmBreve.ts` agora ocupa a cena `diario`, até a etapa C. `#quarto-2` abre com o diário já liberado.
 
 **Parada obrigatória:** o Mário joga o quarto. `#quarto` abre direto, só no desenvolvimento.
 
