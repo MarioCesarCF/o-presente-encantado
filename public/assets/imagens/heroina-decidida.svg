@@ -2,23 +2,23 @@
 <g transform="rotate(0 100 200)">
 <path d="M62 62 Q46 98 54 134 Q78 146 102 138 Q126 146 150 134 Q158 98 142 62Z" fill="#8a5232" stroke="#4a2f3a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M89 206 V270" fill="none" stroke="#4a2f3a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 206 V270" fill="none" stroke="#f4f1ea" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="translate(174 0) scale(-1 1)"><path d="M-13 8 V-6 Q-4 -10 4 -4 Q20 -2 21 8Z" transform="translate(87 280) rotate(0)" fill="#33246b" stroke="#4a2f3a" stroke-width="4" stroke-linejoin="round"/></g>
+<path d="M-13 8 V-6 Q-4 -10 4 -4 Q20 -2 21 8Z" transform="translate(87 280) rotate(0)" fill="#33246b" stroke="#4a2f3a" stroke-width="4" stroke-linejoin="round"/>
 <path d="M111 206 V270" fill="none" stroke="#4a2f3a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M111 206 V270" fill="none" stroke="#f4f1ea" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M-13 8 V-6 Q-4 -10 4 -4 Q20 -2 21 8Z" transform="translate(113 280) rotate(0)" fill="#33246b" stroke="#4a2f3a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M115 133 Q148 152 150 122" fill="none" stroke="#4a2f3a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 133 Q148 152 150 122" fill="none" stroke="#5b3f9e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="115" r="9" fill="#ffe6d3" stroke="#4a2f3a" stroke-width="4"/>
 <path d="M82 124 Q100 114 118 124 L134 208 Q100 222 66 208Z" fill="#5b3f9e" stroke="#4a2f3a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M82 124 Q100 140 118 124 L110 142 H90Z" fill="#ffc93c" stroke="#4a2f3a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M88 125 L117 184" fill="none" stroke="#4a2f3a" stroke-width="9"/><path d="M88 125 L117 184" fill="none" stroke="#c98a1b" stroke-width="4.5"/><rect x="101" y="182" width="32" height="25" rx="7" fill="#e5484d" stroke="#4a2f3a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M101 190 Q117 203 133 190" fill="none" stroke="#4a2f3a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="117" cy="197" r="3.5" fill="#ffc93c"/>
 <path d="M85 133 Q50 154 76 174" fill="none" stroke="#4a2f3a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M85 133 Q50 154 76 174" fill="none" stroke="#5b3f9e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="78" cy="176" r="9" fill="#ffe6d3" stroke="#4a2f3a" stroke-width="4"/>
-<path d="M115 133 Q148 152 150 122" fill="none" stroke="#4a2f3a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 133 Q148 152 150 122" fill="none" stroke="#5b3f9e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="150" cy="115" r="9" fill="#ffe6d3" stroke="#4a2f3a" stroke-width="4"/>
 <ellipse cx="102" cy="80" rx="40" ry="39" fill="#ffe6d3" stroke="#4a2f3a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<g transform="translate(-7 0)">
+<g transform="translate(0 0)">
 <g fill="#ff8f8f" opacity=".55"><circle cx="84" cy="96" r="6.5"/><circle cx="134" cy="96" r="6.5"/></g>
 <g fill="#3d2430"><ellipse cx="96" cy="82" rx="5.5" ry="7.5"/><ellipse cx="124" cy="82" rx="5.5" ry="7.5"/></g><g fill="#fff"><circle cx="98" cy="79" r="2.2"/><circle cx="126" cy="79" r="2.2"/></g>
 <path d="M102 100 Q112 108 122 98" fill="none" stroke="#4a2f3a" stroke-width="4" stroke-linecap="round"/>
 </g>
 <path d="M60 78 Q58 34 104 32 Q146 34 142 78 Q128 68 120 50 Q98 72 60 78Z" fill="#a0623c" stroke="#4a2f3a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<g transform="translate(-7 0)"><path d="M87 64 L103 71M117 71 L133 64" fill="none" stroke="#3d2430" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(0 0)"><path d="M87 64 L103 71M117 71 L133 64" fill="none" stroke="#3d2430" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
 </g>
 </svg>

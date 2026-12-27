@@ -21,8 +21,8 @@ const { velocidade, pixelsPorPasso, olharDistancia } = ajustes.pazes;
 /** De onde a heroína sai, como no fim do duelo, e onde ela para. */
 const PARTIDA = 330;
 const HEROINA = 735;
-/** Passos calmos, com o rosto preocupado. */
-const PASSOS = ['heroina-anda-1', 'heroina-preocupada', 'heroina-anda-2', 'heroina-preocupada'];
+/** Quantas imagens tem a volta completa dos passos, `heroina-anda-1` em diante. */
+const PASSOS = 8;
 const VIOLETA = 865;
 
 /** A jogadora leva a heroína até a Violeta. As duas pedem desculpas e terminam de mãos dadas. */
@@ -78,7 +78,7 @@ export class Reconciliacao extends Phaser.Scene {
     this.ajuda?.destroy();
     this.ajuda = null;
     const x = Math.min(HEROINA, this.heroina.x + (velocidade * ms) / 1000);
-    this.heroina.setX(x).setTexture(PASSOS[Math.floor((x - PARTIDA) / pixelsPorPasso) % PASSOS.length] ?? 'heroina-preocupada');
+    this.heroina.setX(x).setTexture(`heroina-anda-${1 + (Math.floor((x - PARTIDA) / pixelsPorPasso) % PASSOS)}`);
     // Quando a heroína chega perto, a Violeta levanta os olhos.
     if (HEROINA - x < olharDistancia) this.violeta.setTexture('violeta-olha');
     if (x === HEROINA) this.chegar();
