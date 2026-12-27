@@ -81,6 +81,12 @@ const SONS = {
     { em: 0, de: 480, ate: 150, dura: 0.22 },
     ...[900, 780, 680, 600].map((de, i) => ({ em: 0.16 + i * 0.1, de, ate: de * 0.7, dura: 0.12 })),
   ],
+  blub: [300, 420, 360].map((de, i) => ({ em: i * 0.1, de, ate: de * 1.7, dura: 0.1 })),
+  glub: [
+    { em: 0, de: 380, ate: 140, dura: 0.2 },
+    { em: 0.2, de: 300, ate: 110, dura: 0.22 },
+    ...[380, 520, 680].map((de, i) => ({ em: 0.44 + i * 0.09, de, ate: de * 1.6, dura: 0.09 })),
+  ],
   bolha: [
     { em: 0, de: 360, ate: 900, dura: 0.45 },
     { em: 0.4, de: 1200, ate: 1500, dura: 0.12 },

@@ -161,8 +161,8 @@ Anote as respostas em `docs/TESTES.md` e peça ao Claude Code para propor ajuste
 
 **Ampliação: a jogadora escolhe virar gata, coruja ou peixe-palhaço** (`planos/fase-4-tres-animais.md`)
 
-- [x] Voo da coruja e percurso de teste (`#coruja`); falta o Mário aprovar no Motorola
-- [ ] Nado do peixinho e percurso de teste
+- [x] Voo da coruja e percurso de teste (`#coruja`), aprovados pelo Mário
+- [x] Nado do peixinho e percurso de teste (`#peixe`); falta o Mário aprovar no Motorola
 - [ ] Aula com a escolha, a professora e as falas de cada animal, e a escolha guardada no salvamento
 
 > Pulo aprovado pelo Mário. Falta jogar a aula inteira no Motorola, medir o tempo do percurso e conferir o modo avião.

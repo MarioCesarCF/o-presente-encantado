@@ -5,7 +5,20 @@ import { FONTES, TELA } from '../ui/tema';
 import { CENAS } from './cenas';
 import { CORREDOR } from './corredor';
 
-const ICONES = ['jogar', 'continuar', 'voltar', 'inicio', 'som-ligado', 'som-desligado', 'fechar', 'pular', 'miar', 'voar', 'piar'];
+const ICONES = [
+  'jogar',
+  'continuar',
+  'voltar',
+  'inicio',
+  'som-ligado',
+  'som-desligado',
+  'fechar',
+  'pular',
+  'miar',
+  'voar',
+  'piar',
+  'blub',
+];
 const PESSOAS = [
   'heroina-acena',
   'heroina-parada',
@@ -61,6 +74,15 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   ...Object.fromEntries(
     ['parada', 'parada-pia', 'voa-1', 'voa-2', 'voa-3', 'pia', 'tonta'].map((pose) => [`coruja-${pose}`, [330, 300]]),
   ),
+  ...Object.fromEntries(['nada-1', 'nada-2', 'fala', 'glub'].map((pose) => [`peixe-${pose}`, [286, 221]])),
+  ...Object.fromEntries(['murcho', 'aviso', 'cheio', 'dorme'].map((pose) => [`baiacu-${pose}`, [300, 300]])),
+  ...Object.fromEntries(['1', '2', 'dorme'].map((pose) => [`agua-viva-${pose}`, [216, 240]])),
+  anemona: [258, 240],
+  perola: [88, 88],
+  'coral-1': [160, 160],
+  'coral-2': [160, 160],
+  corrente: [180, 180],
+  'fundo-pocao': [TELA.largura, TELA.altura],
   pena: [68, 68],
   'anel-tras': [132, 284],
   'anel-frente': [132, 284],
@@ -132,6 +154,10 @@ export class Carregar extends Phaser.Scene {
     }
     if (import.meta.env.DEV && location.hash === '#coruja') {
       void import('./TesteCoruja').then(({ TesteCoruja }) => this.scene.add('teste-coruja', TesteCoruja, true));
+      return;
+    }
+    if (import.meta.env.DEV && location.hash === '#peixe') {
+      void import('./TestePeixe').then(({ TestePeixe }) => this.scene.add('teste-peixe', TestePeixe, true));
       return;
     }
     this.scene.start(CENAS.titulo);
