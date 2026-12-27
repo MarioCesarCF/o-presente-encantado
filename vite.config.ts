@@ -11,6 +11,9 @@ export default defineConfig(({ command, isPreview }) => ({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        // Só o código sai do build com um código único no nome. O padrão do plugin vale para toda a pasta
+        // `assets/`, e aí imagem redesenhada com o mesmo nome nunca chegava a quem já tinha o jogo.
+        dontCacheBustURLsMatching: /^assets\/[^/]+-[\w-]{8}\.(js|css)$/,
       },
       manifest: {
         name: 'O Presente Encantado',
