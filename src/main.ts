@@ -32,6 +32,7 @@ const jogo = new Phaser.Game({
     height: TELA.altura,
   },
   dom: { createContainer: true }, // para o campo do nome
+  input: { activePointers: 3 }, // a gata anda e pula com dois dedos ao mesmo tempo
   scene: [
     Carregar,
     Titulo,

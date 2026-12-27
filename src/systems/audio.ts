@@ -65,6 +65,18 @@ const SONS = {
     { em: 0, de: 300, ate: 420, dura: 0.12 },
     { em: 0.14, de: 380, ate: 130, dura: 0.35 },
   ],
+  miado: [
+    { em: 0, de: 520, ate: 880, dura: 0.2 },
+    { em: 0.17, de: 880, ate: 480, dura: 0.4 },
+  ],
+  ploft: [
+    { em: 0, de: 260, ate: 90, dura: 0.25 },
+    ...[420, 560, 700].map((de, i) => ({ em: 0.14 + i * 0.08, de, ate: de * 1.6, dura: 0.09 })),
+  ],
+  bolha: [
+    { em: 0, de: 360, ate: 900, dura: 0.45 },
+    { em: 0.4, de: 1200, ate: 1500, dura: 0.12 },
+  ],
 } satisfies Record<string, Nota[]>;
 
 /** Sons feitos em código. Passam pelo volume do Phaser, então respeitam o botão de som. */

@@ -13,6 +13,23 @@
     "folgaAltura": 20,
     "meiaLarguraHeroina": 20
   },
+  "gata": {
+    "velocidade": 300,
+    "aceleracao": 1800,
+    "alturaPulo": 170,
+    "duracaoPuloMs": 760,
+    "toqueAdiantadoMs": 180,
+    "foraDaBordaMs": 140,
+    "folgaBorda": 16,
+    "meiaLargura": 60,
+    "quedasParaAjudar": 3,
+    "larguraBolha": 120,
+    "espumaMs": 650,
+    "bolhaMs": 1100,
+    "alturaBolha": 150,
+    "miadoMs": 550,
+    "cameraMs": 160
+  },
   "umAnoDepoisBotaoMs": 1800,
   "faixaObjetivoMs": 4500,
   "fumacaMs": 700,

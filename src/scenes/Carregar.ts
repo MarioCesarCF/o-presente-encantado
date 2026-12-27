@@ -5,7 +5,7 @@ import { FONTES, TELA } from '../ui/tema';
 import { CENAS } from './cenas';
 import { CORREDOR } from './corredor';
 
-const ICONES = ['jogar', 'continuar', 'voltar', 'inicio', 'som-ligado', 'som-desligado', 'fechar'];
+const ICONES = ['jogar', 'continuar', 'voltar', 'inicio', 'som-ligado', 'som-desligado', 'fechar', 'pular', 'miar'];
 const PESSOAS = [
   'heroina-acena',
   'heroina-parada',
@@ -55,6 +55,20 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   brigadeiros: [270, 195],
   leque: [480, 330],
   'leque-fechado': [480, 330],
+  ...Object.fromEntries(
+    ['parada', 'anda-1', 'anda-2', 'anda-3', 'pula', 'mia', 'espuma'].map((pose) => [`gata-${pose}`, [330, 246]]),
+  ),
+  'movel-mesa': [280, 400],
+  'movel-banqueta': [130, 400],
+  'movel-livros': [150, 400],
+  'movel-armario': [190, 400],
+  'movel-estante': [220, 400],
+  'movel-piano': [300, 400],
+  'movel-almofada': [320, 400],
+  'movel-tapete': [560, 400],
+  bolha: [200, 200],
+  'bolha-firme': [200, 110],
+  espuma: [320, 160],
 };
 
 export class Carregar extends Phaser.Scene {
@@ -96,6 +110,10 @@ export class Carregar extends Phaser.Scene {
     // Tela para testar os gestos com o dedo. O build publicado fica sem ela.
     if (import.meta.env.DEV && location.hash === '#feiticos') {
       void import('./TesteFeiticos').then(({ TesteFeiticos }) => this.scene.add('teste-feiticos', TesteFeiticos, true));
+      return;
+    }
+    if (import.meta.env.DEV && location.hash === '#gata') {
+      void import('./TesteGata').then(({ TesteGata }) => this.scene.add('teste-gata', TesteGata, true));
       return;
     }
     this.scene.start(CENAS.titulo);

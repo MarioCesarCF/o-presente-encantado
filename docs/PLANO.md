@@ -159,6 +159,8 @@ Anote as respostas em `docs/TESTES.md` e peça ao Claude Code para propor ajuste
 - [ ] Botão de miar, só por diversão
 - [ ] Pista da professora Miau sobre os fantasmas
 
+> Etapa A (pulo, controles e percurso de teste em `#gata`) pronta, esperando o teste no Motorola.
+
 **Pronto quando:** o percurso termina em 1 a 2 minutos e cair nunca faz repetir um trecho longo.
 
 **Pedido:**
