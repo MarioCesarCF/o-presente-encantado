@@ -1,0 +1,35 @@
+{
+  "largura": 10900,
+  "poleiros": [
+    { "x": 300, "y": 400 },
+    { "x": 2700, "y": 380 },
+    { "x": 5200, "y": 360 },
+    { "x": 7700, "y": 380 },
+    { "x": 10200, "y": 380 }
+  ],
+  "paredes": [
+    { "x": 900, "largura": 220, "base": { "y": 440, "desenho": "movel-estante" } },
+    { "x": 1450, "largura": 170, "topo": { "y": 280, "desenho": "teto-cortina" } },
+    { "x": 2000, "largura": 190, "topo": { "y": 190, "desenho": "teto-planta" }, "base": { "y": 490, "desenho": "movel-armario" } },
+
+    { "x": 3280, "largura": 190, "topo": { "y": 170, "desenho": "teto-planta" }, "base": { "y": 440, "desenho": "movel-armario" } },
+    { "x": 3830, "largura": 170, "topo": { "y": 280, "desenho": "teto-cortina" }, "base": { "y": 550, "desenho": "movel-livros" } },
+    { "x": 4400, "largura": 220, "topo": { "y": 160, "desenho": "teto-planta" }, "base": { "y": 430, "desenho": "movel-estante" } },
+
+    { "x": 5760, "largura": 200, "topo": { "y": 140, "desenho": "teto-cortina" }, "base": { "y": 410, "desenho": "movel-estante" } },
+    { "x": 5960, "largura": 200, "topo": { "y": 190, "desenho": "teto-cortina" }, "base": { "y": 460, "desenho": "movel-estante" } },
+    { "x": 6160, "largura": 200, "topo": { "y": 240, "desenho": "teto-cortina" }, "base": { "y": 510, "desenho": "movel-estante" } },
+    { "x": 6850, "largura": 300, "topo": { "y": 160, "desenho": "teto-planta" }, "base": { "y": 420, "desenho": "movel-piano" } },
+
+    { "x": 8250, "largura": 170, "topo": { "y": 290, "desenho": "teto-cortina" }, "base": { "y": 545, "desenho": "movel-livros" } },
+    { "x": 8740, "largura": 190, "topo": { "y": 150, "desenho": "teto-planta" }, "base": { "y": 405, "desenho": "movel-armario" } },
+    { "x": 9230, "largura": 170, "topo": { "y": 280, "desenho": "teto-cortina" }, "base": { "y": 535, "desenho": "movel-livros" } },
+    { "x": 9680, "largura": 190, "topo": { "y": 180, "desenho": "teto-planta" }, "base": { "y": 435, "desenho": "movel-armario" } }
+  ],
+  "aneis": [
+    { "x": 680, "y": 330 }, { "x": 1010, "y": 320 }, { "x": 1535, "y": 420 }, { "x": 1800, "y": 380 }, { "x": 2095, "y": 340 },
+    { "x": 3080, "y": 320 }, { "x": 3375, "y": 305 }, { "x": 3915, "y": 415 }, { "x": 4230, "y": 340 }, { "x": 4510, "y": 295 },
+    { "x": 5580, "y": 300 }, { "x": 5860, "y": 280 }, { "x": 6060, "y": 325 }, { "x": 6260, "y": 375 }, { "x": 6640, "y": 320 }, { "x": 7000, "y": 290 },
+    { "x": 8060, "y": 400 }, { "x": 8335, "y": 415 }, { "x": 8835, "y": 280 }, { "x": 9315, "y": 405 }, { "x": 9775, "y": 310 }
+  ]
+}

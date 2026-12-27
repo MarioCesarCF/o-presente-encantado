@@ -5,7 +5,7 @@ import { FONTES, TELA } from '../ui/tema';
 import { CENAS } from './cenas';
 import { CORREDOR } from './corredor';
 
-const ICONES = ['jogar', 'continuar', 'voltar', 'inicio', 'som-ligado', 'som-desligado', 'fechar', 'pular', 'miar'];
+const ICONES = ['jogar', 'continuar', 'voltar', 'inicio', 'som-ligado', 'som-desligado', 'fechar', 'pular', 'miar', 'voar', 'piar'];
 const PESSOAS = [
   'heroina-acena',
   'heroina-parada',
@@ -58,6 +58,15 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   ...Object.fromEntries(
     ['parada', 'anda-1', 'anda-2', 'anda-3', 'pula', 'mia', 'espuma'].map((pose) => [`gata-${pose}`, [330, 246]]),
   ),
+  ...Object.fromEntries(
+    ['parada', 'parada-pia', 'voa-1', 'voa-2', 'voa-3', 'pia', 'tonta'].map((pose) => [`coruja-${pose}`, [330, 300]]),
+  ),
+  pena: [68, 68],
+  'anel-tras': [132, 284],
+  'anel-frente': [132, 284],
+  poleiro: [200, 400],
+  'teto-cortina': [200, 400],
+  'teto-planta': [200, 400],
   'movel-mesa': [280, 400],
   'movel-banqueta': [130, 400],
   'movel-livros': [150, 400],
@@ -119,6 +128,10 @@ export class Carregar extends Phaser.Scene {
     }
     if (import.meta.env.DEV && location.hash === '#gata') {
       void import('./TesteGata').then(({ TesteGata }) => this.scene.add('teste-gata', TesteGata, true));
+      return;
+    }
+    if (import.meta.env.DEV && location.hash === '#coruja') {
+      void import('./TesteCoruja').then(({ TesteCoruja }) => this.scene.add('teste-coruja', TesteCoruja, true));
       return;
     }
     this.scene.start(CENAS.titulo);

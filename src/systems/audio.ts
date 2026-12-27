@@ -73,6 +73,14 @@ const SONS = {
     { em: 0, de: 260, ate: 90, dura: 0.25 },
     ...[420, 560, 700].map((de, i) => ({ em: 0.14 + i * 0.08, de, ate: de * 1.6, dura: 0.09 })),
   ],
+  pio: [
+    { em: 0, de: 440, ate: 392, dura: 0.2 },
+    { em: 0.24, de: 440, ate: 349, dura: 0.5 },
+  ],
+  penas: [
+    { em: 0, de: 480, ate: 150, dura: 0.22 },
+    ...[900, 780, 680, 600].map((de, i) => ({ em: 0.16 + i * 0.1, de, ate: de * 0.7, dura: 0.12 })),
+  ],
   bolha: [
     { em: 0, de: 360, ate: 900, dura: 0.45 },
     { em: 0.4, de: 1200, ate: 1500, dura: 0.12 },
@@ -104,8 +112,19 @@ function tocarNotas(som: Phaser.Sound.WebAudioSoundManager, notas: Nota[]): void
   }
 }
 
-// Escala que sobe a cada abanada.
+// Escala que sobe a cada abanada e a cada anel.
 const ESCALA = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568];
+
+/** Uma nota mais aguda a cada acerto seguido, até o fim da escala. */
+export function tocarNotaDaEscala(jogo: Phaser.Game, numero: number): void {
+  const som = jogo.sound;
+  if (!(som instanceof Phaser.Sound.WebAudioSoundManager) || som.context.state !== 'running') return;
+  tocarNotas(som, [{ em: 0, de: notaDaEscala(numero), dura: 0.35 }]);
+}
+
+function notaDaEscala(numero: number): number {
+  return ESCALA[Math.min(numero, ESCALA.length) - 1] ?? 523;
+}
 
 /** Sopro do leque: mais forte com a força e mais agudo a cada abanada seguida. */
 export function tocarVento(jogo: Phaser.Game, forca: number, numero: number): void {
@@ -131,6 +150,5 @@ export function tocarVento(jogo: Phaser.Game, forca: number, numero: number): vo
   volume.gain.exponentialRampToValueAtTime(0.001, inicio + dura);
   fonte.connect(filtro).connect(volume).connect(som.destination);
   fonte.start(inicio);
-  const nota = ESCALA[Math.min(numero, ESCALA.length) - 1] ?? 523;
-  tocarNotas(som, [{ em: 0.05, de: nota, dura: 0.3 }]);
+  tocarNotas(som, [{ em: 0.05, de: notaDaEscala(numero), dura: 0.3 }]);
 }

@@ -159,6 +159,12 @@ Anote as respostas em `docs/TESTES.md` e peça ao Claude Code para propor ajuste
 - [x] Botão de miar, só por diversão
 - [x] Pista da professora Miau sobre os fantasmas
 
+**Ampliação: a jogadora escolhe virar gata, coruja ou peixe-palhaço** (`planos/fase-4-tres-animais.md`)
+
+- [x] Voo da coruja e percurso de teste (`#coruja`); falta o Mário aprovar no Motorola
+- [ ] Nado do peixinho e percurso de teste
+- [ ] Aula com a escolha, a professora e as falas de cada animal, e a escolha guardada no salvamento
+
 > Pulo aprovado pelo Mário. Falta jogar a aula inteira no Motorola, medir o tempo do percurso e conferir o modo avião.
 
 **Pronto quando:** o percurso termina em 1 a 2 minutos e cair nunca faz repetir um trecho longo.

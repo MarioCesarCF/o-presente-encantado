@@ -3,8 +3,9 @@ import ajustes from '../data/ajustes.json';
 import textos from '../data/textos.json';
 import { tocarSom } from '../systems/audio';
 import { type EventoGata, type FaseGata, Gata, type Plataforma } from '../systems/plataforma';
+import { soltarBalao } from './balao';
 import { ControlesGata } from './controlesGata';
-import { CORES, FONTES, TELA } from './tema';
+import { CORES, TELA } from './tema';
 
 const PASSOS = ['gata-anda-1', 'gata-anda-2', 'gata-anda-3', 'gata-anda-2'];
 const PIXELS_POR_PASSO = 34;
@@ -86,7 +87,7 @@ export class PercursoGata {
     if (this.miandoMs > 0 || this.gata.estado !== 'solta') return;
     this.miandoMs = ajustes.gata.miadoMs;
     tocarSom(this.cena.game, 'miado');
-    this.dizer(textos.miau, this.gata.y - 150);
+    soltarBalao(this.mundo, this.gata.x, this.gata.y - 150, textos.miau);
   }
 
   private reagir(evento: EventoGata): void {
@@ -95,7 +96,7 @@ export class PercursoGata {
     if (evento.tipo === 'seguro') tocarSom(jogo, 'plim');
     if (evento.tipo === 'caiu') {
       tocarSom(jogo, 'ploft');
-      this.dizer(textos.ploft, this.fase.espuma - 130);
+      soltarBalao(this.mundo, this.gata.x, this.fase.espuma - 130, textos.ploft);
       this.respingar();
     }
     if (evento.tipo === 'voltou') tocarSom(jogo, 'bolha');
@@ -166,26 +167,5 @@ export class PercursoGata {
         onComplete: () => gota.destroy(),
       });
     }
-  }
-
-  private dizer(texto: string, y: number): void {
-    const balao = this.cena.add
-      .text(this.gata.x, y, texto, {
-        fontFamily: FONTES.forte,
-        fontSize: 52,
-        color: '#ffc93c',
-        stroke: CORES.textoEscuro,
-        strokeThickness: 12,
-      })
-      .setOrigin(0.5);
-    this.mundo.add(balao);
-    this.cena.tweens.add({
-      targets: balao,
-      y: y - 50,
-      alpha: { from: 1, to: 0 },
-      duration: 900,
-      ease: 'Quad.in',
-      onComplete: () => balao.destroy(),
-    });
   }
 }

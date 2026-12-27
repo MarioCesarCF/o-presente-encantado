@@ -1,0 +1,51 @@
+# fase-4-tres-animais — Gata, coruja ou peixinho
+
+**Estado:** `etapa 1 pronta, esperando o teste no Motorola` · 2026-12-27
+
+## Pedido
+
+Na aula de Transformação, a jogadora escolhe virar gata, coruja ou peixe-palhaço. O desafio da aula, a
+professora e a entrada no quarto da Violeta (Fase 6) mudam conforme a escolha. A gata fica como está.
+
+## Decisões
+
+| # | Pergunta | Decisão |
+|---|---|---|
+| Q1 | Diferença entre os três | Gata: precisão no pulo. Coruja: ritmo, avança sozinha. Peixinho: exploração, sem pressa |
+| Q2 | Ordem | Coruja, peixinho e só depois a aula com a escolha. O Mário joga e aprova cada etapa |
+| Q3 | Torre | Fica na Fase 6, com um caminho para cada animal |
+
+## Etapa 1 — voo da coruja e percurso de teste
+
+- Segurar em qualquer lugar da tela faz subir; soltar faz planar. No teclado: espaço, seta para cima ou W.
+- Paredes têm uma passagem. Bater solta penas, ela fica tonta e uma bolha a leva ao último poleiro.
+- Em cada poleiro ela pousa sozinha e espera o próximo toque. Assim, depois de bater, ninguém sai voando desprevenido.
+- Encostar no teto ou voar rente à espuma não é erro.
+- Anéis dourados mostram o caminho e tocam uma nota cada vez mais aguda. Perder um anel não custa nada.
+- Na terceira batida no mesmo trecho, a passagem em que ela bateu fica mais larga até o fim.
+- Botão de piar, só por diversão. Tecla M.
+
+Arquivos: `src/systems/voo.ts` (regras), `src/data/fase-coruja-aula.json` (percurso), `src/ui/percursoCoruja.ts`,
+`src/ui/controlesCoruja.ts`, `src/scenes/TesteCoruja.ts` (`#coruja`, só no modo de desenvolvimento).
+`src/ui/toques.ts` guarda o cuidado com dedos perdidos, que antes estava dentro dos controles da gata.
+
+**Parada obrigatória:** o Mário joga no Motorola e aprova antes da etapa 2.
+
+## Etapa 2 — nado do peixinho e percurso de teste
+
+Nada na direção do dedo, por um labirinto com correntezas e baiacus que incham e desincham. Encostar faz
+"glub!" e volta à última anêmona. Depois de 3 vezes no mesmo trecho, o baiacu dorme.
+
+## Etapa 3 — a aula com a escolha
+
+Escolha entre patinha, pena e bolha; professora meio gata, meio coruja ou meio peixe; falas de cada animal;
+salvamento na versão 6 com o animal escolhido (quem já passou da aula fica com a gata); `ROTEIRO.md` e `PLANO.md`.
+
+## Verificação
+
+- `npm test` · `npm run build`
+- Celular, na rede de casa: `npm run dev` e abrir o endereço "Network" com `#coruja` no fim.
+  1. Terminar sem pressa e anotar o tempo: entre 1 e 2 minutos.
+  2. Bater 3 vezes na mesma parede: a passagem abre mais.
+  3. Abrir a bolsinha segurando o dedo e fechar: a coruja não sobe sozinha.
+  4. Conferir `#gata`: andar e pular com dois dedos continua igual.
