@@ -7,7 +7,7 @@ import { nomeValido } from './nome';
 
 const CHAVE_PROGRESSO = 'presente-encantado:progresso';
 const CHAVE_SOM = 'presente-encantado:som';
-const VERSAO = 7;
+const VERSAO = 8;
 
 /** Cenas em que o jogo pode ser retomado. */
 export const CENAS_SALVAS = [
@@ -22,7 +22,8 @@ export const CENAS_SALVAS = [
   'aula-transformacao',
   'salao',
   'caminho-parede',
-  'fim-capitulo-3',
+  'torre',
+  'quarto-secreto',
 ] as const;
 export type CenaSalva = (typeof CENAS_SALVAS)[number];
 
@@ -155,7 +156,11 @@ function converter(dado: Record<string, unknown>): Record<string, unknown> {
   }
   // A Fase 4 parava depois da aula de transformação: a história segue para o almoço com os fantasmas.
   if (dado.versao === 6) {
-    return { ...dado, versao: 7, ...(dado.cena === 'fim-capitulo-2' && { cena: 'salao', fala: 0 }) };
+    return converter({ ...dado, versao: 7, ...(dado.cena === 'fim-capitulo-2' && { cena: 'salao', fala: 0 }) });
+  }
+  // A Fase 5 parava na frente da parede: a história segue para a subida da torre.
+  if (dado.versao === 7) {
+    return { ...dado, versao: 8, ...(dado.cena === 'fim-capitulo-3' && { cena: 'torre', fala: 0 }) };
   }
   return dado;
 }

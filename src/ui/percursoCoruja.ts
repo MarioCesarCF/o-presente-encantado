@@ -17,11 +17,13 @@ const ANEL = [66, 142] as const;
 const ALTURA_DESENHO = 400;
 /** Lugar da tela em que a câmera deixa a coruja: mais à esquerda, para dar tempo de ver o que vem. */
 const FOCO_X = 360;
-const ESPUMA_Y = 625;
+const CHAO_Y = 625;
 
 interface Opcoes {
   /** Poleiro em que ela começa. */
   poleiro?: number;
+  /** O que há lá embaixo: a espuma da sala ou as nuvens do céu. */
+  chao?: 'espuma' | 'nuvens';
   aoAcontecer?: (evento: EventoCoruja) => void;
 }
 
@@ -31,7 +33,7 @@ export class PercursoCoruja {
   readonly controles: ControlesCoruja;
   readonly imagem: Phaser.GameObjects.Image;
   private readonly mundo: Phaser.GameObjects.Container;
-  private readonly espuma: Phaser.GameObjects.TileSprite;
+  private readonly chao: Phaser.GameObjects.TileSprite;
   private readonly bolha: Phaser.GameObjects.Image;
   private readonly aneis: Phaser.GameObjects.Image[][];
   private readonly paredes: { topo?: Phaser.GameObjects.Image; base?: Phaser.GameObjects.Image }[];
@@ -63,7 +65,7 @@ export class PercursoCoruja {
     this.bolha = cena.add.image(0, 0, 'bolha').setDisplaySize(200, 200).setVisible(false);
     // A coruja passa entre as duas metades do anel.
     this.mundo.add([...tras, this.imagem, ...frente, this.bolha]);
-    this.espuma = cena.add.tileSprite(0, ESPUMA_Y, TELA.largura, 160, 'espuma').setOrigin(0);
+    this.chao = cena.add.tileSprite(0, CHAO_Y, TELA.largura, 160, opcoes.chao ?? 'espuma').setOrigin(0);
     this.controles = new ControlesCoruja(cena, { aoPiar: () => this.piar() });
     this.cameraX = this.alvoDaCamera();
     this.posicionar();
@@ -122,7 +124,7 @@ export class PercursoCoruja {
     const { coruja, imagem } = this;
     const { x, y } = coruja.desenhada;
     this.mundo.setX(-this.cameraX);
-    this.espuma.tilePositionX = this.cameraX;
+    this.chao.tilePositionX = this.cameraX;
     const caida = coruja.estado === 'tonta' || coruja.estado === 'bolha';
     const [largura, altura] = caida ? TAMANHO_TONTA : TAMANHO;
     imagem.setTexture(this.pose()).setDisplaySize(largura, altura).setPosition(x, y);

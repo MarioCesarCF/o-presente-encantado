@@ -5,8 +5,9 @@ import { juntar } from '../systems/aventura';
 import { buscarFalas, heroinaDePe } from '../systems/falas';
 import { salvamento } from '../systems/salvamento';
 import { BarraAventura } from '../ui/BarraAventura';
+import { criarBicho, criarBolha } from '../ui/bichoParado';
 import { Conversa } from '../ui/Conversa';
-import { DESAFIOS, type Instrucao, type Percurso } from '../ui/desafios';
+import { type Desafio, DESAFIOS_AULA, type Instrucao, type Percurso } from '../ui/desafios';
 import { escolherBicho } from '../ui/escolhaBicho';
 import { criarMao } from '../ui/mao';
 import { NavegacaoTeclado } from '../ui/teclado';
@@ -22,12 +23,6 @@ const CHAO = 458;
 const LUGAR_HEROINA = 420;
 const LUGAR_MIAU = 760;
 
-/** A heroína já transformada, parada na sala. O peixinho fica no ar, dentro de uma bolha de água. */
-const BICHOS: Record<Animal, { imagem: string; largura: number; altura: number; base: number; subir: number }> = {
-  gata: { imagem: 'gata-parada', largura: 165, altura: 123, base: 0.985, subir: 0 },
-  coruja: { imagem: 'coruja-parada', largura: 165, altura: 150, base: 0.93, subir: 0 },
-  peixe: { imagem: 'peixe-nada-1', largura: 150, altura: 116, base: 1, subir: 70 },
-};
 const PROFESSORAS: Record<Animal, string> = { gata: 'miau', coruja: 'miau-coruja', peixe: 'miau-peixe' };
 
 /**
@@ -37,7 +32,7 @@ const PROFESSORAS: Record<Animal, string> = { gata: 'miau', coruja: 'miau-coruja
 export class AulaTransformacao extends Phaser.Scene {
   private percurso: Percurso | null = null;
   private fundo!: Phaser.GameObjects.TileSprite;
-  private paralaxe = 0;
+  private moverFundo: Desafio['moverFundo'] = () => ({ x: 0, y: 0 });
   private palco!: Phaser.GameObjects.Container;
   private heroina!: Phaser.GameObjects.Image;
   private conversa!: Conversa;
@@ -53,7 +48,7 @@ export class AulaTransformacao extends Phaser.Scene {
 
   create(): void {
     const { cena, fala, animal } = salvamento.lerPartida();
-    const ultima = animal ? DESAFIOS[animal].pontos + 1 : 0;
+    const ultima = animal ? DESAFIOS_AULA[animal].pontos + 1 : 0;
     const parte = cena === CENAS.aulaTransformacao && fala <= ultima ? fala : 0;
     this.percurso = null;
     this.mao = null;
@@ -88,7 +83,8 @@ export class AulaTransformacao extends Phaser.Scene {
   override update(_agora: number, ms: number): void {
     if (!this.percurso) return;
     this.percurso.atualizar(ms);
-    this.fundo.tilePositionX = this.percurso.deslocado.x * this.paralaxe;
+    const { x, y } = this.moverFundo(this.percurso.deslocado);
+    this.fundo.setTilePosition(x, y);
     this.ensinar();
   }
 
@@ -116,22 +112,6 @@ export class AulaTransformacao extends Phaser.Scene {
     return miau;
   }
 
-  private bicho(animal: Animal): Phaser.GameObjects.Image {
-    const { imagem, largura, altura, base, subir } = BICHOS[animal];
-    const bicho = this.add.image(LUGAR_HEROINA, CHAO - subir, imagem).setOrigin(0.5, base).setDisplaySize(largura, altura);
-    this.palco.add(bicho);
-    return bicho;
-  }
-
-  /** Bolha de água em volta do peixinho, que está fora do mar. Os outros bichos não precisam. */
-  private bolhaDe(animal: Animal, bicho: Phaser.GameObjects.Image): Phaser.GameObjects.Image | null {
-    if (animal !== 'peixe') return null;
-    const bolha = this.add.image(bicho.x, bicho.y - bicho.displayHeight / 2, 'bolha').setDisplaySize(210, 210);
-    this.palco.add(bolha);
-    this.tweens.add({ targets: [bicho, bolha], y: '-=14', duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    return bolha;
-  }
-
   private chegar(): void {
     salvamento.gravarProgresso({ cena: CENAS.aulaTransformacao, fala: 0, animal: null });
     const miau = this.professora('miau');
@@ -142,14 +122,14 @@ export class AulaTransformacao extends Phaser.Scene {
 
   /** Primeiro ela, depois a professora, que já é meio gata e acompanha os outros bichos. */
   private virar(animal: Animal, miau: Phaser.GameObjects.Image): void {
-    const bicho = this.bicho(animal).setVisible(false);
+    const bicho = criarBicho(this.palco, animal, LUGAR_HEROINA, CHAO).setVisible(false);
     const desafio = () =>
       this.dizer([`${animal}-desafio-01`], () => {
         salvamento.gravarProgresso({ animal, fala: 1 });
         irPara(this, CENAS.aulaTransformacao);
       });
     transformar(this, this.heroina, bicho, () => {
-      this.bolhaDe(animal, bicho);
+      criarBolha(animal, bicho);
       this.dizer([`${animal}-virou-01`], () => {
         if (animal === 'gata') desafio();
         else transformar(this, miau, this.professora(PROFESSORAS[animal]).setVisible(false), desafio);
@@ -158,8 +138,8 @@ export class AulaTransformacao extends Phaser.Scene {
   }
 
   private despedir(animal: Animal): void {
-    const bicho = this.bicho(animal);
-    const bolha = this.bolhaDe(animal, bicho);
+    const bicho = criarBicho(this.palco, animal, LUGAR_HEROINA, CHAO);
+    const bolha = criarBolha(animal, bicho);
     const miau = this.professora(PROFESSORAS[animal]);
     this.heroina.setVisible(false);
     this.dizer([`${animal}-chegou-01`], () => {
@@ -181,12 +161,12 @@ export class AulaTransformacao extends Phaser.Scene {
   // --- O desafio do bicho escolhido ---
 
   private montarDesafio(animal: Animal, parte: number): void {
-    const { fundo, paralaxe, pontos, montar } = DESAFIOS[animal];
+    const { fundo, moverFundo } = DESAFIOS_AULA[animal];
     this.fundo.setTexture(fundo);
-    this.paralaxe = paralaxe;
-    const { percurso, instrucoes } = montar(this, parte - 1, {
+    this.moverFundo = moverFundo;
+    const { percurso, instrucoes, fim } = DESAFIOS_AULA[animal].montar(this, parte - 1, {
       aoSalvar: (ponto) => this.gravar(ponto + 1),
-      aoChegar: () => this.terminar(pontos + 1),
+      aoChegar: () => this.terminar(fim + 1),
     });
     this.percurso = percurso;
     // Quem volta no meio do caminho já sabe se mover.

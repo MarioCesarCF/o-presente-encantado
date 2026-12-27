@@ -1,0 +1,21 @@
+{
+  "mundo": { "largura": 4710, "altura": 720 },
+  "espuma": 610,
+  "plataformas": [
+    { "desenho": "tabua", "x": 0, "y": 500, "largura": 460, "seguro": true },
+    { "desenho": "livros", "x": 560, "y": 470, "largura": 150 },
+    { "desenho": "carretel", "x": 815, "y": 430, "largura": 130 },
+    { "desenho": "queijo", "x": 1060, "y": 470, "largura": 200 },
+    { "desenho": "botoes", "x": 1370, "y": 420, "largura": 130 },
+    { "desenho": "carretel", "x": 1610, "y": 360, "largura": 130 },
+    { "desenho": "caixinha", "x": 1850, "y": 430, "largura": 240 },
+    { "desenho": "dedal", "x": 2200, "y": 480, "largura": 130 },
+    { "desenho": "almofada", "x": 2440, "y": 500, "largura": 320, "seguro": true },
+    { "desenho": "botoes", "x": 2870, "y": 450, "largura": 130 },
+    { "desenho": "carretel", "x": 3110, "y": 390, "largura": 130 },
+    { "desenho": "queijo", "x": 3350, "y": 350, "largura": 200 },
+    { "desenho": "dedal", "x": 3670, "y": 420, "largura": 130 },
+    { "desenho": "botoes", "x": 3910, "y": 470, "largura": 130 },
+    { "desenho": "tabua", "x": 4150, "y": 490, "largura": 560, "chegada": true }
+  ]
+}

@@ -19,6 +19,7 @@ import { Salao } from './scenes/Salao';
 import { Sala } from './scenes/Sala';
 import { SalaPintada } from './scenes/SalaPintada';
 import { Titulo } from './scenes/Titulo';
+import { Torre } from './scenes/Torre';
 import { TreinoLivre } from './scenes/TreinoLivre';
 import { UmAnoDepois } from './scenes/UmAnoDepois';
 import { TELA } from './ui/tema';
@@ -52,6 +53,7 @@ const jogo = new Phaser.Game({
     AulaTransformacao,
     Salao,
     CaminhoParede,
+    Torre,
     ContinuaEmBreve,
     // Os painéis abrem por cima das outras cenas, por isso vêm por último.
     Bolsinha,

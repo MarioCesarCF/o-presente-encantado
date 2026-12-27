@@ -11,14 +11,14 @@ import { CENAS } from './cenas';
 
 const MEIO = TELA.largura / 2;
 
-/** Fim do que já existe do jogo. A Fase 6 continua daqui, na subida até o quarto secreto. */
+/** Fim do que já existe do jogo. Ocupa o lugar do quarto secreto até a etapa B da Fase 6. */
 export class ContinuaEmBreve extends Phaser.Scene {
   constructor() {
-    super(CENAS.fimCapitulo3);
+    super(CENAS.quartoSecreto);
   }
 
   create(): void {
-    salvamento.gravarProgresso({ cena: CENAS.fimCapitulo3, fala: 0, objetivo: 'passar-parede' });
+    salvamento.gravarProgresso({ cena: CENAS.quartoSecreto, fala: 0 });
     this.add.image(MEIO, TELA.altura / 2, 'fundo-escola');
     this.add.rectangle(MEIO, TELA.altura / 2, TELA.largura, TELA.altura, CORES.roxoEscuro, 0.72);
     soltarPetalas(this);

@@ -5,7 +5,7 @@ import { tocarNotaDaEscala, tocarSom } from '../systems/audio';
 import { type EventoPeixe, type FasePeixe, Peixe } from '../systems/nado';
 import { soltarBalao } from './balao';
 import { ControlesPeixe } from './controlesPeixe';
-import { desenharPedras } from './pedras';
+import { type CoresPedra, desenharPedras } from './pedras';
 import { CORES, TELA } from './tema';
 
 const A = ajustes.peixe;
@@ -20,6 +20,8 @@ const ENTRE_BOLHAS_MS = 260;
 interface Opcoes {
   /** Anêmona em que ele começa. */
   anemona?: number;
+  /** Cores das pedras, quando o labirinto não é o da aula. */
+  pedras?: CoresPedra;
   aoAcontecer?: (evento: EventoPeixe) => void;
 }
 
@@ -52,7 +54,7 @@ export class PercursoPeixe {
     this.mundo = cena.add.container();
     this.desenharCorrentezas();
     this.enfeitar();
-    this.mundo.add(desenharPedras(cena, fase));
+    this.mundo.add(desenharPedras(cena, fase, opcoes.pedras));
     this.anemonas = fase.anemonas.map(({ x, y }, i) => {
       const chao = y + fase.celula / 2 + 4;
       const imagem = cena.add.image(x, chao, 'anemona').setOrigin(0.5, 1).setDisplaySize(150, 140);

@@ -13,5 +13,6 @@
   "capitao": { "nome": "Capitão Ventania", "retrato": "retrato-capitao" },
   "pirueta": { "nome": "Madame Pirueta", "retrato": "retrato-pirueta" },
   "maestro": { "nome": "Maestro Sustenido", "retrato": "retrato-maestro" },
-  "ze": { "nome": "Zé Soneca", "retrato": "retrato-ze" }
+  "ze": { "nome": "Zé Soneca", "retrato": "retrato-ze" },
+  "ratinho": { "nome": "Ratinho", "retrato": "retrato-ratinho" }
 }

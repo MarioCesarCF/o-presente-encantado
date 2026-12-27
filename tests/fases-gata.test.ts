@@ -74,13 +74,31 @@ describe.each(fases)('%s', (_arquivo, dados) => {
   });
 
   it('o piloto automático chega ao fim sem cair', () => {
-    const { ms, quedas, trechosMs } = pilotar(fase);
+    const { quedas, trechosMs } = pilotar(fase);
     expect(quedas).toBe(0);
-    // Sem parar nem errar. Uma criança leva mais ou menos o dobro.
-    expect(ms).toBeGreaterThan(30_000);
-    expect(ms).toBeLessThan(60_000);
     // Cair nunca faz repetir um trecho longo.
     expect(trechosMs).toHaveLength(fase.plataformas.filter((p) => p.seguro).length);
     for (const trecho of trechosMs) expect(trecho).toBeLessThan(15_000);
   });
+});
+
+/** A torre tem três corredores, jogados um depois do outro. */
+const percursos = Object.entries(
+  Object.groupBy(fases, ([arquivo]) => arquivo.replace(/^.*fase-gata-([a-z]+).*$/, '$1')),
+).map(([nome, partes]) => [nome, partes!.map(([, dados]) => lerFaseGata(dados))] as const);
+
+it.each(percursos)('o percurso "%s" inteiro tem o tamanho certo', (_nome, partes) => {
+  const ms = partes.reduce((soma, fase) => soma + pilotar(fase).ms, 0);
+  // Sem parar nem errar. Uma criança leva mais ou menos o dobro.
+  expect(ms).toBeGreaterThan(30_000);
+  expect(ms).toBeLessThan(60_000);
+});
+
+it('a torre pede pulos um pouco mais certeiros que a aula', () => {
+  const [aula, torre] = ['aula', 'torre'].map((nome) => {
+    const partes = percursos.find(([n]) => n === nome)![1];
+    const usos = partes.flatMap(({ plataformas: p }) => p.slice(1).map((b, i) => vao(p[i]!, b) / alcance(p[i]!, b)));
+    return usos.reduce((a, b) => a + b, 0) / usos.length;
+  });
+  expect(torre).toBeGreaterThan(aula!);
 });

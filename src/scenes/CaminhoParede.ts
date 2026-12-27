@@ -23,14 +23,14 @@ const X_HEROINA = 330;
 /** Dona Filó vai sempre um pouco na frente. */
 const DISTANCIA_FILO = 230;
 /** O cenário sobe para os pés ficarem acima da caixa de fala. */
-const SUBIR = 150;
+export const SUBIR = 150;
 /** Onde a caminhada para. Na primeira parada, a Dona Filó está bem na frente de uma porta do corredor. */
 const PORTA_ERRADA = 1555;
 const PAREDE = 2950;
 /** Onde a caminhada recomeça em cada parte guardada: o começo, depois da porta errada e a parede. */
 const INICIOS = [X_HEROINA, PORTA_ERRADA, PAREDE] as const;
 /** Lugar de cada passagem no desenho da parede. */
-const PASSAGENS: Record<Animal, { x: number; y: number; raio: number }> = {
+export const PASSAGENS: Record<Animal, { x: number; y: number; raio: number }> = {
   gata: { x: 930, y: 494, raio: 62 },
   coruja: { x: 790, y: 262, raio: 92 },
   peixe: { x: 1130, y: 400, raio: 100 },
@@ -217,6 +217,6 @@ export class CaminhoParede extends Phaser.Scene {
     tocarSom(this.game, 'luz');
     salvamento.gravarProgresso({ pistas: juntar(salvamento.lerPartida().pistas, 'aluna-escondida') });
     this.barra.anunciar('passar-parede');
-    this.dizer([`parede-${animal}`], () => irPara(this, CENAS.fimCapitulo3));
+    this.dizer([`parede-${animal}`], () => irPara(this, CENAS.torre));
   }
 }

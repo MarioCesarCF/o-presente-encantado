@@ -4,12 +4,22 @@ import type { FasePeixe } from '../systems/nado';
 /** Colunas por pedaço: uma imagem só, do mapa inteiro, passaria do limite de alguns celulares. */
 const COLUNAS = 10;
 const CANTO = 34;
-const COR = '#8f7bb5';
-const LUZ = '#a591c9';
+
+export interface CoresPedra {
+  cor: string;
+  luz: string;
+}
+const PEDRA: CoresPedra = { cor: '#8f7bb5', luz: '#a591c9' };
+/** O cano por onde o peixinho sobe a torre. */
+export const COBRE: CoresPedra = { cor: '#d08a5c', luz: '#e8ae80' };
 const CONTORNO = '#4a2f3a';
 
 /** Desenha as pedras do labirinto, com um contorno só em volta das que se encostam. */
-export function desenharPedras(cena: Phaser.Scene, { celula, mapa, altura }: FasePeixe): Phaser.GameObjects.Image[] {
+export function desenharPedras(
+  cena: Phaser.Scene,
+  { celula, mapa, altura }: FasePeixe,
+  { cor, luz }: CoresPedra = PEDRA,
+): Phaser.GameObjects.Image[] {
   const colunas = mapa[0]!.length;
   const pedra = (c: number, l: number) => (mapa[l]?.[c] ?? '#') === '#';
   const imagens: Phaser.GameObjects.Image[] = [];
@@ -34,12 +44,12 @@ export function desenharPedras(cena: Phaser.Scene, { celula, mapa, altura }: Fas
     ctx.lineWidth = 12;
     ctx.strokeStyle = CONTORNO;
     ctx.stroke(forma);
-    ctx.fillStyle = COR;
+    ctx.fillStyle = cor;
     ctx.fill(forma);
     // O traço de dentro cobre as emendas entre os quadrados.
     ctx.save();
     ctx.clip(forma);
-    ctx.fillStyle = LUZ;
+    ctx.fillStyle = luz;
     for (let l = 0; l < mapa.length; l++) {
       for (let c = inicio - 1; c <= inicio + COLUNAS; c++) {
         if (!pedra(c, l)) continue;

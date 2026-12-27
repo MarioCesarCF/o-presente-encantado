@@ -41,7 +41,7 @@ describe('progresso', () => {
   it('grava a versão do formato', () => {
     const { dados, salvamento } = memoria();
     salvamento.comecar('Zoé');
-    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 7 });
+    expect(JSON.parse(dados.get(CHAVE)!)).toMatchObject({ versao: 8 });
   });
 
   it('converte o jogo guardado na Fase 1 sem perder nada', () => {
@@ -64,6 +64,14 @@ describe('progresso', () => {
       memoria({ [CHAVE]: JSON.stringify({ versao: 4, ...antigo, cena, fala }) }).salvamento.lerProgresso();
     expect(ler('fim-aula')).toEqual({ ...antigo, animal: null, cena: 'aula-transformacao' });
     expect(ler('aula-feiticos', 2)).toEqual({ ...antigo, animal: null, cena: 'aula-feiticos', fala: 2 });
+  });
+
+  it('leva quem parou na frente da parede para a torre, com o mesmo bicho', () => {
+    const antigo = { nome: 'Zoé', prologoVisto: true, itens: ['bilhete', 'leque'], pistas: ['aluna-escondida'], objetivo: 'passar-parede', animal: 'coruja' };
+    const ler = (cena: string, fala: number) =>
+      memoria({ [CHAVE]: JSON.stringify({ versao: 7, ...antigo, cena, fala }) }).salvamento.lerProgresso();
+    expect(ler('fim-capitulo-3', 0)).toEqual({ ...antigo, cena: 'torre', fala: 0 });
+    expect(ler('caminho-parede', 2)).toEqual({ ...antigo, cena: 'caminho-parede', fala: 2 });
   });
 
   it('quem já tinha virado gata continua gata, e quem não tinha pode escolher', () => {
@@ -110,7 +118,7 @@ describe('progresso', () => {
     expect(salvamento.lerProgresso()).toBeNull();
   });
 
-  const certo = { versao: 7, nome: 'Zoé', cena: 'corrida', fala: 0, prologoVisto: false, ...VAZIO };
+  const certo = { versao: 8, nome: 'Zoé', cena: 'corrida', fala: 0, prologoVisto: false, ...VAZIO };
   const com = (mudanca: object) => JSON.stringify({ ...certo, ...mudanca });
 
   it('aceita o modelo usado nos casos inválidos', () => {
@@ -127,6 +135,7 @@ describe('progresso', () => {
     ['cena que não existe', com({ cena: 'lua' })],
     ['cena antiga em versão nova', com({ cena: 'fim-aula' })],
     ['fim do capítulo 2 em versão nova', com({ cena: 'fim-capitulo-2' })],
+    ['fim do capítulo 3 em versão nova', com({ cena: 'fim-capitulo-3' })],
     ['fala negativa', com({ fala: -1 })],
     ['fala quebrada', com({ fala: 1.5 })],
     ['fala em texto', com({ fala: '1' })],

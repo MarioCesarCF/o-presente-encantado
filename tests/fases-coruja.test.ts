@@ -14,6 +14,10 @@ function meioDaPassagem({ topo, base }: Parede): number {
   return topo ? topo.y + 130 : base!.y - 130;
 }
 
+function altura({ topo, base }: Pick<Parede, 'topo' | 'base'>): number {
+  return Math.min(base?.y ?? Infinity, A.chao + A.raio) - Math.max(topo?.y ?? 0, A.teto - A.raio);
+}
+
 /** Segue de anel em anel, decidindo só de tempos em tempos, como quem demora a reagir. */
 function pilotar(fase: FaseCoruja, reacaoMs: number) {
   const coruja = new Coruja(fase);
@@ -58,9 +62,8 @@ describe.each(fases)('%s', (_arquivo, dados) => {
   });
 
   it('toda passagem tem bastante folga', () => {
-    fase.paredes.forEach(({ topo, base }, i) => {
-      const altura = Math.min(base?.y ?? Infinity, A.chao + A.raio) - Math.max(topo?.y ?? 0, A.teto - A.raio);
-      expect(altura, `parede ${i}`).toBeGreaterThanOrEqual(A.raio * 2 + 180);
+    fase.paredes.forEach((parede, i) => {
+      expect(altura(parede), `parede ${i}`).toBeGreaterThanOrEqual(A.raio * 2 + 180);
     });
   });
 
@@ -79,4 +82,12 @@ describe.each(fases)('%s', (_arquivo, dados) => {
   it.each([100, 200, 300])('quem demora %i ms para reagir também passa', (reacaoMs) => {
     expect(pilotar(fase, reacaoMs).batidas).toBe(0);
   });
+});
+
+it('a torre tem passagens um pouco menores que as da aula', () => {
+  const [aula, torre] = ['aula', 'torre'].map((nome) => {
+    const { paredes } = fases.find(([arquivo]) => arquivo.includes(nome))![1];
+    return paredes.reduce((soma, parede) => soma + altura(parede), 0) / paredes.length;
+  });
+  expect(torre).toBeLessThan(aula!);
 });

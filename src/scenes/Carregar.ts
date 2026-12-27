@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { ehAnimal } from '../systems/animais';
 import { aplicarSomSalvo } from '../systems/audio';
 import { EXPRESSOES, heroinaDePe } from '../systems/falas';
 import { FANTASMAS } from '../systems/fantasmas';
@@ -120,6 +121,25 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   'pista-bolinhas': [200, 140],
   'bolha-firme': [200, 110],
   espuma: [320, 160],
+  'parede-dentro': [TELA.largura, TELA.altura],
+  'movel-tabua': [560, 400],
+  'movel-carretel': [130, 400],
+  'movel-queijo': [200, 400],
+  'movel-caixinha': [240, 400],
+  'movel-botoes': [130, 400],
+  'movel-dedal': [130, 400],
+  buraquinho: [160, 180],
+  'buraquinho-luz': [160, 180],
+  cantinho: [TELA.largura, TELA.altura],
+  'fundo-torre': [TELA.largura, 1800],
+  'movel-torrinha': [200, 400],
+  'movel-chamine': [200, 400],
+  'teto-varanda': [200, 400],
+  'teto-ipe': [200, 400],
+  'torre-janela': [620, 720],
+  nuvens: [320, 160],
+  'fundo-cano': [TELA.largura, TELA.altura],
+  'saida-cano': [240, 240],
 };
 
 export class Carregar extends Phaser.Scene {
@@ -149,7 +169,7 @@ export class Carregar extends Phaser.Scene {
     this.load.svg('icone-bolsinha', 'imagens/bolsinha.svg', { width: 128, height: 128 });
     this.load.svg('icone-caderno', 'imagens/caderno-pistas.svg', { width: 128, height: 128 });
     const rostos = EXPRESSOES.map((e) => `heroina-${e}`);
-    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', ...BICHOS, ...FANTASMAS_SALAO]) {
+    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', ...BICHOS, 'ratinho', ...FANTASMAS_SALAO]) {
       this.load.svg(`retrato-${quem}`, `imagens/retrato-${quem}.svg`, { width: 340, height: 340 });
     }
     for (const icone of ICONES) {
@@ -190,6 +210,13 @@ export class Carregar extends Phaser.Scene {
     if (import.meta.env.DEV && location.hash === '#parede') {
       salvamento.gravarProgresso({ cena: CENAS.caminhoParede, fala: 0 });
       this.scene.start(CENAS.caminhoParede);
+      return;
+    }
+    // Por exemplo, `#torre-gata`, ou `#torre-gata-3` para começar no terceiro ponto seguro.
+    const torre = import.meta.env.DEV && /^#torre-([a-z]+)(?:-(\d))?$/.exec(location.hash);
+    if (torre && ehAnimal(torre[1])) {
+      salvamento.gravarProgresso({ cena: CENAS.torre, fala: Number(torre[2] ?? 0), animal: torre[1] });
+      this.scene.start(CENAS.torre);
       return;
     }
     this.scene.start(CENAS.titulo);

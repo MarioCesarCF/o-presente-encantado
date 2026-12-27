@@ -1,0 +1,15 @@
+[
+  { "id": "torre-01", "quem": "heroina", "expressao": "decidida", "texto": "Chegou a hora de virar bicho outra vez!" },
+
+  { "id": "torre-gata-01", "quem": "gata", "texto": "Agora, bem pequenininha... Lá vou eu pelo buraquinho!" },
+  { "id": "torre-coruja-01", "quem": "coruja", "texto": "Hu-huu! Vou voar por fora, até aquela janela lá no alto!" },
+  { "id": "torre-peixe-01", "quem": "peixe", "texto": "Blub! Esse cano sobe até o alto da torre. Lá vou eu!" },
+
+  { "id": "cantinho-01", "quem": "ratinho", "texto": "Iiik! Uma gata! Ah, uma gata de bolsinha? Então pode entrar!" },
+  { "id": "cantinho-02", "quem": "gata", "texto": "Hihihi! Eu sou a {heroina}. Que chá mais cheiroso!" },
+  { "id": "cantinho-03", "quem": "ratinho", "texto": "A menina lá de cima sempre divide as bolachas com a gente!" },
+
+  { "id": "torre-gata-chegou", "quem": "gata", "texto": "Consegui! Tem luz ali... É um quarto escondido!" },
+  { "id": "torre-coruja-chegou", "quem": "coruja", "texto": "Consegui! Atrás da cortina tem um quarto escondido!" },
+  { "id": "torre-peixe-chegou", "quem": "peixe", "texto": "Consegui! Lá fora tem um quarto escondido!" }
+]

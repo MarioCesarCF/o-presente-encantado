@@ -127,3 +127,9 @@ describe.each(fases)('%s', (_arquivo, dados) => {
     for (const trecho of trechosMs) expect(trecho).toBeLessThan(18_000);
   });
 });
+
+it('a torre sobe, e o desenho das pedras cabe no limite de imagem dos celulares', () => {
+  const { anemonas, altura } = lerFasePeixe(fases.find(([arquivo]) => arquivo.includes('torre'))![1]);
+  expect(anemonas.every(({ y }, i) => i === 0 || y < anemonas[i - 1]!.y)).toBe(true);
+  expect(altura).toBeLessThanOrEqual(4096);
+});
