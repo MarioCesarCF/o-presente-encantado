@@ -28,7 +28,9 @@
     "bolhaMs": 1100,
     "alturaBolha": 150,
     "miadoMs": 550,
-    "cameraMs": 160
+    "cameraMs": 160,
+    "passeioMs": 2600,
+    "transformacaoMs": 1500
   },
   "umAnoDepoisBotaoMs": 1800,
   "faixaObjetivoMs": 4500,

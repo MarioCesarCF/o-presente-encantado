@@ -370,7 +370,7 @@ export class AulaFeiticos extends Phaser.Scene {
       icone: 'icone-jogar',
       texto: textos.continuar,
       cor: CORES.lilas,
-      aoTocar: () => irPara(this, CENAS.fimAula),
+      aoTocar: () => irPara(this, CENAS.aulaTransformacao),
     });
     this.navegacao.usar([brincar, seguir, ...this.barra.botoes]);
   }

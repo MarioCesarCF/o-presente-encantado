@@ -21,13 +21,17 @@ interface Opcoes {
 /** Desenha uma fase da gata a partir dos dados e liga os controles. Serve para qualquer `fase-gata-*.json`. */
 export class PercursoGata {
   readonly gata: Gata;
-  private readonly controles: ControlesGata;
+  readonly controles: ControlesGata;
   private readonly mundo: Phaser.GameObjects.Container;
   private readonly espuma: Phaser.GameObjects.TileSprite;
-  private readonly imagem: Phaser.GameObjects.Image;
+  readonly imagem: Phaser.GameObjects.Image;
   private readonly bolha: Phaser.GameObjects.Image;
   private readonly camera = { x: 0, y: 0 };
   private miandoMs = 0;
+  /** Ponto do mundo que a câmera mostra no lugar da gata. */
+  foco: { x: number } | null = null;
+  /** Com os controles desligados, a gata anda sozinha para a direita até aqui. */
+  destino = 0;
 
   constructor(
     private readonly cena: Phaser.Scene,
@@ -43,8 +47,7 @@ export class PercursoGata {
     // Na frente dos móveis e da gata, para os dois afundarem nela.
     this.espuma = cena.add.tileSprite(0, 0, TELA.largura, 160, 'espuma').setOrigin(0);
     this.controles = new ControlesGata(cena, { aoPular: () => this.gata.pular(), aoMiar: () => this.miar() });
-    Object.assign(this.camera, this.alvoDaCamera());
-    this.posicionar();
+    this.enquadrar();
   }
 
   /** Quanto o cenário já andou, para a cena mover o fundo. */
@@ -52,11 +55,26 @@ export class PercursoGata {
     return this.camera;
   }
 
+  /** Põe algo no cenário, atrás da gata e na frente dos móveis. */
+  acrescentar(...objetos: Phaser.GameObjects.Image[]): void {
+    this.mundo.addAt(objetos, this.mundo.getIndex(this.imagem));
+  }
+
+  /** Leva a câmera na hora, sem deslizar. */
+  enquadrar(): void {
+    Object.assign(this.camera, this.alvoDaCamera());
+    this.posicionar();
+  }
+
   atualizar(ms: number): void {
-    this.gata.direcao = this.controles.direcao;
+    this.gata.direcao = this.controles.ligados ? this.controles.direcao : this.gata.x < this.destino ? 1 : 0;
     for (const evento of this.gata.atualizar(ms)) this.reagir(evento);
     this.controles.atualizar();
     this.miandoMs = Math.max(0, this.miandoMs - ms);
+    if (this.foco) {
+      this.enquadrar(); // quem move o foco já desliza
+      return;
+    }
     const alvo = this.alvoDaCamera();
     const parte = 1 - Math.exp(-ms / ajustes.gata.cameraMs);
     this.camera.x += (alvo.x - this.camera.x) * parte;
@@ -109,7 +127,7 @@ export class PercursoGata {
   private alvoDaCamera(): { x: number; y: number } {
     const { largura, altura } = this.fase.mundo;
     return {
-      x: Phaser.Math.Clamp(this.gata.x - FOCO.x, 0, Math.max(0, largura - TELA.largura)),
+      x: Phaser.Math.Clamp((this.foco ?? this.gata).x - FOCO.x, 0, Math.max(0, largura - TELA.largura)),
       y: Phaser.Math.Clamp(this.gata.y - FOCO.y, 0, Math.max(0, altura - TELA.altura)),
     };
   }

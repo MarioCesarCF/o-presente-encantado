@@ -2,5 +2,7 @@
   "heroina": { "nome": "{heroina}", "retrato": "retrato-heroina" },
   "bartolomeu": { "nome": "Seu Bartolomeu", "retrato": "retrato-bartolomeu" },
   "rabugildo": { "nome": "Professor Rabugildo", "retrato": "retrato-rabugildo" },
-  "diretor": { "nome": "Diretor Jequitibá", "retrato": "retrato-diretor" }
+  "diretor": { "nome": "Diretor Jequitibá", "retrato": "retrato-diretor" },
+  "miau": { "nome": "Professora Miau", "retrato": "retrato-miau" },
+  "gata": { "nome": "{heroina}", "retrato": "retrato-gata" }
 }

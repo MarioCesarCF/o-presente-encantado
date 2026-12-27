@@ -1,0 +1,11 @@
+[
+  { "id": "gata-chegada-01", "quem": "miau", "texto": "Bem-vinda à aula de Transformação! Hoje você vai virar... miau!" },
+  { "id": "gata-chegada-02", "quem": "heroina", "expressao": "surpresa", "texto": "Virar miau? Professora, a senhora está com rabo!" },
+  { "id": "gata-chegada-03", "quem": "miau", "texto": "Meu caldeirão transbordou! Só uma gata chega até mim sem se molhar." },
+  { "id": "gata-patinha-01", "quem": "miau", "expressao": "decidida", "texto": "Pense em um novelo de lã e toque na patinha!" },
+  { "id": "gata-virou-01", "quem": "gata", "texto": "Eu tenho bigodes! E a minha bolsinha encolheu comigo!" },
+  { "id": "gata-chegou-01", "quem": "miau", "texto": "Purr-feito! Nem eu pulava assim na minha primeira aula!" },
+  { "id": "gata-volta-01", "quem": "heroina", "texto": "Professora, quem conhece magia muito, muito antiga?" },
+  { "id": "gata-pista-01", "quem": "miau", "expressao": "surpresa", "texto": "Quem viveu naquela época, ora! Pergunte aos fantasmas." },
+  { "id": "gata-fim-01", "quem": "heroina", "expressao": "decidida", "texto": "Fantasmas? Oba! Eu adoro cosquinha!" }
+]

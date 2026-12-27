@@ -67,6 +67,11 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   'movel-almofada': [320, 400],
   'movel-tapete': [560, 400],
   bolha: [200, 200],
+  'sala-transformacao': [TELA.largura, TELA.altura],
+  miau: [208, 346],
+  patinha: [200, 200],
+  caldeirao: [200, 200],
+  'pista-fantasmas': [200, 140],
   'bolha-firme': [200, 110],
   espuma: [320, 160],
 };
@@ -97,7 +102,7 @@ export class Carregar extends Phaser.Scene {
     this.load.svg('icone-bolsinha', 'imagens/bolsinha.svg', { width: 128, height: 128 });
     this.load.svg('icone-caderno', 'imagens/caderno-pistas.svg', { width: 128, height: 128 });
     const rostos = EXPRESSOES.map((e) => `heroina-${e}`);
-    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor']) {
+    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', 'miau', 'gata']) {
       this.load.svg(`retrato-${quem}`, `imagens/retrato-${quem}.svg`, { width: 340, height: 340 });
     }
     for (const icone of ICONES) {

@@ -6,7 +6,7 @@ import { nomeValido } from './nome';
 
 const CHAVE_PROGRESSO = 'presente-encantado:progresso';
 const CHAVE_SOM = 'presente-encantado:som';
-const VERSAO = 4;
+const VERSAO = 5;
 
 /** Cenas em que o jogo pode ser retomado. */
 export const CENAS_SALVAS = [
@@ -18,7 +18,8 @@ export const CENAS_SALVAS = [
   'sala-pintada',
   'diretoria',
   'aula-feiticos',
-  'fim-aula',
+  'aula-transformacao',
+  'fim-capitulo-2',
 ] as const;
 export type CenaSalva = (typeof CENAS_SALVAS)[number];
 
@@ -26,7 +27,7 @@ export interface Progresso {
   /** Nome da heroína, escolhido pela jogadora. */
   nome: string;
   cena: CenaSalva;
-  /** Posição da fala atual dentro da cena ou, na aula de feitiços, a parte em que ela está. */
+  /** Posição da fala atual dentro da cena ou, nas aulas, a parte em que ela está. */
   fala: number;
   /** Libera a cena do fantasma para o diário da Violeta. */
   prologoVisto: boolean;
@@ -134,7 +135,11 @@ function converter(dado: Record<string, unknown>): Record<string, unknown> {
   if (dado.versao === 2) return converter({ ...dado, versao: 3, itens: [], pistas: [], objetivo: null });
   // A Fase 2 terminava em uma cena que não existe mais: a história segue para a aula.
   if (dado.versao === 3) {
-    return { ...dado, versao: 4, cena: dado.cena === 'fim-capitulo-1' ? 'aula-feiticos' : dado.cena };
+    return converter({ ...dado, versao: 4, cena: dado.cena === 'fim-capitulo-1' ? 'aula-feiticos' : dado.cena });
+  }
+  // A Fase 3 parava depois da aula de feitiços: a história segue para a aula de transformação.
+  if (dado.versao === 4) {
+    return { ...dado, versao: 5, ...(dado.cena === 'fim-aula' && { cena: 'aula-transformacao', fala: 0 }) };
   }
   return dado;
 }

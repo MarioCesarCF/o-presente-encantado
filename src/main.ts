@@ -3,6 +3,7 @@ import './estilo.css';
 import visoes from './data/visoes-fantasma.json';
 import { Apresentacao } from './scenes/Apresentacao';
 import { AulaFeiticos } from './scenes/AulaFeiticos';
+import { AulaTransformacao } from './scenes/AulaTransformacao';
 import { Bolsinha } from './scenes/Bolsinha';
 import { Caderno } from './scenes/Caderno';
 import { Carregar } from './scenes/Carregar';
@@ -45,6 +46,7 @@ const jogo = new Phaser.Game({
     SalaPintada,
     Diretoria,
     AulaFeiticos,
+    AulaTransformacao,
     ContinuaEmBreve,
     // Os painéis abrem por cima das outras cenas, por isso vêm por último.
     Bolsinha,

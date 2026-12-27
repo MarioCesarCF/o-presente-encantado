@@ -151,15 +151,15 @@ Anote as respostas em `docs/TESTES.md` e peça ao Claude Code para propor ajuste
 
 ## Fase 4: aula de transformação
 
-- [ ] Animação de menina para gata
-- [ ] Controles na tela: esquerda, direita e pular
-- [ ] Pulo tolerante, que funciona mesmo tocando um pouco antes ou depois da borda
-- [ ] Percurso curto sobre os móveis, com pontos seguros
-- [ ] Depois de 3 quedas no mesmo lugar, aparece uma plataforma extra
-- [ ] Botão de miar, só por diversão
-- [ ] Pista da professora Miau sobre os fantasmas
+- [x] Animação de menina para gata
+- [x] Controles na tela: esquerda, direita e pular
+- [x] Pulo tolerante, que funciona mesmo tocando um pouco antes ou depois da borda
+- [x] Percurso curto sobre os móveis, com pontos seguros
+- [x] Depois de 3 quedas no mesmo lugar, aparece uma plataforma extra
+- [x] Botão de miar, só por diversão
+- [x] Pista da professora Miau sobre os fantasmas
 
-> Etapa A (pulo, controles e percurso de teste em `#gata`) pronta, esperando o teste no Motorola.
+> Pulo aprovado pelo Mário. Falta jogar a aula inteira no Motorola, medir o tempo do percurso e conferir o modo avião.
 
 **Pronto quando:** o percurso termina em 1 a 2 minutos e cair nunca faz repetir um trecho longo.
 

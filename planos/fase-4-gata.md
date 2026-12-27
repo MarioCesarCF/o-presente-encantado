@@ -1,6 +1,6 @@
 # fase-4-gata — Aula de transformação
 
-**Estado:** `etapa A pronta, esperando o teste do Mário no Motorola` · 2026-12-27
+**Estado:** `etapa A aprovada pelo Mário; etapa B pronta, esperando o teste no Motorola` · 2026-12-27
 
 ## Pedido
 
@@ -72,19 +72,19 @@ Dado externo: teste com a jogadora · Nível: leve
 
 ### Etapa B — a aula
 
-13. [ ] `public/assets/imagens/` — sala de Transformação, professora Miau, retratos da professora e da gata, patinha; registrar em `Carregar.ts`
-14. [ ] `src/data/personagens.json` — `miau` e `gata` (nome `{heroina}`, retrato de gata)
-15. [ ] `src/data/falas-aula-transformacao.json` — falas da seção abaixo
-16. [ ] `src/data/aventura.json` — pista `fantasmas-antigos`; objetivos `atravessar-sala` e `falar-fantasmas`
-17. [ ] `src/data/textos.json` — "Toque na patinha!" e avisos da aula
-18. [ ] `src/ui/transformacao.ts` — brilho em arco-íris que troca menina por gata e gata por menina; reutilizável na Fase 6
-19. [ ] `src/systems/salvamento.ts` — versão 5 com `aula-transformacao` e `fim-capitulo-2` no lugar de `fim-aula`; `fala` guarda a parte da aula ou o ponto seguro; valor fora do percurso volta ao começo da aula
-20. [ ] `tests/salvamento.test.ts` — versões 2, 3 e 4 chegam à 5; quem estava em `fim-aula` vai para a aula nova com itens e pistas
-21. [ ] `src/scenes/AulaTransformacao.ts` — chegada, patinha, percurso, volta a ser menina, pista; mãozinha mostra andar e depois pular, no primeiro trecho
-22. [ ] `src/scenes/AulaFeiticos.ts` — "Continuar" segue para a aula nova
-23. [ ] `src/scenes/ContinuaEmBreve.ts` — passa a ser o fim do capítulo 2, com o objetivo `falar-fantasmas`
-24. [ ] `src/main.ts` e `src/scenes/cenas.ts` — registrar as cenas
-25. [ ] `docs/PLANO.md` — marcar o que foi feito e conferido
+13. [x] `public/assets/imagens/` — sala de Transformação, professora Miau, retratos da professora e da gata, patinha; registrar em `Carregar.ts`
+14. [x] `src/data/personagens.json` — `miau` e `gata` (nome `{heroina}`, retrato de gata)
+15. [x] `src/data/falas-aula-transformacao.json` — falas da seção abaixo
+16. [x] `src/data/aventura.json` — pista `fantasmas-antigos`; objetivos `atravessar-sala` e `falar-fantasmas`
+17. [x] `src/data/textos.json` — "Toque na patinha!" e avisos da aula
+18. [x] `src/ui/transformacao.ts` — brilho em arco-íris que troca menina por gata e gata por menina; reutilizável na Fase 6
+19. [x] `src/systems/salvamento.ts` — versão 5 com `aula-transformacao` e `fim-capitulo-2` no lugar de `fim-aula`; `fala` guarda a parte da aula ou o ponto seguro; valor fora do percurso volta ao começo da aula
+20. [x] `tests/salvamento.test.ts` — versões 2, 3 e 4 chegam à 5; quem estava em `fim-aula` vai para a aula nova com itens e pistas
+21. [x] `src/scenes/AulaTransformacao.ts` — chegada, patinha, percurso, volta a ser menina, pista; mãozinha mostra andar e depois pular, no primeiro trecho
+22. [x] `src/scenes/AulaFeiticos.ts` — "Continuar" segue para a aula nova
+23. [x] `src/scenes/ContinuaEmBreve.ts` — passa a ser o fim do capítulo 2, com o objetivo `falar-fantasmas`
+24. [x] `src/main.ts` e `src/scenes/cenas.ts` — registrar as cenas
+25. [x] `docs/PLANO.md` — marcar o que foi feito e conferido
 
 ### Falas propostas
 

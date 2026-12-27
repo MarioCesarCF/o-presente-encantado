@@ -5,13 +5,16 @@
   },
   "pistas": {
     "tinta-roxa": { "imagem": "bilhete", "texto": "O bilhete foi escrito com tinta roxa." },
-    "magia-antiga": { "imagem": "pista-magia", "texto": "A magia do presente é muito antiga. Quase ninguém usa!" }
+    "magia-antiga": { "imagem": "pista-magia", "texto": "A magia do presente é muito antiga. Quase ninguém usa!" },
+    "fantasmas-antigos": { "imagem": "pista-fantasmas", "texto": "Os fantasmas conhecem magia antiga." }
   },
   "objetivos": {
     "ver-mesa": "Veja o que tem na sua mesa.",
     "pegar-bilhete": "Pegue o bilhete.",
     "mostrar-bilhete": "Mostre o bilhete ao diretor.",
     "aprender-feiticos": "Aprenda os três feitiços.",
-    "descobrir-culpado": "Descubra quem mandou o presente."
+    "descobrir-culpado": "Descubra quem mandou o presente.",
+    "atravessar-sala": "Atravesse a sala pelos móveis.",
+    "falar-fantasmas": "Converse com os fantasmas."
   }
 }
