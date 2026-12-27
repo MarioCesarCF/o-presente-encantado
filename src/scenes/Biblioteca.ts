@@ -100,7 +100,7 @@ export class Biblioteca extends Phaser.Scene {
       largura: 390,
       icone: 'icone-jogar',
       texto: textos.continuar,
-      aoTocar: () => irPara(this, CENAS.continuaEmBreve),
+      aoTocar: () => irPara(this, CENAS.confissao),
     });
     new NavegacaoTeclado(this).usar([seguir, ...this.barra.botoes]);
   }

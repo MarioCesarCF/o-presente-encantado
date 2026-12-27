@@ -1,6 +1,6 @@
 # fase-8-amizade — A amizade
 
-**Estado:** `etapa A pronta; falta o Mário jogar` · 2026-12-27
+**Estado:** `etapas A e B prontas; falta o Mário jogar a B` · 2026-12-27
 
 ## Pedido
 
@@ -46,7 +46,8 @@ igual. Depois de 2 erros na mesma charada, a Violeta aponta o lugar.
 | 4 | Gota de orvalho | 4 |
 | 5 | Risada engarrafada | 1 |
 
-Ingrediente errado: o caldeirão soluça, sai uma bolha e o ingrediente volta para a mesa. O que já entrou fica. No fim, a
+Ingrediente errado: o caldeirão soluça, sai uma bolha e o ingrediente volta para a mesa. O que já entrou fica. No
+segundo erro seguido, a mãozinha mostra o ingrediente certo. No fim, a
 fumaça limpa a sala e os colegas, e o professor continua manchado.
 
 **Final.** Cada toque solta confete e faz a torcida pular. Depois de alguns toques sai o gol; sem tocar, ele sai sozinho.
@@ -68,15 +69,18 @@ fumaça limpa a sala e os colegas, e o professor continua manchado.
 | | Bartolomeu | Passei anos esperando alguém que gostasse de ouvir as minhas histórias! |
 | | Bartolomeu | Volte amanhã! Eu tenho histórias para uns trezentos anos. |
 | | Violeta | {heroina}, agora eu preciso fazer uma coisa. Vou falar com o diretor. |
-| Diretoria | Violeta | Fui eu. A {heroina} não teve culpa. Eu estava triste e fiz uma coisa errada. *(roteiro)* |
+| Diretoria | Diretor | Entrem, entrem! Vocês descobriram a verdade? |
+| | Violeta | Fui eu. A {heroina} não teve culpa. Eu estava triste e fiz uma coisa errada. *(roteiro)* |
 | | Diretor | Você errou, Violeta. Mas foi preciso coragem para vir aqui. |
 | | Diretor | Errar é fácil. Contar a verdade é magia avançada. *(roteiro)* |
 | | Diretor | {heroina}, o seu castigo acabou. Trato é trato! |
 | | Diretor | Violeta, conserte o que você fez: prepare a poção tira-tinta. |
 | | Heroína | Eu ajudo! Duas fazem mais rápido! |
+| | Violeta | Obrigada, {heroina}! |
 | Poção | Violeta | A receita é antiga. Tem que ser na ordem certinha! |
-| Errou | Heroína | Hihihi! O caldeirão soluçou! |
-| Poção pronta | Rabugildo | Estas manchas não saíram! Que... que horror! |
+| Errou | Heroína | Hihihi! O caldeirão soluçou! Vamos olhar a receita. |
+| Poção pronta | Heroína | Funcionou! A tinta sumiu! |
+| | Rabugildo | Estas manchas não saíram! Que... que horror! |
 | | Rabugildo | Hum... Até que combinam com o meu chapéu. Não contem a ninguém! |
 | Final | Heroína | Chegamos a tempo! Guardei este lugar para você. |
 | | Violeta | Eu nunca tinha vindo com uma amiga. |
@@ -127,14 +131,14 @@ escola. Sugestão: “Para a minha filha, que faz magia todos os dias.”
 
 **Etapa B — a confissão e a poção**
 
-14. [ ] `src/data/falas-confissao.json` — falas da diretoria e da poção
-15. [ ] `src/scenes/Confissao.ts` — cena própria no cenário da diretoria; `Diretoria.ts` tem a lógica do bilhete e não muda
-16. [ ] `src/data/pocao.json` — ingredientes, ordem e quantidades
-17. [ ] `src/systems/pocao.ts` — passo atual, ingrediente aceito ou recusado
-18. [ ] `tests/pocao.test.ts` — errar não perde o que já entrou; qualquer sequência com os certos termina a poção
-19. [ ] `src/scenes/Pocao.ts` — receita, arrastar, soluço e a sala ficando limpa
-20. [ ] `public/assets/imagens/` — receita, 5 ingredientes, caldeirão da poção e professor com poucas manchas
-21. [ ] `src/scenes/Carregar.ts`, `src/scenes/cenas.ts` e `src/main.ts` — cenas, imagens e atalhos `#confissao` e `#pocao`
+14. [x] `src/data/falas-confissao.json` — falas da diretoria e da poção
+15. [x] `src/scenes/Confissao.ts` — cena própria no cenário da diretoria; `Diretoria.ts` tem a lógica do bilhete e não muda
+16. [x] `src/data/pocao.json` — ingredientes, ordem e quantidades
+17. [x] `src/systems/pocao.ts` — passo atual, ingrediente aceito ou recusado
+18. [x] `tests/pocao.test.ts` — errar não perde o que já entrou; qualquer sequência com os certos termina a poção
+19. [x] `src/scenes/Pocao.ts` — receita, arrastar, soluço e a sala ficando limpa
+20. [x] `public/assets/imagens/` — receita, 5 ingredientes, caldeirão da poção e professor com poucas manchas
+21. [x] `src/scenes/Carregar.ts`, `src/scenes/cenas.ts` e `src/main.ts` — cenas, imagens e atalhos `#confissao` e `#pocao`
 
 **Parada obrigatória:** o Mário joga da diretoria até a poção pronta.
 

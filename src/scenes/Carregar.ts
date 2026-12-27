@@ -4,6 +4,7 @@ import { aplicarSomSalvo } from '../systems/audio';
 import { CHARADAS, LUGARES, parteDoMapa } from '../systems/busca';
 import { EXPRESSOES, heroinaDePe } from '../systems/falas';
 import { FANTASMAS } from '../systems/fantasmas';
+import { imagemDe, INGREDIENTES } from '../systems/pocao';
 import { salvamento } from '../systems/salvamento';
 import { FONTES, TELA } from '../ui/tema';
 import { CENAS } from './cenas';
@@ -175,6 +176,11 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   mapa: [TELA.largura, TELA.altura],
   biblioteca: [TELA.largura, TELA.altura],
   'rastro-gelado': [320, 320],
+  receita: [525, 690],
+  balcao: [TELA.largura, 218],
+  'caldeirao-pocao': [420, 375],
+  'rabugildo-manchado': [200, 350],
+  ...Object.fromEntries(INGREDIENTES.map(({ id }) => [imagemDe(id), [180, 180]])),
   ...Object.fromEntries([...LUGARES.map((l) => l.imagem), ...CHARADAS.map((c) => c.desenho)].map((nome) => [nome, [300, 210]])),
   'maos-dadas': [421, 390],
   'ataque-tinta': [300, 300],
@@ -288,6 +294,18 @@ export class Carregar extends Phaser.Scene {
     if (import.meta.env.DEV && location.hash === '#biblioteca') {
       salvamento.gravarProgresso({ cena: CENAS.biblioteca, fala: 0 });
       this.scene.start(CENAS.biblioteca);
+      return;
+    }
+    if (import.meta.env.DEV && location.hash === '#confissao') {
+      salvamento.gravarProgresso({ cena: CENAS.confissao, fala: 0 });
+      this.scene.start(CENAS.confissao);
+      return;
+    }
+    // `#pocao` começa na receita; `#pocao-1` a `#pocao-4`, depois de tantos passos; `#pocao-5`, na sala limpa.
+    const pocao = import.meta.env.DEV && /^#pocao(?:-([1-5]))?$/.exec(location.hash);
+    if (pocao) {
+      salvamento.gravarProgresso({ cena: CENAS.pocao, fala: Number(pocao[1] ?? 0) });
+      this.scene.start(CENAS.pocao);
       return;
     }
     // Por exemplo, `#torre-gata`, ou `#torre-gata-3` para começar no terceiro ponto seguro.

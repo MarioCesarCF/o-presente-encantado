@@ -12,6 +12,7 @@ import { CaminhoParede } from './scenes/CaminhoParede';
 import { Carregar } from './scenes/Carregar';
 import { CENAS } from './scenes/cenas';
 import { CompararLetras } from './scenes/CompararLetras';
+import { Confissao } from './scenes/Confissao';
 import { ContinuaEmBreve } from './scenes/ContinuaEmBreve';
 import { CorridaCorredor } from './scenes/CorridaCorredor';
 import { Diretoria } from './scenes/Diretoria';
@@ -19,6 +20,7 @@ import { Duelo } from './scenes/Duelo';
 import { EncontroFantasma } from './scenes/EncontroFantasma';
 import { EscolherNome } from './scenes/EscolherNome';
 import { Instalar } from './scenes/Instalar';
+import { Pocao } from './scenes/Pocao';
 import { QuartoSecreto } from './scenes/QuartoSecreto';
 import { Reconciliacao } from './scenes/Reconciliacao';
 import { Salao } from './scenes/Salao';
@@ -67,6 +69,8 @@ const jogo = new Phaser.Game({
     Reconciliacao,
     Busca,
     Biblioteca,
+    Confissao,
+    Pocao,
     ContinuaEmBreve,
     // Os painéis abrem por cima das outras cenas, por isso vêm por último.
     Bolsinha,

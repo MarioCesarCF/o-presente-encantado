@@ -1,0 +1,17 @@
+{
+  "errosParaAjudar": 2,
+  "receita": [
+    { "ingrediente": "petala", "quantidade": 3 },
+    { "ingrediente": "bolha", "quantidade": 2 },
+    { "ingrediente": "pena", "quantidade": 1 },
+    { "ingrediente": "orvalho", "quantidade": 4 },
+    { "ingrediente": "risada", "quantidade": 1 }
+  ],
+  "mesa": [
+    { "id": "pena", "nome": "Pena" },
+    { "id": "petala", "nome": "Pétala" },
+    { "id": "risada", "nome": "Risada" },
+    { "id": "bolha", "nome": "Bolha" },
+    { "id": "orvalho", "nome": "Orvalho" }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  { "id": "confissao-01", "quem": "diretor", "texto": "Entrem, entrem! Vocês descobriram a verdade?" },
+  { "id": "confissao-02", "quem": "violeta-triste", "expressao": "preocupada", "texto": "Fui eu. A {heroina} não teve culpa. Eu estava triste e fiz uma coisa errada." },
+  { "id": "confissao-03", "quem": "diretor", "expressao": "preocupada", "texto": "Você errou, Violeta. Mas foi preciso coragem para vir aqui." },
+  { "id": "confissao-04", "quem": "diretor", "texto": "Errar é fácil. Contar a verdade é magia avançada." },
+  { "id": "confissao-05", "quem": "diretor", "expressao": "surpresa", "texto": "{heroina}, o seu castigo acabou. Trato é trato!" },
+  { "id": "confissao-06", "quem": "diretor", "texto": "Violeta, conserte o que você fez: prepare a poção tira-tinta." },
+  { "id": "confissao-07", "quem": "heroina", "expressao": "decidida", "texto": "Eu ajudo! Duas fazem mais rápido!" },
+  { "id": "confissao-08", "quem": "violeta-feliz", "texto": "Obrigada, {heroina}!" },
+
+  { "id": "pocao-01", "quem": "violeta", "texto": "A receita é antiga. Tem que ser na ordem certinha!" },
+  { "id": "pocao-errou", "quem": "heroina", "texto": "Hihihi! O caldeirão soluçou! Vamos olhar a receita." },
+  { "id": "pocao-02", "quem": "heroina", "expressao": "surpresa", "texto": "Funcionou! A tinta sumiu!" },
+  { "id": "pocao-03", "quem": "rabugildo", "expressao": "surpresa", "texto": "Estas manchas não saíram! Que... que horror!" },
+  { "id": "pocao-04", "quem": "rabugildo", "texto": "Hum... Até que combinam com o meu chapéu. Não contem a ninguém!" }
+]

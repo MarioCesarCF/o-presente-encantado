@@ -22,6 +22,8 @@ export const CENAS = {
   reconciliacao: 'reconciliacao' satisfies CenaSalva,
   busca: 'busca' satisfies CenaSalva,
   biblioteca: 'biblioteca' satisfies CenaSalva,
+  confissao: 'confissao' satisfies CenaSalva,
+  pocao: 'pocao' satisfies CenaSalva,
   continuaEmBreve: 'continua-em-breve',
   compararLetras: 'comparar-letras',
   bolsinha: 'bolsinha',
