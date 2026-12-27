@@ -27,6 +27,8 @@ const ICONES = [
   'adicionar',
 ];
 const BICHOS = ['miau', 'miau-coruja', 'miau-peixe', 'gata', 'coruja', 'peixe'];
+/** O rosto da Violeta no retrato é o mesmo que ela tem na cena. */
+const VIOLETA = ['violeta', 'violeta-susto', 'violeta-triste'];
 const FANTASMAS_SALAO = FANTASMAS.map(({ id }) => id);
 const PESSOAS = [
   'heroina-acena',
@@ -181,7 +183,7 @@ export class Carregar extends Phaser.Scene {
     this.load.svg('icone-bolsinha', 'imagens/bolsinha.svg', { width: 128, height: 128 });
     this.load.svg('icone-caderno', 'imagens/caderno-pistas.svg', { width: 128, height: 128 });
     const rostos = EXPRESSOES.map((e) => `heroina-${e}`);
-    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', ...BICHOS, 'ratinho', 'violeta', ...FANTASMAS_SALAO]) {
+    for (const quem of ['heroina', ...rostos, 'bartolomeu', 'rabugildo', 'diretor', ...BICHOS, 'ratinho', ...VIOLETA, ...FANTASMAS_SALAO]) {
       this.load.svg(`retrato-${quem}`, `imagens/retrato-${quem}.svg`, { width: 340, height: 340 });
     }
     for (const icone of ICONES) {

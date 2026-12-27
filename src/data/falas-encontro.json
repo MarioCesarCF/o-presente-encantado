@@ -8,7 +8,7 @@
   { "id": "encontro-07", "quem": "heroina", "texto": "Ei, me espera! Hahaha!" },
 
   { "id": "diario-01", "quem": "violeta", "texto": "Ensaiei a pergunta por três meses. Eu ia dizer “oi”." },
-  { "id": "diario-02", "quem": "violeta", "texto": "Aí ela passou correndo, e ele riu." },
-  { "id": "diario-03", "quem": "violeta", "texto": "E os dois foram embora." },
-  { "id": "diario-04", "quem": "violeta", "texto": "Ninguém me viu." }
+  { "id": "diario-02", "quem": "violeta-susto", "texto": "Aí ela passou correndo, e ele riu." },
+  { "id": "diario-03", "quem": "violeta-susto", "texto": "E os dois foram embora." },
+  { "id": "diario-04", "quem": "violeta-triste", "texto": "Ninguém me viu." }
 ]
