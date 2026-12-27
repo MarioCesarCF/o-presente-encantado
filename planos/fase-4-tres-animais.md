@@ -1,6 +1,6 @@
 # fase-4-tres-animais — Gata, coruja ou peixinho
 
-**Estado:** `etapas 1 e 2 aprovadas pelo Mário; etapa 3 pronta, esperando ele jogar a aula` · 2026-12-27
+**Estado:** `etapas 1, 2 e 3 aprovadas pelo Mário; os caminhos da torre ficam para a Fase 6` · 2026-12-27
 
 ## Pedido
 

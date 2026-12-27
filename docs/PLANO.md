@@ -163,10 +163,10 @@ Anote as respostas em `docs/TESTES.md` e peça ao Claude Code para propor ajuste
 
 - [x] Voo da coruja e percurso de teste (`#coruja`), aprovados pelo Mário
 - [x] Nado do peixinho e percurso de teste (`#peixe`), aprovados pelo Mário
-- [x] Aula com a escolha, a professora e as falas de cada animal, e a escolha guardada no salvamento
+- [x] Aula com a escolha, a professora e as falas de cada animal, e a escolha guardada no salvamento; aprovada pelo Mário
 
-> Pulo, voo e nado aprovados pelo Mário. Falta jogar a aula inteira no Motorola com os três animais (`#aula` abre direto nela),
-> medir o tempo de cada percurso e conferir o modo avião.
+> Pulo, voo, nado e aula aprovados pelo Mário. Falta anotar o tempo de cada percurso (`#aula` abre direto na aula)
+> e conferir o modo avião.
 
 **Pronto quando:** o percurso termina em 1 a 2 minutos e cair nunca faz repetir um trecho longo.
 
