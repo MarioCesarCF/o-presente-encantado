@@ -75,7 +75,7 @@
   },
   "caminhada": { "velocidade": 210, "pixelsPorPasso": 34 },
   "duelo": { "avisoMs": 1500, "ataqueMs": 550, "cabeloMs": 3000, "risadinhaMs": 1100 },
-  "pazes": { "olharDistancia": 270, "encontroDistancia": 110, "violetaEstendeMs": 1100, "maosJuntasMs": 2200 },
+  "pazes": { "velocidade": 130, "pixelsPorPasso": 24, "olharDistancia": 170 },
   "umAnoDepoisBotaoMs": 1800,
   "faixaObjetivoMs": 4500,
   "fumacaMs": 700,

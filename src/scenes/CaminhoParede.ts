@@ -1,17 +1,15 @@
 import Phaser from 'phaser';
 import ajustes from '../data/ajustes.json';
 import dadosFalas from '../data/falas-parede.json';
-import textos from '../data/textos.json';
 import type { Animal } from '../systems/animais';
 import { tocarSom } from '../systems/audio';
 import { juntar } from '../systems/aventura';
 import { buscarFalas, heroinaDePe } from '../systems/falas';
 import { salvamento } from '../systems/salvamento';
 import { BarraAventura } from '../ui/BarraAventura';
-import { ANDAR, ControleCaminhada } from '../ui/controleCaminhada';
+import { ControleCaminhada, criarAjudaAndar } from '../ui/controleCaminhada';
 import { Conversa } from '../ui/Conversa';
-import { criarMao } from '../ui/mao';
-import { CORES, FONTES, TELA } from '../ui/tema';
+import { CORES, TELA } from '../ui/tema';
 import { entrar, irPara } from '../ui/transicao';
 import { CENAS } from './cenas';
 import { CORREDOR } from './corredor';
@@ -74,7 +72,7 @@ export class CaminhoParede extends Phaser.Scene {
       this.dizer(['caminho-01'], () => {
         this.barra.anunciar('seguir-filo');
         this.andar();
-        this.ajuda = this.criarAjuda();
+        this.ajuda = criarAjudaAndar(this);
       });
     } else if (this.parte === 1) this.andar();
     else this.chegar();
@@ -154,21 +152,6 @@ export class CaminhoParede extends Phaser.Scene {
 
   private dizer(ids: string[], aoTerminar: () => void): void {
     this.conversa.dizer(ids.map(falaDe), aoTerminar);
-  }
-
-  /** Mãozinha no botão de andar. */
-  private criarAjuda(): Phaser.GameObjects.Container {
-    const texto = this.add
-      .text(TELA.largura / 2, 190, textos.segureParaAndar, {
-        fontFamily: FONTES.forte,
-        fontSize: 60,
-        color: '#ffc93c',
-        stroke: CORES.textoEscuro,
-        strokeThickness: 14,
-      })
-      .setOrigin(0.5);
-    // Vem de cima e de lado, porque embaixo do botão não há espaço para ela.
-    return this.add.container(0, 0, [texto, criarMao(this, ANDAR.x, ANDAR.y).setAngle(135)]).setDepth(16);
   }
 
   /** Ela atravessa a porta cheia de certeza e volta espirrando. */

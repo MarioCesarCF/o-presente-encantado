@@ -4,8 +4,8 @@
 
 ## Pedido
 
-A Violeta entra no quarto, magoada, e as duas duelam com tinta, luz e vento em três rodadas. No fim, a jogadora arrasta a
-mão da heroína até a Violeta e as duas se reconciliam. Pronto quando é impossível perder, ninguém parece machucado e o
+A Violeta entra no quarto, magoada, e as duas duelam com tinta, luz e vento em três rodadas. No fim, a jogadora leva a
+heroína até a Violeta e as duas se reconciliam. Pronto quando é impossível perder, ninguém parece machucado e o
 gesto final é da jogadora.
 
 ## Classificação
@@ -50,7 +50,7 @@ O vento leva a fumaça e nunca atinge a Violeta: a magia dela acaba sozinha, em 
 | | Heroína | Quanta fumaça! Meu leque dá um jeito nisso! |
 | Fim do duelo | Violeta | Acabou... Minha magia acabou. |
 | | Heroína | A Violeta está chorando. Eu não quero mais duelar. |
-| Depois da mão | Heroína | Eu não fiz por mal, mas machucou você. Desculpa. Agora eu estou te vendo. *(roteiro)* |
+| Depois da caminhada | Heroína | Eu não fiz por mal, mas machucou você. Desculpa. Agora eu estou te vendo. *(roteiro)* |
 | | Heroína | E desculpa por ler o seu diário. Ele é só seu. |
 | | Violeta | Você está... me vendo? De verdade? |
 | | Violeta | A pegadinha foi errada. Você levou a culpa por minha causa. Desculpa, {heroina}. |
@@ -65,7 +65,7 @@ Todas cabem em 2 linhas com o nome mais largo.
 |---|---|---|
 | Q1 | O que recomeça quando ela erra | Só aquele ataque. Os acertos da rodada ficam. O roteiro diz “a rodada recomeça” |
 | Q2 | Ensinar os gestos de novo? | Não. Antes do duelo, um lembrete diz o nome de cada feitiço e contra o que ele serve. O desenho do gesto só aparece, em um balão, depois de um erro |
-| Q3 | Como é o gesto final | Cena de perto: a Violeta sentada e o braço da heroína, que estica com o dedo até as mãos se encontrarem |
+| Q3 | Como é o gesto final | A jogadora segura para a heroína andar até a Violeta; ao chegar, a conversa começa. A primeira versão, com o braço esticando de perto, ficou estranha e o Mário pediu a troca |
 | Q4 | Violeta reage ao cabelo colorido | Ela deixa escapar uma risadinha e tenta disfarçar. Não está no roteiro |
 
 **Premissas:**
@@ -74,8 +74,8 @@ Todas cabem em 2 linhas com o nome mais largo.
 - A dificuldade é uma só para as três rodadas. Ao continuar uma partida guardada, volta ao normal, como na aula.
 - O tempo da vela só começa depois do aviso. Se ela começar a desenhar antes, vale.
 - Na rodada 3, o leque sai sozinho da bolsinha; abrir a bolsinha no meio do duelo quebraria o ritmo.
-- O jogo guarda o começo de cada rodada, a hora da mão e a conversa.
-- No gesto final, soltar longe devolve a mão, sem erro e sem tempo. No teclado, Enter estende a mão.
+- O jogo guarda o começo de cada rodada, a caminhada e a conversa.
+- No gesto final, soltar faz a heroína parar onde está, sem erro e sem tempo. No teclado, seta para a direita ou espaço.
 - A fase acaba com as duas de mãos dadas e o objetivo “Procurem o Seu Bartolomeu.” A busca é da Fase 8.
 - As xícaras não mudam: elas são a última imagem do jogo.
 
@@ -103,7 +103,7 @@ Todas cabem em 2 linhas com o nome mais largo.
 15. [x] `tests/salvamento.test.ts` — a conversão da versão 8
 16. [x] `src/scenes/QuartoSecreto.ts` — o barulho leva ao duelo
 17. [x] `src/scenes/cenas.ts` e `src/main.ts` — as cenas novas
-18. [x] `src/scenes/ContinuaEmBreve.ts` — ocupa a cena da mão (`estender-mao`) até a etapa B; depois, o fim do capítulo 5
+18. [x] `src/scenes/ContinuaEmBreve.ts` — ocupa o fim do capítulo 5
 19. [x] `src/scenes/Carregar.ts` — imagens e atalhos `#duelo`, `#duelo-1`, `#duelo-2` e `#duelo-3`, só no desenvolvimento
 
 Também: `src/scenes/salaDosFeiticos.ts` (o espirro da planta saiu dos efeitos), `src/scenes/TreinoLivre.ts` e `src/ui/demonstracao.ts` (o
@@ -111,14 +111,14 @@ símbolo pequeno do gesto agora serve ao treino e ao balão). `#duelo` começa n
 
 **Parada obrigatória:** o Mário joga o duelo e repete a aula de feitiços no Motorola.
 
-**Etapa B — a mão e a reconciliação**
+**Etapa B — a caminhada e a reconciliação**
 
-20. [x] `src/scenes/EstenderMao.ts` — o gesto final
-21. [x] `src/scenes/Reconciliacao.ts` — a conversa e as duas de mãos dadas (móveis e pessoas em `src/scenes/quartoDaVioleta.ts`, junto com o duelo)
-22. [x] `src/data/falas-reconciliacao.json` — as falas depois da mão
-23. [x] `src/data/textos.json` — “Estenda a mão!”
-24. [x] `public/assets/imagens/` — Violeta sentada de perto, braço da heroína, Violeta sorrindo e as duas de mãos dadas
-25. [x] `src/scenes/Carregar.ts` — imagens e atalhos `#mao` e `#reconciliacao`
+20. [x] `src/ui/controleCaminhada.ts` — a ajuda “Segure para andar!”, agora também usada aqui
+21. [x] `src/scenes/Reconciliacao.ts` — a caminhada até a Violeta, a conversa e as duas de mãos dadas (móveis e pessoas em `src/scenes/quartoDaVioleta.ts`, junto com o duelo)
+22. [x] `src/data/falas-reconciliacao.json` — as falas depois da caminhada
+23. [x] `src/data/ajustes.json` — a velocidade da caminhada
+24. [x] `public/assets/imagens/` — heroína andando preocupada, Violeta olhando, Violeta sorrindo e as duas de mãos dadas
+25. [x] `src/scenes/Carregar.ts` — imagens e atalho `#reconciliacao`, que começa na caminhada
 26. [x] `docs/PLANO.md` — marcar a Fase 7
 
 **Parada obrigatória:** o Mário joga do barulho na estante até o fim do capítulo.
@@ -130,9 +130,9 @@ símbolo pequeno do gesto agora serve ao treino e ao balão). `#duelo` começa n
   1. Errar 4 vezes seguidas: aparece a linha-guia, some o tempo e nenhum acerto se perde.
   2. Não tocar em nada: a vela acaba, o cabelo muda de cor e o ataque volta.
   3. Fechar no meio da rodada 2 e continuar: volta ao começo da rodada 2.
-  4. Soltar a mão longe da Violeta: ela volta e dá para tentar de novo.
+  4. Soltar no meio da caminhada até a Violeta: a heroína para, e dá para continuar dali.
   5. Jogar a aula de feitiços e o treino livre: nada mudou.
-- Computador: o duelo com o mouse; a mão e as conversas também com o teclado.
+- Computador: o duelo com o mouse; a caminhada e as conversas também com o teclado.
 - Versão publicada: a fase inteira em modo avião.
 
 ## Revisão

@@ -226,10 +226,10 @@ do prólogo e mude o enquadramento. Espere minha aprovação antes de programar.
 - [x] Aviso visual do ataque com tempo de sobra para reagir
 - [x] A mesma dificuldade adaptável da aula
 - [x] Vento do leque como feitiço decisivo
-- [x] Final em que a jogadora arrasta a mão da heroína até Violeta
+- [x] Final em que a jogadora leva a heroína até Violeta
 - [x] Conversa de reconciliação
 
-> Falta o Mário jogar no celular e conferir o modo avião. `#duelo`, `#duelo-1` a `#duelo-3`, `#mao` e `#reconciliacao` abrem direto em cada parte.
+> Falta o Mário jogar no celular e conferir o modo avião. `#duelo`, `#duelo-1` a `#duelo-3` e `#reconciliacao` abrem direto em cada parte.
 
 **Pronto quando:** é impossível perder, ninguém parece machucado e o gesto final é da jogadora.
 

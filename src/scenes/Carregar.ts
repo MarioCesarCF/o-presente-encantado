@@ -48,6 +48,8 @@ const PESSOAS = [
   'violeta-cansada',
   'violeta-sentada',
   'violeta-olha',
+  'heroina-anda-1',
+  'heroina-anda-2',
   'violeta-feliz',
   'heroina-colorida',
   'aluno-1',
@@ -164,8 +166,6 @@ const OUTRAS: Record<string, [largura: number, altura: number]> = {
   'pista-letra': [200, 140],
   passagem: [255, 425],
   'maos-dadas': [421, 390],
-  'mao-heroina': [360, 288],
-  'mao-violeta': [360, 288],
   'ataque-tinta': [300, 300],
   'ataque-sombra': [300, 300],
   'ataque-fumaca': [300, 300],
@@ -196,10 +196,6 @@ export class Carregar extends Phaser.Scene {
     this.load.svg('mao', 'imagens/mao.svg', { width: 200, height: 240 });
     for (const [chave, [width, height]] of Object.entries(OUTRAS)) {
       this.load.svg(chave, `imagens/${chave}.svg`, { width, height });
-    }
-    // De perto, a Violeta ocupa quase a tela toda.
-    for (const pose of ['sentada', 'olha', 'estende']) {
-      this.load.svg(`violeta-${pose}-perto`, `imagens/violeta-${pose}.svg`, { width: 600, height: 900 });
     }
     this.load.svg('icone-bolsinha', 'imagens/bolsinha.svg', { width: 128, height: 128 });
     this.load.svg('icone-caderno', 'imagens/caderno-pistas.svg', { width: 128, height: 128 });
@@ -264,11 +260,6 @@ export class Carregar extends Phaser.Scene {
     if (duelo) {
       salvamento.gravarProgresso({ cena: CENAS.duelo, fala: Number(duelo[1] ?? 0) });
       this.scene.start(CENAS.duelo);
-      return;
-    }
-    if (import.meta.env.DEV && location.hash === '#mao') {
-      salvamento.gravarProgresso({ cena: CENAS.estenderMao, fala: 0 });
-      this.scene.start(CENAS.estenderMao);
       return;
     }
     if (import.meta.env.DEV && location.hash === '#reconciliacao') {

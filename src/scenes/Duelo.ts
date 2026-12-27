@@ -337,7 +337,7 @@ export class Duelo extends Phaser.Scene {
         this.time.delayedCall(1200, () => {
           this.dizer(['duelo-fim-02'], () => {
             salvamento.gravarProgresso({ objetivo: 'fazer-pazes' });
-            irPara(this, CENAS.estenderMao);
+            irPara(this, CENAS.reconciliacao);
           });
         });
       });

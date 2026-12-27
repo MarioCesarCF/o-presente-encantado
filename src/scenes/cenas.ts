@@ -19,7 +19,6 @@ export const CENAS = {
   quartoSecreto: 'quarto-secreto' satisfies CenaSalva,
   diario: 'diario' satisfies CenaSalva,
   duelo: 'duelo' satisfies CenaSalva,
-  estenderMao: 'estender-mao' satisfies CenaSalva,
   reconciliacao: 'reconciliacao' satisfies CenaSalva,
   fimCapitulo5: 'fim-capitulo-5' satisfies CenaSalva,
   compararLetras: 'comparar-letras',

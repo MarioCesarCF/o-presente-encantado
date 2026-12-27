@@ -1,11 +1,28 @@
 import type Phaser from 'phaser';
-import { CORES } from './tema';
+import textos from '../data/textos.json';
+import { criarMao } from './mao';
+import { CORES, FONTES, TELA } from './tema';
 import { criarControle, mostrarApertado, Toques } from './toques';
 
-export const ANDAR = { x: 1172, y: 622 };
+const ANDAR = { x: 1172, y: 622 };
 /** Acima desta linha ficam os botões do alto. */
 const ALTO = 136;
 const TECLAS_ANDAR = [' ', 'arrowright', 'd'];
+
+/** “Segure para andar!”, com a mãozinha no botão. */
+export function criarAjudaAndar(cena: Phaser.Scene): Phaser.GameObjects.Container {
+  const texto = cena.add
+    .text(TELA.largura / 2, 190, textos.segureParaAndar, {
+      fontFamily: FONTES.forte,
+      fontSize: 60,
+      color: '#ffc93c',
+      stroke: CORES.textoEscuro,
+      strokeThickness: 14,
+    })
+    .setOrigin(0.5);
+  // Vem de cima e de lado, porque embaixo do botão não há espaço para ela.
+  return cena.add.container(0, 0, [texto, criarMao(cena, ANDAR.x, ANDAR.y).setAngle(135)]).setDepth(16);
+}
 
 /** Segurar em qualquer lugar faz a heroína andar para a frente; o botão só mostra isso. */
 export class ControleCaminhada {

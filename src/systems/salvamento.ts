@@ -26,7 +26,6 @@ export const CENAS_SALVAS = [
   'quarto-secreto',
   'diario',
   'duelo',
-  'estender-mao',
   'reconciliacao',
   'fim-capitulo-5',
 ] as const;
