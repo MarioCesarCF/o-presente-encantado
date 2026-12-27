@@ -1,6 +1,6 @@
 # fase-5-fantasmas — Almoço com fantasmas
 
-**Estado:** `implementado; falta o Mário jogar a etapa B no Motorola` · 2026-12-27
+**Estado:** `verificado; etapas A e B aprovadas pelo Mário` · 2026-12-27
 
 ## Pedido
 

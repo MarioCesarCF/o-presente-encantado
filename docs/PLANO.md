@@ -10,7 +10,7 @@ Cada fase termina com algo que dá para jogar no celular. As fases 0 a 3 formam 
 | 3 | Capítulo 2, parte 1: aula de feitiços e leque | Pronta |
 | — | **Teste com a jogadora** | A fazer |
 | 4 | Capítulo 2, parte 2: aula de transformação | A fazer |
-| 5 | Capítulo 3: almoço com fantasmas | A fazer |
+| 5 | Capítulo 3: almoço com fantasmas | Pronta |
 | 6 | Capítulo 4: o quarto secreto | A fazer |
 | 7 | Capítulo 5: o duelo | A fazer |
 | 8 | Capítulo 6: a amizade | A fazer |
@@ -185,7 +185,7 @@ usa o mesmo sistema. Espere minha aprovação antes de programar.
 - [x] Escolha errada rende uma conversa engraçada e uma dica
 - [x] Caminhada até a parede com o buraquinho, a janela alta e o cano
 
-> Salão aprovado pelo Mário. Falta jogar a caminhada no Motorola (`#parede` abre direto nela).
+> Aprovada pelo Mário. Conferir na versão publicada o modo avião. `#salao` e `#parede` abrem direto em cada parte.
 
 **Pronto quando:** as pistas levam a uma única resposta e dá para resolver sem chutar.
 
